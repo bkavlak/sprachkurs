@@ -233,3 +233,24 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 .notice.info { box-shadow: inset 4px 0 0 var(--gold), var(--shadow); color: var(--ink) }
 .notice.info { margin-bottom: 16px }
 .notice.info p { margin: 0 0 8px }
+
+/* Pack overview: one tile per fixed pack */
+.packgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px }
+.packtile { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 14px; border: 0; border-radius: var(--r-sm);
+  background: var(--card-2); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: transform .12s, box-shadow .12s }
+.packtile:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift) }
+.packtile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px }
+.packtile.due { background: var(--gold-soft); box-shadow: inset 0 0 0 1.5px var(--gold) }
+.packtile-no { font: 700 1.05rem/1 var(--display) }
+.packtile-note { font-weight: 600; font-size: .85rem }
+.packtile.due .packtile-note { color: var(--pen) }
+.minidots { display: flex; gap: 4px }
+.mini { width: 12px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 22%, transparent) }
+.mini.mid { background: var(--gold) }
+.mini.ok { background: var(--ok) }
+.packbar .btn.small { margin-left: auto }
+
+/* Flashcard: what the microphone hears, live */
+.card-de.heard { color: var(--ink-soft); font-style: italic }
+@media (prefers-reduced-motion: no-preference) { .btn.mic[aria-pressed="true"] { animation: pulse 1.2s ease-in-out infinite } }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--pen) 25%, transparent) } }

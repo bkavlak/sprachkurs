@@ -32,6 +32,32 @@ export function createSpeech({ tts, dictation, onError = () => {} }) {
       return canSay ? el("button", { class: "speak", "aria-label": rate < 1 ? "Langsam vorlesen" : "Vorlesen", onclick: () => say(text, { rate }) }, label) : null;
     },
 
+    /**
+     * Listens once; call it straight from a click. `onText(text)` shows what is heard so far; `onDone(text)` comes
+     * once, after the learner pauses for `pause` ms or the returned `stop()` is called (`null`: nothing heard, or
+     * listening failed).
+     */
+    listen({ onText, onDone, pause = 1800 }) {
+      if (!dictation) return () => {};
+      let said = "", timer, started = false, ended = false;
+      const finish = () => {
+        if (ended) return;
+        ended = true; clearTimeout(timer); offs.forEach(off => off());
+        onDone(said.trim() || null);
+      };
+      const stop = () => { clearTimeout(timer); if (!ended) dictation.stop().catch(() => {}).finally(finish); };
+      const offs = [
+        dictation.onPartial(({ text }) => { clearTimeout(timer); onText((said + " " + text).trim()); }),
+        dictation.onFinal(({ text }) => { said += " " + text; onText(said.trim()); clearTimeout(timer); timer = setTimeout(stop, pause); }),
+        dictation.onState(({ state }) => { if (state !== "idle") started = true; else if (started) finish(); }),
+      ];
+      dictation.start({ language: "de" }).catch(e => {
+        if (e.code !== "not_granted" && e.code !== "dismissed") onError(`Mikrofon ging nicht (${e.code}).`);
+        finish();
+      });
+      return stop;
+    },
+
     /** A toggle that appends what the viewer says to `target` (and fires its input event). */
     micButton(target) {
       if (!dictation) return null;

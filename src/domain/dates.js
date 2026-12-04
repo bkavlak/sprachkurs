@@ -16,3 +16,6 @@ export function daysUntil(day, now = new Date()) {
   if (!day) return null;
   return Math.max(0, Math.ceil((new Date(day + "T09:00") - now) / 864e5));
 }
+
+/** Whole calendar days from `day` back to `today` (both "YYYY-MM-DD"); 0 for the same day. */
+export const daysSince = (day, today) => Math.round((new Date(today + "T12:00") - new Date(day + "T12:00")) / 864e5);

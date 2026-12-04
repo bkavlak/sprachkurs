@@ -30,11 +30,38 @@ Practise in small packs, get explanations for your mistakes, and rehearse the sp
 
 ### 📦 Practise 7 cards at a time
 You learn in packs of 7, so you never face the whole pile at once. A card rated *Schwer* comes back two cards later in
-the same pack. Spaced repetition then schedules it for tomorrow, in 3 days, and so on.
+the same pack. Spaced repetition then schedules it for tomorrow, in 3 days, and so on, so the same pack is due again
+on the following days.
 
 </td>
 <td width="50%">
 <img src="docs/media/pack.gif" alt="Working through a pack: reveal, rate, the dots fill up">
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/media/packs.png" alt="Pack overview: every pack with its cards' progress, what is due and when it was last practised">
+</td>
+<td width="50%" valign="top">
+
+### 🗂️ Your packs, day after day
+Every phrase belongs to a fixed pack of 7. When you open Üben you see all your packs: a dot per card (grey for new,
+gold while you're learning it, green once you know it), how many cards are due and when you last practised the pack.
+Continue with the next due pack, or tap any pack to start it, even one with nothing due as an extra round.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎙️ Say it, get scored
+You see the English and press 🎙. Say the German out loud. When you pause, the card turns over by itself. It shows
+which words were recognised, whether your translation is right (or a different wording that also works), and a
+pronunciation hint from Claude. *In Claude on a computer.*
+
+</td>
+<td width="50%">
+<img src="docs/media/speak.png" alt="Spoken answer: words heard, 90 % recognised, Claude says the different wording also works">
 </td>
 </tr>
 <tr>
@@ -54,7 +81,7 @@ another correct form) or **why it doesn't** (wrong case, wrong word order…).
 
 ### 🎯 Fokus für heute
 Before your exam you might want to work only on Konjunktiv II and the *da-words* (deshalb, damit, daher…). Pick the
-structures and topics you want, and they come first today. Tomorrow the normal order is back.
+structures and topics you want, and today you get a **Fokus-Paket** with exactly those. Tomorrow the focus is empty again.
 
 </td>
 <td width="50%">

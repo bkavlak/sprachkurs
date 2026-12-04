@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { addDays, daysUntil } from "../src/domain/dates.js";
+import { addDays, daysUntil, daysSince } from "../src/domain/dates.js";
 import { RATING, nextProgress, isDue, dueQueue } from "../src/domain/srs.js";
 import { STATUS, statusOf, clozeTarget, splitAtWord, parseLines, groupByStruktur, inboxOrder, UNSORTED } from "../src/domain/phrases.js";
 import { EMPTY_FILTER, matches, sortRows } from "../src/domain/filter.js";
@@ -226,4 +226,29 @@ test("pack: answered cards leave, a hard card returns two cards later, the pack 
   assert.deepEqual(p.todo, []);
   assert.equal(p.size, 4);
   assert.deepEqual(keepIn(newPack(["a", "b"]), new Set(["b"])).todo, ["b"]);
+});
+
+import { assignPacks, packSummary, packToPractise } from "../src/domain/pack.js";
+
+test("fixed packs: stable numbers, removed cards leave a gap, new cards fill the last pack oldest first", () => {
+  const ph = (id, datum) => ({ id, datum });
+  const nine = Array.from({ length: 9 }, (_, i) => ph("p" + i, "2026-12-0" + (9 - i)));
+  const packs = assignPacks([], nine);
+  assert.equal(packs.length, 2);
+  assert.deepEqual(packs[0], ["p8", "p7", "p6", "p5", "p4", "p3", "p2"]); // oldest first
+  assert.equal(assignPacks(packs, nine), packs, "unchanged → same array");
+
+  const later = [...nine.filter(p => p.id !== "p5"), ph("n1", "2026-12-20")];
+  const next = assignPacks(packs, later);
+  assert.deepEqual(next[0], ["p8", "p7", "p6", "p4", "p3", "p2"], "archived card leaves, pack 1 keeps its number");
+  assert.deepEqual(next[1], ["p1", "p0", "n1"], "new card goes to the last pack");
+});
+
+test("pack summary and what a pack practises", () => {
+  assert.equal(daysSince("2026-12-02", "2026-12-04"), 2);
+  const progress = { a: { box: 3, due: "2026-12-10", last: "2026-12-03" }, b: { box: 1, due: "2026-12-04", last: "2026-12-02" } };
+  assert.deepEqual(packSummary(["a", "b", "c"], progress, "2026-12-04"), { due: 2, boxes: [3, 1, 0], last: "2026-12-03" });
+  assert.deepEqual(packToPractise(["a", "b", "c"], progress, "2026-12-04").todo, ["b", "c"]);
+  const extra = packToPractise(["a"], progress, "2026-12-04");
+  assert.deepEqual([extra.todo, extra.extra], [["a"], true]);
 });

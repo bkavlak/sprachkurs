@@ -61,8 +61,11 @@ Written by the app and by Claude with the ArtifactData tool:
 - `grammar/<slug>`: `{struktur, regel, beispiele[]}`, shown above the phrase group with the same `struktur`.
 - `themen/<id>`: `{titel, impuls}`: teacher's discussion topics, selectable in TELC Sprechen Teil 2.
 - `progress/<phraseId>`: `{box 0-5, due, seen, wrong, last}`, written by the app. High `wrong` = weak spot.
-- `settings/main`: `{examDate, focus?}`. `focus = {day, struktur[], thema[]}` is "Fokus für heute" in Üben: picked
-  structures/topics come first that day only (`src/domain/focus.js`). A struktur "Kategorie: Unterkategorie" is two levels:
+- `settings/main`: `{examDate, focus?}`. `focus = {day, struktur[], thema[]}` is "Fokus für heute" in Üben: the picked
+  structures/topics make an extra "Fokus-Paket" that day only (`src/domain/focus.js`).
+- `packs/main`: `{list: [{ids[]}]}`: the fixed practice packs, Paket n = `list[n-1]`, 7 phrase ids each. Written by the
+  app (`assignPacks` in `src/domain/pack.js`): new active phrases fill the last pack, archived ones leave theirs, and
+  numbers never shift. Don't rewrite it by hand; adding phrases is enough. A struktur "Kategorie: Unterkategorie" is two levels:
   picking the category picks every label under it, so name new structures that way (e.g. "Konjunktiv I: indirekte Rede").
 - `fotos/<id>`: `{asset, teil, quelle, datum}`: a photographed book page. `asset` is the artifact asset id (shown at
   `/_blob/<asset>`); `teil` is a key from `SECTIONS` in `src/domain/material.js`. Phrases taken from it carry `foto: <id>`.

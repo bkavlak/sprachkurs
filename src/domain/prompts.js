@@ -98,3 +98,12 @@ export const clozeCheckPrompt = (p, word, answer) =>
   `Gesuchtes Wort in der Lücke: "${word}". Der Lernende hat geschrieben: "${answer}".\n\n` +
   `Entscheide, ob der Satz mit dem Wort des Lernenden auch korrekt und natürlich ist (Synonym, andere richtige Form, passt zur Situation). Tippfehler, falsche Endung, falscher Kasus oder falsche Wortstellung sind "falsch".\n` +
   `Antworte nur mit JSON: {"urteil": "passt" oder "falsch", "erklaerung_en": "1-2 short English sentences: why it also works (and any nuance vs. the original), or what is wrong and the rule behind it"}`;
+
+/** Asks for `{urteil, uebersetzung_en, aussprache_en}` on a spoken flashcard answer. Claude gets only the speech
+ * recogniser's text, never audio, so pronunciation is judged from words that were heard as something else. */
+export const spokenCheckPrompt = (p, said) =>
+  `Karteikarte für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch): Er sieht die englische Bedeutung und spricht den deutschen Satz. Seine Stimme wurde per Spracherkennung in Text umgewandelt (du bekommst keine Audiodaten).\n${describe(p)}\n` +
+  `Von der Spracherkennung gehört: "${said}"\n\n` +
+  `1) Übersetzung: Ist das Gesagte eine korrekte, natürliche deutsche Wiedergabe der Bedeutung, auch wenn anders formuliert als der Satz? Kleine Abweichungen der Spracherkennung (Groß-/Kleinschreibung, Satzzeichen, Zahlen als Ziffern) zählen nicht.\n` +
+  `2) Aussprache: Welche Wörter wurden wahrscheinlich falsch verstanden, weil sie ähnlich klingen (Hinweis auf die Aussprache), und wie spricht man sie richtig? Wenn alles erkannt wurde, sag das.\n` +
+  `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "aussprache_en": "1 short English sentence on pronunciation, naming the German words"}`;
