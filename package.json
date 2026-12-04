@@ -1,0 +1,11 @@
+{
+  "name": "sprachkurs",
+  "private": true,
+  "description": "German study app: teacher's WhatsApp phrases, spaced repetition and TELC B1 speaking practice, published as a Claude artifact.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "serve": "python3 -m http.server 4173"
+  },
+  "engines": { "node": ">=20" }
+}

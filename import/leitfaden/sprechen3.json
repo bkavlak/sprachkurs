@@ -1,0 +1,148 @@
+{
+ "teil": "sprechen3",
+ "aufgabe": "Gemeinsam etwas planen: Ihr bekommt dieselbe Aufgabe mit Leitpunkten (z. B. Ausflug, Feier). Ideen vortragen und begründen, auf die Ideen des Partners reagieren, klären, was zu tun ist und wer was übernimmt, euch auf einen gemeinsamen Plan einigen.",
+ "ablauf": "ca. 6 Minuten, 30 Punkte. Die Leitpunkte auf dem Blatt helfen.",
+ "schritte": [
+  {
+   "titel": "Einsteigen",
+   "tun": "Kurz sagen, was ihr planen sollt, und mit dem ersten Punkt anfangen.",
+   "redemittel": [
+    "Wir sollen zusammen … planen. Wollen wir mit … anfangen?",
+    "Hallo, wie geht's dir?",
+    "Hast du gehört, dass unsere Freundin ein neues Fahrrad braucht?"
+   ]
+  },
+  {
+   "titel": "Vorschläge machen und begründen",
+   "tun": "Vorher überlegen, was du möchtest und warum; den Vorschlag immer begründen.",
+   "redemittel": [
+    "Ich schlage vor, dass wir …, weil …",
+    "Wie wäre es, wenn wir …?",
+    "Wir könnten doch …",
+    "Was hältst du davon, wenn …?",
+    "Sollen wir ein neues oder ein gebrauchtes Fahrrad kaufen?",
+    "Ich denke, dass wir ein gebrauchtes Fahrrad kaufen sollten, weil das billiger ist.",
+    "Ich würde gern nächstes Wochenende fahren. Passt dir das?",
+    "Wollen wir zusammen eine Wanderung machen? Was denkst du?",
+    "Wir könnten mit dem Bus fahren. Was hältst du davon?",
+    "Was schlägst du vor?"
+   ]
+  },
+  {
+   "titel": "Auf Vorschläge reagieren",
+   "tun": "Zustimmen, ablehnen mit Grund oder eine Alternative vorschlagen.",
+   "redemittel": [
+    "Das ist eine gute Idee!",
+    "Damit bin ich einverstanden.",
+    "Ich weiß nicht, ob das klappt, denn …",
+    "Das ist mir zu teuer. Was hältst du von …?",
+    "Ich stimme dir zu, weil ein gebrauchtes Fahrrad billiger ist.",
+    "Das sehe ich auch so.",
+    "Ich bin deiner Meinung.",
+    "Nein, die Idee finde ich nicht so gut, denn dort gibt es oft keine guten Fahrräder. Aber wir können im Internet schauen.",
+    "Sollen wir nicht lieber mit meinem Auto fahren?",
+    "Es wäre besser, wenn wir am Montag fahren.",
+    "Das passt mir nicht, weil ich am Samstag keine Zeit habe."
+   ]
+  },
+  {
+   "titel": "Alle Leitpunkte abarbeiten",
+   "tun": "Die Punkte vom Blatt nacheinander besprechen, keinen auslassen.",
+   "redemittel": [
+    "Und was machen wir mit …?",
+    "Jetzt müssen wir noch über … sprechen."
+   ]
+  },
+  {
+   "titel": "Aufgaben verteilen",
+   "tun": "Klären, wer was übernimmt.",
+   "redemittel": [
+    "Wer kümmert sich um …?",
+    "Ich kann … übernehmen.",
+    "Kannst du … besorgen?",
+    "Soll ich eine Thermoskanne mit Kaffee mitbringen?"
+   ]
+  },
+  {
+   "titel": "Zusammenfassen und einigen",
+   "tun": "Den gemeinsamen Plan kurz zusammenfassen.",
+   "redemittel": [
+    "Also, dann machen wir das so: …",
+    "Gut, dann sind wir uns einig.",
+    "Haben wir jetzt alles besprochen?"
+   ]
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "I Ausdrucksfähigkeit",
+   "was": "passende Ausdrucksweise für Inhalt und Rolle, Wortschatz, Sprechabsicht erreicht",
+   "skala": "A 8 · B 6 · C 2 · D 0"
+  },
+  {
+   "name": "II Aufgabenbewältigung",
+   "was": "Gesprächsbeteiligung, Gesprächsstrategien (auch Umschreiben, Nachfragen), Flüssigkeit",
+   "skala": "A 8 · B 6 · C 2 · D 0"
+  },
+  {
+   "name": "III Formale Richtigkeit",
+   "was": "Satzbau und Formen (Endungen, Verbposition)",
+   "skala": "A 8 · B 6 · C 2 · D 0"
+  },
+  {
+   "name": "IV Aussprache und Intonation",
+   "was": "Abweichungen erschweren das Verständnis nicht",
+   "skala": "A 6 · B 4 · C 2 · D 0"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "Gefragt ist ein lebendiges, natürliches Gespräch: Geh auf die Argumente deines Partners ein. Nachfragen und gegenseitige Hilfe werden positiv bewertet.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "In den 20 Minuten Vorbereitung darfst du Stichworte notieren und im Gespräch benutzen. Ganze Sätze ablesen ist nicht erlaubt.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Sprich mit deinem Partner, nicht mit den Prüfern: Die Prüfer moderieren nur und greifen ein, wenn das Gespräch stockt oder einer zu viel redet.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Auswendig gelernte Monologe fallen auf: Dann stellen die Prüfer Zusatzfragen. Lieber kurze, natürliche Beiträge und abwechseln.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Verbinde Sätze mit weil, deshalb, aber, trotzdem: Das zeigt Struktur und gibt Punkte bei der Ausdrucksfähigkeit.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Mindestens einmal höflich ablehnen und einen Gegenvorschlag machen, mit Begründung (weil/denn) und „aber“. Das zeigt den Prüfern, dass du reagieren kannst.",
+   "quelle": "Video: Planen – Training intensiv, einfach erklärt (Judi Aegi)"
+  },
+  {
+   "text": "Macht dein Partner einen Gegenvorschlag, stimm zu: Sonst dreht sich das Gespräch im Kreis und die Zeit reicht nicht für alle Punkte.",
+   "quelle": "Video: Planen – Training intensiv, einfach erklärt (Judi Aegi)"
+  },
+  {
+   "text": "Pro Leitpunkt eine Frage stellen, ihn besprechen und dann gedanklich abhaken.",
+   "quelle": "Video: Planen – Training intensiv, einfach erklärt (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021): Aufgaben und Bewertungskriterien",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Sprechen",
+   "url": "https://deutsch-pruefung.de/telc/b1/sprechen"
+  },
+  {
+   "titel": "Video: Planen – Training intensiv, einfach erklärt (Judi Aegi)"
+  },
+  {
+   "titel": "Video: Sprechen – ganz einfach, wenn du weißt, wie (Judi Aegi)"
+  }
+ ]
+}

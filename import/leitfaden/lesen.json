@@ -1,0 +1,125 @@
+{
+ "teil": "lesen",
+ "aufgabe": "Drei Teile mit Zuordnungs- und Multiple-Choice-Aufgaben, 75 Punkte (je Teil 25). Lesen und Sprachbausteine haben zusammen 90 Minuten; du teilst die Zeit selbst ein.",
+ "ablauf": "Richtwerte: Teil 1 ca. 15 Min. (telc Prüfungstraining), Teil 2 ca. 15 Min., Teil 3 ca. 20 Min., dann 2 × 15 Min. Sprachbausteine und ca. 10 Min. zum Übertragen (Prep-Sites). Die Zeitangaben sind nur zur Orientierung.",
+ "schritte": [
+  {
+   "titel": "Teil 1: Überschriften zuordnen (Globalverstehen)",
+   "tun": "5 kurze Texte, 10 Überschriften: 5 passen, 5 passen nur zum Thema, geben den Inhalt aber falsch wieder. Erst alle Überschriften lesen und Schlüsselwörter unterstreichen. Dann jeden Text ganz lesen, die Hauptaussage finden und die infrage kommenden Überschriften vergleichen. 5 Punkte pro Text.",
+   "redemittel": []
+  },
+  {
+   "titel": "Teil 2: Detailverstehen (a, b oder c)",
+   "tun": "Ein längerer Text, 5 Aufgaben. Die Aufgaben stehen nicht immer in der Reihenfolge des Textes. Aufgabe lesen, die Stelle im Text suchen und jede Option genau prüfen: Ein falsches Detail macht die ganze Option falsch. Nur nach dem Text antworten, nicht nach eigenem Wissen. 5 Punkte pro Aufgabe.",
+   "redemittel": [
+    "Achte auf Verneinungen: nicht, kein, nie, niemand",
+    "Achte auf Einschränkungen: jedoch, allerdings, trotzdem, obwohl"
+   ]
+  },
+  {
+   "titel": "Teil 3: Anzeigen zuordnen (Selektives Verstehen)",
+   "tun": "10 Situationen, 12 Anzeigen a–l, jede Anzeige nur einmal. In jeder Situation alle Bedingungen markieren (wer, was, wann, wo, wie viel). Eine Anzeige passt nur, wenn alle Bedingungen stimmen; passt keine, „x“ markieren. Anzeigen bis zum Ende lesen, leichte Situationen zuerst, benutzte Anzeigen streichen.",
+   "redemittel": []
+  },
+  {
+   "titel": "Übertragen und kontrollieren",
+   "tun": "Alle Lösungen auf den Antwortbogen übertragen. Keine Lücke lassen.",
+   "redemittel": []
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "Teil 1",
+   "was": "5 Überschriften",
+   "skala": "je 5 P., max. 25"
+  },
+  {
+   "name": "Teil 2",
+   "was": "5 Multiple-Choice-Aufgaben",
+   "skala": "je 5 P., max. 25"
+  },
+  {
+   "name": "Teil 3",
+   "was": "10 Zuordnungen (Anzeige oder x)",
+   "skala": "max. 25"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "In Überschriften und Texten stehen selten dieselben Wörter: meist Synonyme oder Umschreibungen (z. B. defekt = kaputt, die Mehrheit = mehr als die Hälfte). Synonyme gezielt üben.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Die richtige Überschrift fasst den ganzen Text zusammen, nicht nur einen Aspekt.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Überschriften mit Informationen, die im Text gar nicht vorkommen, kannst du ausschließen.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Beim Globalverstehen musst du nicht jedes Detail verstehen, aber den ganzen Text lesen.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Immer eine Lösung markieren, auch wenn du unsicher bist: Es gibt keine Minuspunkte für falsche Antworten.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Teil 2: Die Aufgaben stehen nicht immer in der gleichen Reihenfolge wie die Informationen im Text.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Teil 3, häufigste Falle: gleiches Thema, aber gegenteilige Bedeutung (z. B. „früh buchen und sparen“, gesucht ist aber etwas Kurzfristiges).",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Teil 3: Prüfe Zielgruppe (Alter, Kinder oder Erwachsene) und Funktion (kaufen, lernen, arbeiten). Eine halbe Übereinstimmung reicht nicht: dann ist x richtig.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Teil 3: Die entscheidende Information steht oft am Ende der Anzeige, also immer ganz lesen.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Teil 1: Gib zuerst jeder Überschrift ein Thema (z. B. Sport, Einkaufen, Wetter) und markiere es. Oft gibt es zwei oder drei Überschriften zum selben Thema, aber nur eine passt genau: Das sind die Trickfragen.",
+   "quelle": "Video: Lesen Prüfung – Teil 1, 2 und 3 (Judi Aegi)"
+  },
+  {
+   "text": "Teil 2: Lies Absatz für Absatz und nutze Namen und Schlüsselwörter als Anker. Die Antwort auf eine spätere Frage kann weiter oben stehen, und nicht jedes Wort musst du verstehen.",
+   "quelle": "Video: Lesen Prüfung – Teil 1, 2 und 3 (Judi Aegi)"
+  },
+  {
+   "text": "Zeitplan im Video: Teil 1 ca. 20 Min., Teil 2 ca. 35 Min., Teil 3 ca. 15 Min. Andere Quellen empfehlen 15/15/20 Minuten: Finde in Übungstests deinen eigenen Rhythmus, insgesamt 90 Minuten mit den Sprachbausteinen.",
+   "quelle": "Video: Lesen Prüfung – Teil 1, 2 und 3 (Judi Aegi)"
+  },
+  {
+   "text": "Teil 1: Wörter aus einer Überschrift tauchen oft in mehreren Texten auf. Entscheidend ist, welche Überschrift die meisten Informationen des ganzen Textes trifft.",
+   "quelle": "Video: Sprachbausteine 2 & Lesen Teil 1 – 30 Minuten Training (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Prüfungstraining Zertifikat Deutsch / telc Deutsch B1 (2025), Probekapitel Lesen Teil 1",
+   "url": "https://www.telc.net/fileadmin/user_upload/Downloads_Verlag/Pruefungstraining_telc_Deutsch_B1/Probekapitel/V01-4014-TPR-2501A_Pruefungstraining_Zertifikat_Deutsch_telc_Deutsch_B1_Probekapitel_WEB.pdf"
+  },
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021)",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Reading Guide",
+   "url": "https://deutsch-pruefung.de/blog/telc-b1-reading-guide"
+  },
+  {
+   "titel": "deutsch-vorbereitung.com: Fallen in telc B1 Lesen Teil 3",
+   "url": "https://deutsch-vorbereitung.com/en/34-blog-artikel.html"
+  },
+  {
+   "titel": "Video: Lesen Prüfung – Teil 1, 2 und 3 (Judi Aegi)"
+  },
+  {
+   "titel": "Video: Sprachbausteine 2 & Lesen Teil 1 – 30 Minuten Training (Judi Aegi)"
+  }
+ ]
+}

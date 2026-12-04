@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+# Personal or copyrighted source material: teacher's phrases, book pages, video transcripts.
+import/*
+!import/leitfaden/
+.claude/

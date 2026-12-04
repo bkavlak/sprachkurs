@@ -1,0 +1,230 @@
+<meta charset="utf-8">
+<title>Sprachkurs</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="src/main.js"></script>
+
+<div class="flag-stripe" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <span class="label">Deutsch · Sprechkurs + TELC B1</span>
+      <h1>Sprachkurs</h1>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div class="stat due"><b id="st-due">–</b><span class="label">heute fällig</span></div>
+      <div class="stat"><b id="st-total">–</b><span class="label">Sätze</span></div>
+      <div class="stat"><b id="st-known">–</b><span class="label">sitzen</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Bereiche">
+    <a href="#ueben">Üben</a>
+    <a href="#sichten">Sichten <span id="inbox-count" class="chip pen" hidden></span></a>
+    <a href="#sammlung">Sammlung</a>
+    <a href="#telc">TELC B1</a>
+    <a href="#material">Material</a>
+    <a href="#verwalten">Verwalten</a>
+    <a href="#neu">Hinzufügen</a>
+  </nav>
+
+  <div id="status" class="notice" hidden></div>
+
+  <!-- ÜBEN -->
+  <section id="v-ueben" class="stack" hidden>
+    <div class="row" style="justify-content: space-between">
+      <div class="seg" role="group" aria-label="Übungsart">
+        <button data-mode="karte" aria-pressed="true">Karte</button>
+        <button data-mode="luecke" aria-pressed="false">Lücke</button>
+        <button data-mode="kontext" aria-pressed="false">Neuer Kontext</button>
+        <button data-mode="shadow" aria-pressed="false">Shadowing</button>
+      </div>
+    </div>
+    <details id="focus" class="focus">
+      <summary></summary>
+      <div class="stack"></div>
+    </details>
+    <p id="mode-help" class="muted"></p>
+    <div id="practice" class="panel stack"></div>
+  </section>
+
+  <!-- SICHTEN -->
+  <section id="v-sichten" class="stack" hidden>
+    <p class="muted">Neue Sätze einzeln durchgehen: korrigieren, dann behalten oder verwerfen. Nur behaltene Sätze kommen ins Üben.</p>
+    <div id="review" class="panel stack"></div>
+    <details id="archive"><summary class="label">Verworfen (<span id="archive-count">0</span>)</summary><div id="archive-list" class="stack" style="margin-top:8px"></div></details>
+  </section>
+
+  <!-- SAMMLUNG -->
+  <section id="v-sammlung" class="stack" hidden>
+    <div class="row">
+      <input id="q" type="text" placeholder="Suchen (Deutsch oder Englisch) …" aria-label="Suchen" style="flex:1; min-width: 200px">
+      <select id="f-thema" aria-label="Thema filtern" style="width:auto"></select>
+    </div>
+    <div id="library" class="stack"></div>
+  </section>
+
+  <!-- TELC -->
+  <section id="v-telc" class="stack" hidden>
+    <div class="panel row" style="justify-content: space-between">
+      <div class="countdown"><b id="cd-days">–</b> <span class="muted" id="cd-text">Prüfungsdatum eintragen</span></div>
+      <label class="row"><span class="label">Prüfung am</span><input id="exam-date" type="date" style="width:auto"></label>
+    </div>
+
+    <div class="panel stack">
+      <h2>Aufbau der Prüfung</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Teil</th><th>Aufgabe</th><th class="num">Zeit</th><th class="num">Punkte</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4" class="label">Schriftlich · 225 Punkte · bestehen ab 135</td></tr>
+          <tr><td>Leseverstehen 1–3</td><td>Überschriften zuordnen, Detailfragen, Anzeigen zuordnen</td><td class="num" rowspan="2">90 min</td><td class="num">75</td></tr>
+          <tr><td>Sprachbausteine 1–2</td><td>Lücken im Brief: Grammatik (a/b/c) und Wörter aus einer Liste</td><td class="num">30</td></tr>
+          <tr><td>Hörverstehen 1–3</td><td>Global, Detail, selektiv · Richtig/Falsch</td><td class="num">ca. 30 min</td><td class="num">75</td></tr>
+          <tr><td>Schriftlicher Ausdruck</td><td>Halbformeller Brief / E-Mail mit 4 Leitpunkten</td><td class="num">30 min</td><td class="num">45</td></tr>
+          <tr><td colspan="4" class="label">Mündlich · 75 Punkte · bestehen ab 45 · 20 min Vorbereitung</td></tr>
+          <tr><td>Sprechen 1</td><td>Kontaktaufnahme: sich vorstellen, Fragen stellen</td><td class="num" rowspan="3">ca. 15 min</td><td class="num">15</td></tr>
+          <tr><td>Sprechen 2</td><td>Gespräch über ein Thema: Text zusammenfassen, Meinung, Erfahrung</td><td class="num">30</td></tr>
+          <tr><td>Sprechen 3</td><td>Gemeinsam etwas planen: Vorschläge, zustimmen, ablehnen</td><td class="num">30</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="panel stack">
+      <div class="row" style="justify-content: space-between">
+        <h2>Sprechen mit Prüfungspartner</h2>
+        <div class="seg" role="group" aria-label="Prüfungsteil">
+          <button data-teil="1" aria-pressed="true">Teil 1</button>
+          <button data-teil="2" aria-pressed="false">Teil 2</button>
+          <button data-teil="3" aria-pressed="false">Teil 3</button>
+        </div>
+      </div>
+      <p class="muted" id="teil-desc"></p>
+      <details id="teil-guide"><summary class="label">So gehst du vor (Leitfaden)</summary><div id="teil-guide-body" style="margin-top:8px"></div></details>
+      <label class="row" id="topic-row" hidden><span class="label">Thema</span><select id="topic" style="width:auto; max-width:100%"></select></label>
+      <details id="teil-hints"><summary class="label">Redemittel für diesen Teil</summary><div id="teil-hint-list" class="stack" style="margin-top:8px"></div></details>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div class="row">
+        <textarea id="chat-in" placeholder="Antwort auf Deutsch … (oder Mikrofon)" aria-label="Deine Antwort" style="flex:1; min-height:60px; min-width:200px"></textarea>
+      </div>
+      <div class="row">
+        <button class="btn primary" id="chat-send">Senden</button>
+        <button class="btn" id="chat-start">Neu starten</button>
+        <button class="btn pen" id="chat-eval">Bewertung</button>
+      </div>
+    </div>
+
+    <div class="panel stack">
+      <div class="row" style="justify-content: space-between">
+        <h2>Schreiben: E-Mail in 30 Minuten</h2>
+        <span id="w-timer" class="chip" aria-live="off" hidden></span>
+      </div>
+      <p class="muted">Wie in der Prüfung: eine E-Mail beantworten, alle vier Leitpunkte, passende Anrede, Einleitung, Schluss und Gruß. Claude bewertet nach den offiziellen telc-Kriterien (max. 45 Punkte).</p>
+      <details id="w-guide"><summary class="label">So gehst du vor (Leitfaden)</summary><div id="w-guide-body" style="margin-top:8px"></div></details>
+      <div id="w-task" class="stack"></div>
+      <textarea id="w-text" rows="10" aria-label="Deine E-Mail" placeholder="Deine E-Mail …" hidden></textarea>
+      <div class="row">
+        <select id="w-source" aria-label="Aufgabe wählen" style="width:auto"></select>
+        <button class="btn" id="w-new">Aufgabe starten</button>
+        <button class="btn primary" id="w-grade" disabled>Bewerten</button>
+        <span id="w-count" class="muted"></span>
+      </div>
+      <div id="w-result" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- MATERIAL -->
+  <section id="v-material" class="stack" hidden>
+    <label class="row"><span class="label">Prüfungsteil</span><select id="mat-teil" style="width:auto"></select></label>
+    <details id="mat-guide" class="panel" open hidden><summary class="label" id="mat-guide-title">Leitfaden</summary><div id="mat-guide-body" style="margin-top:10px"></div></details>
+
+    <div class="panel stack">
+      <h2>Fotos aus dem Buch</h2>
+      <p class="muted">Markiere Wörter im Buch, fotografiere die Seite und lade sie hier hoch. Claude liest die markierten Wörter; du wählst aus, welche ins Lernen kommen.</p>
+      <div id="photo-form" class="stack">
+        <div class="filters">
+          <label class="span2"><span class="label">Fotos</span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
+          <label><span class="label">Prüfungsteil</span><select id="photo-teil"></select></label>
+          <label><span class="label">Buch</span><input id="photo-quelle" type="text" placeholder="z. B. Mit Erfolg zu telc B1"></label>
+        </div>
+        <div class="row"><button class="btn primary" id="photo-upload" disabled>Hochladen</button><span id="photo-msg" class="muted" aria-live="polite"></span></div>
+      </div>
+      <p id="photo-off" class="muted" hidden></p>
+      <div id="photo-grid" class="gallery"></div>
+      <div id="photo-detail" class="stack" hidden></div>
+    </div>
+
+    <div class="panel stack">
+      <h2>Videos</h2>
+      <div id="video-form" class="stack">
+        <div class="filters">
+          <label class="span2"><span class="label">YouTube-Link</span><input id="video-url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
+          <label><span class="label">Titel</span><input id="video-titel" type="text" placeholder="Worum geht es?"></label>
+          <label><span class="label">Prüfungsteil</span><select id="video-teil"></select></label>
+        </div>
+        <div class="row"><button class="btn primary" id="video-add" disabled>Video speichern</button><span id="video-msg" class="muted" aria-live="polite"></span></div>
+      </div>
+      <div id="video-list" class="stack"></div>
+    </div>
+  </section>
+
+  <!-- VERWALTEN -->
+  <section id="v-verwalten" class="stack" hidden>
+    <div class="panel stack">
+      <div class="filters">
+        <input id="m-q" type="text" placeholder="Suchen in Deutsch, Englisch, Notiz …" aria-label="Suchen" class="span2">
+        <label><span class="label">Von</span><input id="m-from" type="date"></label>
+        <label><span class="label">Bis</span><input id="m-to" type="date"></label>
+        <label><span class="label">Struktur</span><select id="m-struktur"></select></label>
+        <label><span class="label">Thema</span><select id="m-thema"></select></label>
+        <label><span class="label">Status</span><select id="m-status">
+          <option value="">Alle</option><option value="neu">Zu sichten</option><option value="aktiv">Aktiv</option><option value="archiv">Verworfen</option></select></label>
+        <label><span class="label">Quelle</span><select id="m-quelle"></select></label>
+        <label><span class="label">Lernstand</span><select id="m-level">
+          <option value="">Alle</option><option value="nie">Nie geübt</option><option value="schwach">Box 0–2</option><option value="sitzt">Box 3–5</option></select></label>
+        <button class="btn small" id="m-reset" style="align-self:end">Filter zurücksetzen</button>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <span id="m-count" class="muted" aria-live="polite"></span>
+      <div class="row">
+        <button class="btn small ok" data-bulk="aktiv">Behalten</button>
+        <button class="btn small pen" data-bulk="archiv">Verwerfen</button>
+        <button class="btn small" data-bulk="neu">Zu Sichten</button>
+        <button class="btn small" id="m-copy">CSV kopieren</button>
+        <button class="btn small primary" id="m-export" hidden>CSV exportieren</button>
+      </div>
+    </div>
+    <p id="m-msg" class="muted" aria-live="polite"></p>
+    <div class="panel table-wrap" style="padding:8px">
+      <table class="manage">
+        <thead><tr>
+          <th><input type="checkbox" id="m-all" aria-label="Alle gefilterten auswählen"></th>
+          <th><button data-sort="datum">Datum</button></th>
+          <th><button data-sort="de">Deutsch</button></th>
+          <th><button data-sort="en">Englisch</button></th>
+          <th><button data-sort="struktur">Struktur</button></th>
+          <th><button data-sort="thema">Thema</button></th>
+          <th><button data-sort="status">Status</button></th>
+          <th class="num"><button data-sort="box">Box</button></th>
+        </tr></thead>
+        <tbody id="m-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- NEU -->
+  <section id="v-neu" class="stack" hidden>
+    <div class="panel stack">
+      <h2>Sätze aus WhatsApp einfügen</h2>
+      <p class="muted">Ein Satz pro Zeile. Übersetzung optional mit <code>=</code>: <code>Ich hätte gern einen Termin. = I'd like an appointment.</code> Neue Sätze landen unter „Sichten“ und „Unsortiert“, bis Claude sie einordnet.</p>
+      <textarea id="add-text" rows="7" aria-label="Neue Sätze"></textarea>
+      <div class="row">
+        <input id="add-kontext" type="text" placeholder="Wofür? z. B. „wenn ich höflich widerspreche“ (optional)" aria-label="Kontext">
+      </div>
+      <div class="row"><button class="btn primary" id="add-save">Speichern</button><span id="add-msg" class="muted" aria-live="polite"></span></div>
+    </div>
+  </section>
+</div>

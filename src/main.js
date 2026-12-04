@@ -1,0 +1,40 @@
+/** Entry point: connects to Claude, creates the store, mounts every view, and redraws them on each data change. */
+import { connect } from "./platform.js";
+import { createStore } from "./store.js";
+import { createSpeech } from "./ui/speech.js";
+import { createNotice } from "./ui/notice.js";
+import { $ } from "./ui/dom.js";
+import { startRouter } from "./router.js";
+import { mountHeader } from "./views/header.js";
+import { mountPractice } from "./views/practice.js";
+import { mountReview } from "./views/review.js";
+import { mountLibrary } from "./views/library.js";
+import { mountTelc } from "./views/telc.js";
+import { mountManage } from "./views/manage.js";
+import { mountAdd } from "./views/add.js";
+import { mountMaterial } from "./views/material.js";
+import { mountWriting } from "./views/writing.js";
+
+const LOAD_TIMEOUT_MS = 10_000;
+
+startRouter(["ueben", "sichten", "sammlung", "telc", "material", "verwalten", "neu"]);
+
+const { db, sample, tts, dictation, downloads, assets } = await connect();
+const notice = createNotice($("#status"));
+const store = createStore(db, { onError: notice.show, assets });
+const context = { store, notice, sample, downloads, speech: createSpeech({ tts, dictation, onError: notice.show }) };
+
+const views = [mountHeader, mountPractice, mountReview, mountLibrary, mountTelc, mountWriting, mountMaterial, mountManage, mountAdd].map(mount => mount(context));
+store.subscribe(() => views.forEach(draw => draw()));
+
+if (!db) {
+  notice.show("Die Sammlung ist nur in Claude verfügbar (angemeldet). Hier siehst du nur den Prüfungsaufbau.");
+} else {
+  const timer = setTimeout(() => notice.show("Die Sammlung lässt sich gerade nicht laden. Öffne die Seite in Claude, um deine Sätze zu sehen."), LOAD_TIMEOUT_MS);
+  const stop = store.subscribe(state => {
+    if (!state.loaded) return;
+    clearTimeout(timer);
+    notice.hide();
+    queueMicrotask(() => stop()); // subscribe calls back synchronously; unsubscribe once that call has returned
+  });
+}

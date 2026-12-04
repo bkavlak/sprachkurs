@@ -1,0 +1,174 @@
+{
+ "teil": "schreiben",
+ "aufgabe": "Du beantwortest eine E-Mail oder einen Brief (persönlich oder halbformell) und schreibst etwas zu allen vier Leitpunkten. 30 Minuten, 45 Punkte, kein Wörterbuch.",
+ "ablauf": "Zeitplan: 5 Min. planen (Reihenfolge der Punkte, Stichworte), 20 Min. schreiben, 5 Min. kontrollieren. Richtwert: 2–3 Sätze pro Leitpunkt.",
+ "schritte": [
+  {
+   "titel": "Betreff, Ort und Datum",
+   "tun": "Eine kurze Betreffzeile (die Aufgabe im telc-Prüfungstraining verlangt einen passenden Betreff), bei einem Brief Ort und Datum oben rechts: beides gehört zum Adressatenbezug.",
+   "redemittel": [
+    "Betreff: Benjamins Geburtstag",
+    "Betreff: Neuigkeiten und ein Spaziergang mit Max",
+    "Köln, 12. Dezember 2026"
+   ]
+  },
+  {
+   "titel": "Anrede",
+   "tun": "Passend zur erhaltenen Mail: du oder Sie, und dann durchgehend gleich bleiben. Nach dem Komma klein weiterschreiben.",
+   "redemittel": [
+    "Liebe Maria,",
+    "Lieber Thomas,",
+    "Liebe Frau Weber,",
+    "Sehr geehrter Herr Becker,",
+    "Sehr geehrte Damen und Herren,"
+   ]
+  },
+  {
+   "titel": "Einleitung: Bezug auf die Mail",
+   "tun": "1–2 Sätze: bedanken, auf die erhaltene Mail reagieren, sagen, warum du schreibst.",
+   "redemittel": [
+    "vielen Dank für deine E-Mail. Ich habe mich sehr darüber gefreut.",
+    "entschuldige bitte, dass ich erst jetzt antworte.",
+    "vielen Dank für Ihre Nachricht.",
+    "ich schreibe Ihnen, weil ich eine Frage zu … habe.",
+    "Danke für deinen Brief."
+   ]
+  },
+  {
+   "titel": "Die vier Leitpunkte",
+   "tun": "Alle vier Punkte bearbeiten, in einer sinnvollen Reihenfolge, jeden mit 2–3 Sätzen und einer Begründung. Sätze mit Konnektoren verbinden.",
+   "redemittel": [
+    "Zuerst möchte ich dir erzählen, dass …",
+    "Außerdem habe ich …",
+    "Mein Lieblingsfach ist …, weil …",
+    "Deshalb würde ich vorschlagen, dass wir …",
+    "Hättest du Lust, mich im Sommer zu besuchen?",
+    "Könnten Sie mir bitte mitteilen, ob …?",
+    "Zum Schluss noch eine Frage: …",
+    "Du hast mich gefragt, ob du ihm ein Zimmer vermieten sollst.",
+    "Ich finde die Idee super, weil er dann nicht mehr so viel Stress hat."
+   ]
+  },
+  {
+   "titel": "Schluss",
+   "tun": "1 Satz Ausblick: um Antwort bitten, sich freuen, Grüße ausrichten.",
+   "redemittel": [
+    "Ich freue mich schon auf deine Antwort.",
+    "Schreib mir bald!",
+    "Ich hoffe auf eine baldige Antwort.",
+    "Vielen Dank im Voraus für Ihre Hilfe."
+   ]
+  },
+  {
+   "titel": "Gruß und Name",
+   "tun": "Gruß passend zur Anrede, darunter dein Name.",
+   "redemittel": [
+    "Viele Grüße",
+    "Liebe Grüße",
+    "Herzliche Grüße",
+    "Mit freundlichen Grüßen"
+   ]
+  },
+  {
+   "titel": "Kontrolle",
+   "tun": "Sind alle vier Punkte da? Verb auf Position 2, im Nebensatz am Ende; Nomen groß; du/Sie einheitlich; Endungen und Artikel prüfen.",
+   "redemittel": []
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "I Berücksichtigung der Leitpunkte",
+   "was": "A alle vier, B drei, C zwei, D einer oder keiner inhaltlich angemessen bearbeitet",
+   "skala": "A 5 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "II Kommunikative Gestaltung",
+   "was": "sinnvolle Reihenfolge, Verknüpfung der Sätze, passende Ausdrucksweise, Adressatenbezug (Datum, Anrede, Gruß)",
+   "skala": "A 5 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "III Formale Richtigkeit",
+   "was": "Satzbau, Formen, Rechtschreibung",
+   "skala": "A 5 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "IV Zusatzpunkte",
+   "was": "je 1 Punkt für überdurchschnittliche Vielfalt (Wortschatz, Strukturen) und Umfang; nicht bei A A A und nicht, wenn ein Kriterium C oder schlechter ist",
+   "skala": "+1 / +1"
+  },
+  {
+   "name": "Gesamt",
+   "was": "Summe × 3, also höchstens 45 Punkte. D bei Kriterium I oder III: der ganze Text bekommt 0 Punkte.",
+   "skala": "max. 45"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "Bevor du schreibst: eine passende Reihenfolge der Punkte, eine Einleitung, einen Schluss und die Anrede überlegen (steht so in der Aufgabe).",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Die Aufgabe sagt: vorher eine passende Reihenfolge der Punkte, einen passenden Betreff, eine Anrede, eine Einleitung und einen Schluss überlegen.",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Alle vier Leitpunkte sind Pflicht: Wer nur einen oder keinen bearbeitet, bekommt für den ganzen Text 0 Punkte.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Datum, Anrede und Gruß zählen beim Kriterium Kommunikative Gestaltung: nicht vergessen.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Wörterbücher und Handys sind in der schriftlichen Prüfung nicht erlaubt.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Lieber einfach und richtig als kompliziert und falsch. Unbekannte Wörter umschreiben, keine englischen Wörter und keine Lücken.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Die vier Punkte in der Aufgabe nummerieren und beim Kontrollieren abhaken.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Reihenfolge: Betreff, (bei einem Brief Ort und Datum), Anrede mit Komma, Einleitungssatz, die vier Punkte in deiner Reihenfolge, Schlusssatz, Gruß, Name.",
+   "quelle": "Video: E-Mail + Brief schreiben – Live-Vorbereitung (Judi Aegi)"
+  },
+  {
+   "text": "Fällt dir kein Betreff ein, nimm den Anlass aus der Aufgabe (z. B. „Viele Neuigkeiten“).",
+   "quelle": "Video: E-Mail + Brief schreiben – Live-Vorbereitung (Judi Aegi)"
+  },
+  {
+   "text": "Anrede und Gruß kannst du aus der erhaltenen Mail übernehmen. In einer persönlichen Mail kein „Mit freundlichen Grüßen“ und kein „Ihnen“.",
+   "quelle": "Video: E-Mail + Brief schreiben – Live-Vorbereitung (Judi Aegi)"
+  },
+  {
+   "text": "Laut Video braucht eine E-Mail kein Datum (sie hat schon eins), ein Brief schon. Die offiziellen Kriterien nennen das Datum beim Adressatenbezug: ein Datum schadet nie.",
+   "quelle": "Video: E-Mail + Brief schreiben – Live-Vorbereitung (Judi Aegi)"
+  },
+  {
+   "text": "In jeden Leitpunkt mindestens einen Nebensatz (weil, dass, ob) einbauen: Das zeigt Strukturen und bringt Punkte bei der Vielfalt.",
+   "quelle": "Video: Schreiben (Brief) & Sprechen (Meinung) (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021): Aufgaben und Bewertungskriterien",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Writing Guide",
+   "url": "https://deutsch-pruefung.de/blog/telc-b1-writing-guide"
+  },
+  {
+   "titel": "telc Prüfungstraining B1 (2025), Übungstests 1 und 2: Schreiben (Fotos)"
+  },
+  {
+   "titel": "Video: E-Mail + Brief schreiben – Live-Vorbereitung (Judi Aegi)"
+  },
+  {
+   "titel": "Video: Schreiben (Brief) & Sprechen (Meinung) (Judi Aegi)"
+  }
+ ]
+}

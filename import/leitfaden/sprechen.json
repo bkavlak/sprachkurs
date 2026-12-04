@@ -1,0 +1,51 @@
+{
+ "teil": "sprechen",
+ "aufgabe": "Die mündliche Prüfung als Ganzes: 20 Minuten Vorbereitung allein, dann ca. 15 Minuten Gespräch zu zweit (Teil 1 ca. 3, Teil 2 und 3 je ca. 6 Minuten).",
+ "ablauf": "Teil 1 bereitest du zu Hause vor; die 20 Minuten nutzt du für Notizen zu Teil 2 und Teil 3. Details zu den Teilen stehen in den Leitfäden für Sprechen Teil 1, 2 und 3.",
+ "schritte": [
+  {
+   "titel": "Vorbereitung: Teil 1 zu Hause",
+   "tun": "Teil 1 ist immer gleich (Name, Herkunft, Wohnen, Familie, wo du Deutsch gelernt hast, Beruf, Sprachen). Antworten und Fragen zu Hause vorbereiten, damit die 20 Minuten für Teil 2 und 3 bleiben.",
+   "redemittel": []
+  },
+  {
+   "titel": "Notizen für Teil 2",
+   "tun": "Die Aussagen der Person sofort in der 3. Person notieren (Er sagt, dass … / Er findet, dass … / weil …). Dazu 3 Punkte zu deiner eigenen Meinung und 3 W-Fragen an deinen Partner, eine davon im Perfekt.",
+   "redemittel": [
+    "Er sagt, dass er gern mit dem Bus fährt, weil er kein Auto hat.",
+    "Er findet, dass das Deutschlandticket bequem ist.",
+    "Wann bist du das letzte Mal mit dem Zug gefahren?"
+   ]
+  },
+  {
+   "titel": "Notizen für Teil 3",
+   "tun": "Zu jedem Leitpunkt einen Vorschlag als ganzen Satz und eine passende Frage notieren. Rechne damit, dass dein Partner andere Ideen hat.",
+   "redemittel": [
+    "Ich schlage vor, dass wir das Fest am Wochenende feiern.",
+    "Ich denke, dass ungefähr 30 Personen kommen.",
+    "Sollen wir die Tische und Stühle mieten?",
+    "Wo sollen die Gäste übernachten?",
+    "Welches Essen und welche Getränke brauchen wir?"
+   ]
+  }
+ ],
+ "kriterien": [],
+ "tipps": [
+  {
+   "text": "Auf den Notizzettel nur Stichworte und Satzanfänge: Du darfst ihn mitnehmen, aber nicht ablesen.",
+   "quelle": "Video: Mündliche Prüfung – 20 Minuten Vorbereitungszeit (Judi Aegi)"
+  },
+  {
+   "text": "Teil 3 ist wie ein echtes Gespräch im Café: einfach Punkt für Punkt über die Leitpunkte sprechen, ohne Angst. Sprechen lernt man nur durch Sprechen.",
+   "quelle": "Video: Sprechen – ganz einfach, wenn du weißt, wie (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "Video: Mündliche Prüfung – 20 Minuten Vorbereitungszeit (Judi Aegi)"
+  },
+  {
+   "titel": "Video: Sprechen – ganz einfach, wenn du weißt, wie (Judi Aegi)"
+  }
+ ]
+}

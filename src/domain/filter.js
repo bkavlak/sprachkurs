@@ -1,0 +1,30 @@
+/** Filtering and sorting for the Verwalten table. */
+import { statusOf, searchText } from "./phrases.js";
+import { boxOf } from "./srs.js";
+
+/** Every field empty = no restriction. `from`/`to` are inclusive days; `level` is "", "nie", "schwach" (box 0–2) or "sitzt" (box 3–5). */
+export const EMPTY_FILTER = Object.freeze({ q: "", from: "", to: "", struktur: "", thema: "", status: "", quelle: "", level: "" });
+
+const LEVEL = {
+  nie: g => !g,
+  schwach: g => !!g && g.box <= 2,
+  sitzt: g => !!g && g.box >= 3,
+};
+
+export function matches(p, f, progress) {
+  const date = p.datum || "";
+  return (!f.q || searchText(p).includes(f.q.toLowerCase()))
+    && (!f.from || date >= f.from) && (!f.to || date <= f.to)
+    && (!f.struktur || p.struktur === f.struktur)
+    && (!f.thema || p.thema === f.thema)
+    && (!f.status || statusOf(p) === f.status)
+    && (!f.quelle || p.quelle === f.quelle)
+    && (!f.level || LEVEL[f.level](progress[p.id]));
+}
+
+/** Sorted copy. `key` is a phrase field, "status" or "box"; `dir` 1 ascending, -1 descending; ties keep a stable id order. */
+export function sortRows(rows, { key, dir }, progress) {
+  const value = p => key === "box" ? boxOf(progress, p.id) : key === "status" ? statusOf(p) : (p[key] || "");
+  const compare = key === "box" ? (a, b) => a - b : (a, b) => a.localeCompare(b, "de");
+  return [...rows].sort((a, b) => dir * compare(value(a), value(b)) || a.id.localeCompare(b.id));
+}

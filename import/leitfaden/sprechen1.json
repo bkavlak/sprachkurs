@@ -1,0 +1,107 @@
+{
+ "teil": "sprechen1",
+ "aufgabe": "Kontaktaufnahme: Ihr lernt euch in einem lockeren Gespräch kennen, erzählt von euch und stellt einander Fragen. Die Stichpunkte auf dem Blatt helfen, ihr dürft auch über anderes sprechen.",
+ "ablauf": "ca. 3 Minuten, 15 Punkte. Die Prüfer können ein Zusatzthema ansprechen, z. B. Wochenende oder Hobbys.",
+ "schritte": [
+  {
+   "titel": "Begrüßen, du oder Sie klären",
+   "tun": "Kurz begrüßen und vorschlagen, wie ihr euch ansprecht.",
+   "redemittel": [
+    "Hallo, ich bin … Wollen wir uns duzen?",
+    "Freut mich, dich kennenzulernen.",
+    "Wollen wir du oder Sie sagen?",
+    "Lass uns du sagen."
+   ]
+  },
+  {
+   "titel": "Von dir erzählen",
+   "tun": "Stichpunkte vom Blatt: Name, Herkunft, Wohnen, Familie, wo du Deutsch gelernt hast, Beruf, Sprachen. Nicht alles auf einmal, sondern abwechselnd.",
+   "redemittel": [
+    "Ich komme aus der Türkei, aus Izmir.",
+    "Ich wohne seit zwei Jahren in …, in einer kleinen Wohnung.",
+    "Deutsch habe ich zuerst in einem Kurs an der Volkshochschule gelernt.",
+    "Ich arbeite als … / Ich mache gerade eine Ausbildung als …",
+    "Ich spreche Türkisch, Englisch und ein bisschen Deutsch."
+   ]
+  },
+  {
+   "titel": "Fragen stellen und reagieren",
+   "tun": "Zu jedem Punkt zurückfragen und auf die Antwort eingehen. Nachfragen zählt positiv.",
+   "redemittel": [
+    "Und du? Woher kommst du?",
+    "Wie lange lernst du schon Deutsch?",
+    "Das ist ja interessant! Erzähl mal mehr.",
+    "Wie meinst du das?"
+   ]
+  },
+  {
+   "titel": "Zusatzfragen der Prüfer",
+   "tun": "Kurz antworten, mit einem Beispiel oder einer Begründung.",
+   "redemittel": [
+    "Am Wochenende gehe ich gern …, weil …",
+    "In meiner Freizeit … ich am liebsten …"
+   ]
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "I Ausdrucksfähigkeit",
+   "was": "passende Ausdrucksweise für Inhalt und Rolle, Wortschatz, Sprechabsicht erreicht",
+   "skala": "A 4 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "II Aufgabenbewältigung",
+   "was": "Gesprächsbeteiligung, Gesprächsstrategien (auch Umschreiben, Nachfragen), Flüssigkeit",
+   "skala": "A 4 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "III Formale Richtigkeit",
+   "was": "Satzbau und Formen (Endungen, Verbposition)",
+   "skala": "A 4 · B 3 · C 1 · D 0"
+  },
+  {
+   "name": "IV Aussprache und Intonation",
+   "was": "Abweichungen erschweren das Verständnis nicht",
+   "skala": "A 3 · B 2 · C 1 · D 0"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "Gefragt ist ein lebendiges, natürliches Gespräch: Geh auf die Argumente deines Partners ein. Nachfragen und gegenseitige Hilfe werden positiv bewertet.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "In den 20 Minuten Vorbereitung darfst du Stichworte notieren und im Gespräch benutzen. Ganze Sätze ablesen ist nicht erlaubt.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Sprich mit deinem Partner, nicht mit den Prüfern: Die Prüfer moderieren nur und greifen ein, wenn das Gespräch stockt oder einer zu viel redet.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Auswendig gelernte Monologe fallen auf: Dann stellen die Prüfer Zusatzfragen. Lieber kurze, natürliche Beiträge und abwechseln.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Verbinde Sätze mit weil, deshalb, aber, trotzdem: Das zeigt Struktur und gibt Punkte bei der Ausdrucksfähigkeit.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Am Anfang von Teil 1 klären, ob ihr du oder Sie sagt. Teil 1 ist immer gleich: zu Hause Antworten und Fragen üben.",
+   "quelle": "Video: Mündliche Prüfung – 20 Minuten Vorbereitungszeit (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021): Aufgaben und Bewertungskriterien",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Sprechen",
+   "url": "https://deutsch-pruefung.de/telc/b1/sprechen"
+  },
+  {
+   "titel": "Video: Mündliche Prüfung – 20 Minuten Vorbereitungszeit (Judi Aegi)"
+  }
+ ]
+}

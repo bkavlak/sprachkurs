@@ -1,0 +1,112 @@
+{
+ "teil": "sprachbausteine",
+ "aufgabe": "Zwei Lückentexte (meist Briefe oder E-Mails) mit je 10 Lücken, 30 Punkte (je Teil 15). Teil 1: für jede Lücke a, b oder c, vor allem Grammatik. Teil 2: 15 Wörter a–o für 10 Lücken, jedes Wort nur einmal.",
+ "ablauf": "Gehört zu den 90 Minuten mit dem Leseverstehen. Richtwert: je Teil ca. 15 Minuten (Prep-Sites).",
+ "schritte": [
+  {
+   "titel": "Text überfliegen",
+   "tun": "Erst den ganzen Text lesen: Wer schreibt wem, warum, du oder Sie?",
+   "redemittel": []
+  },
+  {
+   "titel": "Teil 1: Optionen grammatisch prüfen",
+   "tun": "Jede Option in den Satz einsetzen und systematisch prüfen: Kasus nach Präposition oder Verb, Verbform (Partizip, Perfekt mit haben/sein), Verbposition, Konnektor, Fragewort. Nicht nur nach der Bedeutung entscheiden.",
+   "redemittel": [
+    "Vielen Dank für deinen Tipp. (für + Akkusativ)",
+    "Mein Bruder ist sauer auf mich. (auf + Akkusativ)",
+    "Ich habe im Internet ein Spiel gefunden.",
+    "Ärgerlich, vor allem weil meine Dateien weg sind. (weil: Verb am Ende)",
+    "Ich soll nichts herunterladen, ohne ihn vorher zu fragen.",
+    "Schreib mir, was du davon hältst.",
+    "Ich interessiere mich für den Kurs. (sich interessieren für + Akk.)",
+    "Es ist wichtig, dass der Kurs am Abend stattfindet.",
+    "Ich würde mich über eine Antwort freuen."
+   ]
+  },
+  {
+   "titel": "Teil 2: Wortliste sortieren",
+   "tun": "Die 15 Wörter nach Wortart sortieren. Sie stehen schon in der richtigen Form, es geht um Bedeutung und Satzbau. Für jede Lücke überlegen, welche Wortart fehlt; leichte Lücken zuerst, benutzte Wörter streichen. 5 Wörter bleiben übrig.",
+   "redemittel": [
+    "Konnektoren: denn, deshalb, damit, ob, oder, während",
+    "Relativpronomen: die, denen, was",
+    "Ich möchte gern wissen, ob ich einen Kurs besuchen kann.",
+    "Ich kann nach Frankfurt kommen, um mich vorzustellen."
+   ]
+  },
+  {
+   "titel": "Kontrolle",
+   "tun": "Den Text mit deinen Lösungen noch einmal ganz lesen und alles auf den Antwortbogen übertragen. Nichts leer lassen.",
+   "redemittel": []
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "Teil 1",
+   "was": "10 Lücken, a/b/c",
+   "skala": "max. 15"
+  },
+  {
+   "name": "Teil 2",
+   "was": "10 Lücken aus 15 Wörtern",
+   "skala": "max. 15"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "Typische Fehler: Verbposition im Nebensatz vergessen, ähnliche Präpositionen verwechseln (für, seit, vor), nur nach der Bedeutung statt nach der Grammatik wählen.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Häufig geprüft: Präpositionen mit Kasus, Verben mit Präposition, Konnektoren (weil, dass, obwohl, wenn), Relativpronomen, Adjektivendungen, Konjunktiv II.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Teil 2: Signalwörter im Satz helfen: aber/jedoch zeigt einen Gegensatz, und/auch eine Ergänzung.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Auch hier immer eine Lösung markieren: Bei telc gibt es für falsche Antworten keine Minuspunkte (laut telc-Prüfungstraining, Lesen Teil 1).",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  },
+  {
+   "text": "Frag bei jeder Lücke zuerst: Was macht im Kontext Sinn, und was braucht der Satz grammatisch? Gefühl und Grammatik zusammen.",
+   "quelle": "Video: Sprachbausteine Training (telc + DTZ) (Judi Aegi)"
+  },
+  {
+   "text": "Deutsche Lieder hören und mitsingen: So hörst du Präpositionen, Perfekt und Konjunktionen immer wieder, und die Sprachbausteine fallen leichter.",
+   "quelle": "Video: Sprachbausteine Training (telc + DTZ) (Judi Aegi)"
+  },
+  {
+   "text": "Teil 2: Erst die Wortart bestimmen, die fehlt. Nach einem konjugierten Modalverb steht der Infinitiv am Ende; ein Konnektor leitet einen Nebensatz ein (Verb am Ende). In der Box gibt es oft nur ein Nomen.",
+   "quelle": "Video: Sprachbausteine 2 & Lesen Teil 1 – 30 Minuten Training (Judi Aegi)"
+  },
+  {
+   "text": "Zeitplan im Video: ca. 10 Minuten für Sprachbausteine Teil 2, ca. 20 Minuten für Lesen Teil 1.",
+   "quelle": "Video: Sprachbausteine 2 & Lesen Teil 1 – 30 Minuten Training (Judi Aegi)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021)",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "telc Prüfungstraining Zertifikat Deutsch / telc Deutsch B1 (2025), Probekapitel Lesen Teil 1",
+   "url": "https://www.telc.net/fileadmin/user_upload/Downloads_Verlag/Pruefungstraining_telc_Deutsch_B1/Probekapitel/V01-4014-TPR-2501A_Pruefungstraining_Zertifikat_Deutsch_telc_Deutsch_B1_Probekapitel_WEB.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Reading Guide",
+   "url": "https://deutsch-pruefung.de/blog/telc-b1-reading-guide"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Ultimate Guide",
+   "url": "https://deutsch-pruefung.de/blog/telc-b1-ultimate-guide"
+  },
+  {
+   "titel": "Video: Sprachbausteine Training (telc + DTZ) (Judi Aegi)"
+  },
+  {
+   "titel": "Video: Sprachbausteine 2 & Lesen Teil 1 – 30 Minuten Training (Judi Aegi)"
+  }
+ ]
+}

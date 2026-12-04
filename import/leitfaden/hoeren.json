@@ -1,0 +1,88 @@
+{
+ "teil": "hoeren",
+ "aufgabe": "Drei Teile mit Richtig/Falsch-Aussagen, ca. 30 Minuten, 75 Punkte (je Teil 25). Auf dem Antwortbogen: + für richtig, − für falsch.",
+ "ablauf": "Teil 1: 5 kurze Texte, nur EINMAL, vorher 30 Sekunden Lesezeit. Teil 2: ein Gespräch (z. B. Radiointerview), ZWEIMAL, vorher 1 Minute Lesezeit, 10 Aussagen. Teil 3: 5 kurze Texte (z. B. Ansagen, Nachrichten), jeder ZWEIMAL, 5 Aussagen.",
+ "schritte": [
+  {
+   "titel": "Vor dem Hören: Aussagen lesen",
+   "tun": "Die Lesezeit voll nutzen: Schlüsselwörter in jeder Aussage unterstreichen und überlegen, worauf du achten musst (wer, was, wann, wie viel).",
+   "redemittel": [
+    "Achte auf Verneinungen: nicht, kein, nie, niemand",
+    "Achte auf Wendepunkte: aber, sondern, trotzdem, eigentlich"
+   ]
+  },
+  {
+   "titel": "Teil 1: Globalverstehen, nur einmal",
+   "tun": "Auf die Hauptaussage achten, nicht auf jedes Wort. Sofort entscheiden und zur nächsten Aussage gehen.",
+   "redemittel": []
+  },
+  {
+   "titel": "Teil 2: Detailverstehen, zweimal",
+   "tun": "Beim ersten Hören vorläufig markieren, beim zweiten Hören kontrollieren und unsichere Aussagen entscheiden.",
+   "redemittel": []
+  },
+  {
+   "titel": "Teil 3: Selektives Verstehen, zweimal",
+   "tun": "Gezielt auf die eine Information achten, die die Aussage prüft: Uhrzeit, Preis, Ort, Name, Zahl.",
+   "redemittel": []
+  },
+  {
+   "titel": "Übertragen",
+   "tun": "+ für richtig, − für falsch auf dem Antwortbogen. Nichts leer lassen.",
+   "redemittel": []
+  }
+ ],
+ "kriterien": [
+  {
+   "name": "Teil 1",
+   "was": "5 Aussagen, einmal gehört",
+   "skala": "max. 25"
+  },
+  {
+   "name": "Teil 2",
+   "was": "10 Aussagen, zweimal gehört",
+   "skala": "max. 25"
+  },
+  {
+   "name": "Teil 3",
+   "was": "5 Aussagen, zweimal gehört",
+   "skala": "max. 25"
+  }
+ ],
+ "tipps": [
+  {
+   "text": "Teil 1 hörst du nur einmal: Die 30 Sekunden Lesezeit vorher sind entscheidend.",
+   "quelle": "telc Übungstest (offiziell)"
+  },
+  {
+   "text": "Beim ersten Hören den Inhalt verstehen, beim zweiten die Antworten bestätigen.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Kurze Notizen mit Symbolen und Abkürzungen machen, keine ganzen Sätze.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Eine Aussage ist schon falsch, wenn ein Detail nicht stimmt (Zeit, Ort, Person, Verneinung).",
+   "quelle": "Recherche: Prüfungsvorbereitung"
+  },
+  {
+   "text": "Auch hier immer etwas markieren: Bei telc gibt es für falsche Antworten keine Minuspunkte (laut telc-Prüfungstraining, Lesen Teil 1).",
+   "quelle": "telc Prüfungstraining B1 (offiziell)"
+  }
+ ],
+ "quellen": [
+  {
+   "titel": "telc Übungstest 1, Zertifikat Deutsch für Jugendliche / telc Deutsch B1 Schule (2021)",
+   "url": "https://shop.telc.net/media/catalog/product/file/2/0/20201223_5001_b00-010103_web_1.pdf"
+  },
+  {
+   "titel": "telc Prüfungstraining Zertifikat Deutsch / telc Deutsch B1 (2025), Probekapitel Lesen Teil 1",
+   "url": "https://www.telc.net/fileadmin/user_upload/Downloads_Verlag/Pruefungstraining_telc_Deutsch_B1/Probekapitel/V01-4014-TPR-2501A_Pruefungstraining_Zertifikat_Deutsch_telc_Deutsch_B1_Probekapitel_WEB.pdf"
+  },
+  {
+   "titel": "deutsch-pruefung.de: telc B1 Ultimate Guide",
+   "url": "https://deutsch-pruefung.de/blog/telc-b1-ultimate-guide"
+  }
+ ]
+}
