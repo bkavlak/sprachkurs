@@ -89,7 +89,7 @@ The Schreiben trainer gives you a 30-minute e-mail task and grades it the way te
 </table>
 
 You can also collect your teacher's WhatsApp phrases, sort them in **Sichten**, and file book pages and YouTube videos
-by exam part in **Material**. **Shadowing** lets you listen and speak along.
+by exam part in **Material**. **Shadowing** lets you listen and speak along (🔊🎙 in Claude on a computer).
 
 <div align="center">
 <img src="docs/media/mobile.png" alt="Sprachkurs on a phone" width="260">
@@ -98,7 +98,14 @@ by exam part in **Material**. **Shadowing** lets you listen and speak along.
 
 ## 🚀 Use it
 
-| | How | Your data | Claude features |
+> [!IMPORTANT]
+> **To listen and speak, open the app in Claude.** The 🔊 Anhören voice, the 🎙 microphone (Shadowing, speaking
+> partner) and all of Claude's feedback come from the Claude runtime. They work only when the app runs as a Claude
+> artifact on a computer: the Claude desktop app or claude.ai in Chrome or Edge.
+> In a plain browser (the hosted link or `npm run serve`) you can still practise reading, cloze and flashcards with
+> spaced repetition, but there is **no audio and no microphone**. The app shows a note about this when it starts.
+
+| | How | Your data | 🔊 Listen · 🎙 Speak · Claude feedback |
 |---|---|---|---|
 | 🌐 **Browser** | Open **[bkavlak.github.io/sprachkurs](https://bkavlak.github.io/sprachkurs/)** | In your browser only (`localStorage`) | — |
 | 💻 **Locally** | `git clone` then `npm run serve` → http://localhost:4173 | In your browser only | — |
@@ -113,8 +120,9 @@ npm run serve      # ES modules don't load from file://, so any static server wo
 
 > [!NOTE]
 > Outside Claude, nothing leaves your device. Clearing your browser's site data deletes it, so back up with
-> **Verwalten → CSV export**. These features need Claude and are switched off outside it: Neuer Kontext, the speaking
-> partner, Schreiben grading, Lücke explanations, reading words from photos, and the Claude voice.
+> **Verwalten → CSV export**. Switched off outside Claude: Anhören, microphone input, Neuer Kontext, the speaking
+> partner, Schreiben grading, Lücke explanations and reading words from photos. The Claude mobile apps don't offer
+> the voice or the microphone either, so use a computer for Shadowing.
 
 ## 🧱 How it's built
 

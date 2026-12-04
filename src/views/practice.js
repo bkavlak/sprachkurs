@@ -196,7 +196,7 @@ export function mountPractice({ store, speech, sample, notice }) {
         speech.speakButton(p.de), speech.speakButton(p.de, { rate: 0.75, label: "🐢 langsam" }),
         el("button", { class: "btn small", onclick: () => { s.reps++; speech.say(p.de); draw(); } },
           s.reps < SHADOW_REPS ? "Abspielen und mitsprechen" : "Nochmal mitsprechen"))
-        : el("p", { class: "muted" }, "Anhören geht nur am Computer (Claude-App oder Browser). Hier: lies den Satz laut, tippe ihn an zum Verdecken und sprich ihn nach."),
+        : el("p", { class: "muted" }, "Anhören gibt es nur mit Claudes Stimme: öffne die App in Claude am Computer (Claude-App oder claude.ai). Hier: lies den Satz laut, tippe ihn an zum Verdecken und sprich ihn nach."),
       el("div", { class: "row" }, said, speech.micButton(said)),
       result,
       ratingButtons(p),

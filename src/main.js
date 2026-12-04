@@ -3,7 +3,7 @@ import { connect } from "./platform.js";
 import { createStore } from "./store.js";
 import { createSpeech } from "./ui/speech.js";
 import { createNotice } from "./ui/notice.js";
-import { $ } from "./ui/dom.js";
+import { $, el } from "./ui/dom.js";
 import { startRouter } from "./router.js";
 import { mountHeader } from "./views/header.js";
 import { mountPractice } from "./views/practice.js";
@@ -19,13 +19,15 @@ const LOAD_TIMEOUT_MS = 10_000;
 
 startRouter(["ueben", "sichten", "sammlung", "telc", "material", "verwalten", "neu"]);
 
-const { db, sample, tts, dictation, downloads, assets } = await connect();
+const { db, sample, tts, dictation, downloads, assets, local } = await connect();
 const notice = createNotice($("#status"));
 const store = createStore(db, { onError: notice.show, assets });
 const context = { store, notice, sample, downloads, speech: createSpeech({ tts, dictation, onError: notice.show }) };
 
 const views = [mountHeader, mountPractice, mountReview, mountLibrary, mountTelc, mountWriting, mountMaterial, mountManage, mountAdd].map(mount => mount(context));
 store.subscribe(() => views.forEach(draw => draw()));
+
+if (local) showLocalModeNote();
 
 if (!db) {
   notice.show("Die Sammlung ist nur in Claude verfügbar (angemeldet). Hier siehst du nur den Prüfungsaufbau.");
@@ -37,4 +39,17 @@ if (!db) {
     notice.hide();
     queueMicrotask(() => stop()); // subscribe calls back synchronously; unsubscribe once that call has returned
   });
+}
+
+/** Outside Claude the app works, but without voice, microphone and Claude's feedback: say so once, until dismissed. */
+function showLocalModeNote() {
+  const KEY = "sprachkurs:local-note-dismissed";
+  if (localStorage.getItem(KEY)) return;
+  const note = el("div", { class: "notice info", role: "note" },
+    el("p", {}, el("b", {}, "Ohne Claude: "), "Deine Daten bleiben in diesem Browser. ",
+      el("b", {}, "Anhören, Sprechen per Mikrofon"), " und Claudes Feedback (Neuer Kontext, Prüfungspartner, Schreiben, Lücke-Erklärungen) gibt es nur, wenn du die App in Claude öffnest. "),
+    el("div", { class: "row" },
+      el("a", { class: "btn small", href: "https://github.com/bkavlak/sprachkurs#-use-it", target: "_blank", rel: "noopener" }, "So geht’s"),
+      el("button", { class: "btn small", onclick: () => { localStorage.setItem(KEY, "1"); note.remove(); } }, "Verstanden")));
+  $("#status").before(note);
 }

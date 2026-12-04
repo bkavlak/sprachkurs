@@ -13,6 +13,6 @@ export async function connect() {
   const resolved = await Promise.all(CAPABILITIES.map(name => claude?.use ? claude.use(name).catch(() => null) : null));
   const caps = Object.fromEntries(CAPABILITIES.map((name, i) => [name, resolved[i]]));
   // Only outside Claude: inside, a null db means signed out or declined, and a silent local copy would split the data.
-  if (!claude?.use) caps.db = createLocalDb();
+  if (!claude?.use) Object.assign(caps, { db: createLocalDb(), local: true });
   return caps;
 }

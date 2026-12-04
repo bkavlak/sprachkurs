@@ -228,3 +228,8 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 .packbar.fresh .packbar-note { color: var(--pen) }
 @keyframes pack-in { from { transform: scale(.96); opacity: 0 } to { transform: none; opacity: 1 } }
 @media (prefers-reduced-motion: reduce) { .packbar.fresh { animation: none } }
+
+/* Outside Claude: what needs Claude */
+.notice.info { box-shadow: inset 4px 0 0 var(--gold), var(--shadow); color: var(--ink) }
+.notice.info { margin-bottom: 16px }
+.notice.info p { margin: 0 0 8px }
