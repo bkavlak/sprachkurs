@@ -4,6 +4,7 @@
  * done when every card was answered without HARD. Then the next pack starts from the (re-ordered) due queue.
  */
 import { isDue, boxOf } from "./srs.js";
+import { daysSince } from "./dates.js";
 
 export const PACK_SIZE = 7;
 const AGAIN_AFTER = 2; // other cards before a HARD card returns: soon, but not straight away
@@ -50,8 +51,48 @@ export function packSummary(ids, progress, day) {
   };
 }
 
-/** What starting Paket `no` practises: its due cards, or all of them when none is due (an extra round). */
-export function packToPractise(ids, progress, day) {
-  const due = ids.filter(id => isDue(progress, id, day));
+/** What starting a pack practises: its due cards (and any in `alsoIds`, e.g. today's focus), or all of them
+ * when none is due (an extra round). */
+export function packToPractise(ids, progress, day, alsoIds = new Set()) {
+  const due = ids.filter(id => isDue(progress, id, day) || alsoIds.has(id));
   return { ...newPack(due.length ? due : ids), extra: !due.length };
+}
+
+const STALE_DAYS = 3; // a pack untouched this long (or with cards this overdue) is "lange nicht geübt"
+
+/**
+ * The pack overview in the order worth learning in: every pack once, in the first group it fits —
+ *   focus  has cards in today's focus (`focusIds`) that are due or not yet practised today
+ *   weak   has due cards you got wrong (box ≤ 1 or wrong ≥ 2): fix mistakes while they are fresh
+ *   stale  practised before, but not for STALE_DAYS days, or its due cards are that overdue
+ *   due    other due cards
+ *   fresh  never practised: new material, in pack order
+ *   done   nothing due today
+ * Each entry is `{no, ids, due, boxes, last, weak, overdue, focus}` (overdue: days the oldest due card is late).
+ */
+export function packGroups(packs, progress, day, focusIds = new Set()) {
+  const groups = { focus: [], weak: [], stale: [], due: [], fresh: [], done: [] };
+  packs.forEach((ids, i) => {
+    if (!ids.length) return;
+    const s = { no: i + 1, ids, ...packSummary(ids, progress, day) };
+    const dueIds = ids.filter(id => isDue(progress, id, day));
+    s.weak = dueIds.filter(id => progress[id] && (progress[id].box <= 1 || progress[id].wrong >= 2)).length;
+    s.overdue = Math.max(0, ...dueIds.filter(id => progress[id]).map(id => daysSince(progress[id].due, day)));
+    s.focus = ids.filter(id => focusIds.has(id) && progress[id]?.last !== day).length;
+    const since = s.last ? daysSince(s.last, day) : null;
+    const group = s.focus ? "focus" : !s.due ? "done" : !s.last ? "fresh" : s.weak ? "weak"
+      : since >= STALE_DAYS || s.overdue >= STALE_DAYS ? "stale" : "due";
+    groups[group].push({ ...s, since });
+  });
+  groups.focus.sort((a, b) => b.focus - a.focus || a.no - b.no);
+  groups.weak.sort((a, b) => b.weak - a.weak || a.no - b.no);
+  groups.stale.sort((a, b) => Math.max(b.since, b.overdue) - Math.max(a.since, a.overdue) || a.no - b.no);
+  groups.due.sort((a, b) => b.due - a.due || a.no - b.no);
+  groups.done.sort((a, b) => (a.last || "").localeCompare(b.last || "") || a.no - b.no);
+  return groups;
+}
+
+/** The pack to suggest next: the top of the first group with due cards (focus packs count even when not due). */
+export function nextPack(groups) {
+  return groups.focus[0] || groups.weak[0] || groups.stale[0] || groups.due[0] || groups.fresh[0] || null;
 }

@@ -254,3 +254,13 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 .card-de.heard { color: var(--ink-soft); font-style: italic }
 @media (prefers-reduced-motion: no-preference) { .btn.mic[aria-pressed="true"] { animation: pulse 1.2s ease-in-out infinite } }
 @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--pen) 25%, transparent) } }
+
+/* Pack overview groups */
+.packgroup { display: flex; flex-direction: column; gap: 8px; margin-top: 6px }
+.packgroup-head { gap: 10px; align-items: baseline }
+.packgroup h4 { margin: 0; font: 700 1rem/1.2 var(--display); display: flex; gap: 8px; align-items: center }
+.packgroup.weak .packtile.due { box-shadow: inset 0 0 0 1.5px var(--pen); background: var(--pen-soft) }
+.packgroup.done .packtile { opacity: .8 }
+.today { margin: 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--card-2); font-weight: 600; font-size: .9rem }
+.today.on { background: var(--ok-soft); color: var(--ok) }
+.btn.primary small { display: block; font-weight: 500; font-size: .75rem; opacity: .85 }

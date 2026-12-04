@@ -252,3 +252,31 @@ test("pack summary and what a pack practises", () => {
   const extra = packToPractise(["a"], progress, "2026-12-04");
   assert.deepEqual([extra.todo, extra.extra], [["a"], true]);
 });
+
+import { packGroups, nextPack } from "../src/domain/pack.js";
+
+test("fixed packs: a full last pack makes new phrases open the next pack number", () => {
+  const seven = Array.from({ length: 7 }, (_, i) => ({ id: "a" + i, datum: "2026-12-01" }));
+  const packs = assignPacks([], seven);
+  const more = assignPacks(packs, [...seven, { id: "b1", datum: "2026-12-05" }, { id: "b2", datum: "2026-12-05" }]);
+  assert.deepEqual(more, [packs[0], ["b1", "b2"]]);
+});
+
+test("pack groups: focus, weak, long untouched, due, new and done, in that order of priority", () => {
+  const day = "2026-12-10";
+  const p = (box, due, last, wrong = 0) => ({ box, due, last, seen: 3, wrong });
+  const progress = {
+    w1: p(1, "2026-12-09", "2026-12-08", 1),                // got it wrong → weak
+    s1: p(3, "2026-12-09", "2026-12-02"),                   // last practised 8 days ago → stale
+    d1: p(2, "2026-12-10", "2026-12-09"), d2: p(2, "2026-12-10", "2026-12-09"), // due, recent
+    x1: p(4, "2026-12-20", "2026-12-09"),                   // nothing due → done
+    f1: p(3, "2026-12-20", "2026-12-09"),                   // in focus, not due
+  };
+  const packs = [["w1"], ["s1"], ["d1", "d2"], ["n1"], ["x1"], ["f1"]];
+  const g = packGroups(packs, progress, day, new Set(["f1"]));
+  const nos = k => g[k].map(s => s.no);
+  assert.deepEqual([nos("focus"), nos("weak"), nos("stale"), nos("due"), nos("fresh"), nos("done")], [[6], [1], [2], [3], [4], [5]]);
+  assert.equal(g.stale[0].since, 8);
+  assert.equal(nextPack(g).no, 6);
+  assert.equal(nextPack({ ...g, focus: [] }).no, 1);
+});

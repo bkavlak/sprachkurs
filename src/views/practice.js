@@ -7,7 +7,7 @@
 import { $, $$, el, autoGrow } from "../ui/dom.js";
 import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken } from "../domain/phrases.js";
 import { RATING, boxOf, nextProgress } from "../domain/srs.js";
-import { PACK_SIZE, newPack, afterRating, keepIn, packSummary, packToPractise } from "../domain/pack.js";
+import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack } from "../domain/pack.js";
 import { NO_FOCUS, focusFor, isEmptyFocus, inFocus, focusOptions, focusQueue } from "../domain/focus.js";
 import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt } from "../domain/prompts.js";
 import { toDay, daysUntil, daysSince } from "../domain/dates.js";
@@ -46,14 +46,16 @@ export function mountPractice({ store, speech, sample, notice }) {
     const f = focus();
     return isEmptyFocus(f) ? [] : focusQueue(active(), store.state.progress, toDay(), f).filter(p => inFocus(p, f)).map(p => p.id);
   };
-  const summaries = () => (store.state.packs || []).map((ids, i) => ({ no: i + 1, ids, ...packSummary(ids, store.state.progress, toDay()) }))
-    .filter(s => s.ids.length);
-  const nextDue = (except = null) => summaries().find(s => s.due && s.no !== except) || null;
+  const groups = () => packGroups(store.state.packs || [], store.state.progress, toDay(), new Set(focusIds()));
+  const suggested = (except = null) => {
+    const g = groups();
+    return nextPack(Object.fromEntries(Object.entries(g).map(([k, list]) => [k, list.filter(s => s.no !== except)])));
+  };
   const packTitle = () => pack.no ? `Paket ${pack.no}` : "Fokus-Paket";
 
   /** Starts Paket `no` (its due cards, or all of them as an extra round); `null` starts a focus pack. */
   function startPack(no) {
-    pack = no ? { no, ...packToPractise(store.state.packs[no - 1], store.state.progress, toDay()) }
+    pack = no ? { no, ...packToPractise(store.state.packs[no - 1], store.state.progress, toDay(), new Set(focusIds())) }
       : { no: null, ...newPack(focusIds().slice(0, PACK_SIZE)) };
     graded = new Set();
     current = null;
@@ -131,37 +133,57 @@ export function mountPractice({ store, speech, sample, notice }) {
       el("button", { class: "btn small", onclick: backToPacks }, "Alle Pakete"));
   }
 
-  const ago = day => {
-    const d = daysSince(day, toDay());
-    return d <= 0 ? "heute geübt" : d === 1 ? "gestern geübt" : `vor ${d} Tagen geübt`;
-  };
+  const ago = since => since <= 0 ? "heute geübt" : since === 1 ? "gestern geübt" : `vor ${since} Tagen geübt`;
 
-  // One tile per pack: a mini dot per card coloured by its box, what is due, and when it was last practised.
-  const tile = s => el("button", { class: "packtile" + (s.due ? " due" : ""), onclick: () => startPack(s.no),
-      "aria-label": `Paket ${s.no}: ${s.due ? s.due + " fällig" : "nichts fällig"}` },
+  // The overview's groups, most worth doing first (domain/pack.js packGroups), each with why a pack is there.
+  const GROUPS = [
+    ["focus", "🎯 Im Fokus", "Enthalten Sätze aus deinem Fokus für heute.", s => `${s.focus} im Fokus`],
+    ["weak", "🔥 Fehler wiederholen", "Hier hattest du zuletzt Karten falsch: jetzt nochmal, solange es frisch ist.", s => `${s.weak} falsch gehabt`],
+    ["stale", "⏰ Lange nicht geübt", "Bevor du sie vergisst.", s => s.since >= s.overdue ? ago(s.since) : `${s.overdue} Tage überfällig`],
+    ["due", "📬 Fällig", "Heute wieder dran.", s => s.since != null ? ago(s.since) : ""],
+    ["fresh", "🌱 Neue Pakete", "Noch nie geübt. Eins pro Tag ist ein gutes Tempo.", () => "neu"],
+    ["done", "✓ Für heute erledigt", "Antippen für eine Extrarunde.", s => s.since != null ? ago(s.since) : ""],
+  ];
+  const SHOWN = 4; // longer groups show the rest behind "weitere"
+
+  // One tile per pack: a mini dot per card coloured by its box, what is due, and why it is in its group.
+  const tile = (s, why, hot) => el("button", { class: "packtile" + (hot ? " due" : ""), onclick: () => startPack(s.no),
+      "aria-label": `Paket ${s.no}: ${s.due ? s.due + " fällig" : "nichts fällig"}, ${why}` },
     el("span", { class: "packtile-no" }, `Paket ${s.no}`),
     el("span", { class: "minidots", "aria-hidden": "true" }, s.boxes.map(b => el("span", { class: "mini" + (b >= 3 ? " ok" : b >= 1 ? " mid" : "") }))),
     el("span", { class: "packtile-note" }, s.due ? `${s.due} fällig` : "erledigt ✓"),
-    el("span", { class: "label" }, s.last ? ago(s.last) : "neu"));
+    why && el("span", { class: "label" }, why));
 
   function overview() {
     if (!store.state.packs) return [el("p", { class: "muted" }, "Pakete werden geladen …")];
-    const all = summaries(), up = nextDue(), fIds = focusIds();
-    const due = all.reduce((n, s) => n + s.due, 0);
+    const day = toDay(), g = groups(), up = nextPack(g), fIds = focusIds();
+    const all = Object.values(g).flat(), due = all.reduce((n, s) => n + s.due, 0);
+    const ratedToday = Object.values(store.state.progress).filter(p => p.last === day).length;
+    const packsToday = all.filter(s => s.since === 0).length;
+    const why = up && GROUPS.find(([k]) => g[k].includes(up));
     return [
       el("div", { class: "row", style: "justify-content:space-between" },
         el("h3", {}, "Deine Pakete"), el("span", { class: "muted" }, `${all.length} Pakete · ${due} Karten fällig`)),
+      el("p", { class: "today" + (ratedToday ? " on" : "") }, ratedToday
+        ? `Heute: ${ratedToday} ${ratedToday === 1 ? "Karte" : "Karten"} in ${packsToday} ${packsToday === 1 ? "Paket" : "Paketen"} geübt. Weiter so!`
+        : "Heute noch nichts geübt. Ein Paket dauert etwa 5 Minuten."),
       el("div", { class: "row" },
-        fIds.length > 0 && el("button", { class: "btn primary", onclick: () => startPack(null) }, `Fokus-Paket starten (${Math.min(PACK_SIZE, fIds.length)})`),
-        up ? el("button", { class: "btn" + (fIds.length ? "" : " primary"), onclick: () => startPack(up.no) }, `Weiter mit Paket ${up.no} (${up.due} fällig)`)
+        fIds.length > 0 && el("button", { class: "btn", onclick: () => startPack(null) }, `Fokus-Paket (${Math.min(PACK_SIZE, fIds.length)})`),
+        up ? el("button", { class: "btn primary", onclick: () => startPack(up.no) }, `Weiter mit Paket ${up.no}`, el("small", {}, why[1].replace(/^\S+ /, "")))
           : el("p", { class: "muted" }, "Heute ist nichts mehr fällig ✓ Tippe ein Paket an, um es trotzdem zu wiederholen.")),
-      el("div", { class: "packgrid" }, all.map(tile)),
+      ...GROUPS.filter(([k]) => g[k].length).map(([k, title, hint, reason]) => {
+        const tiles = g[k].map(s => tile(s, reason(s), k !== "done"));
+        return el("section", { class: "packgroup " + k },
+          el("div", { class: "row packgroup-head" }, el("h4", {}, title, el("span", { class: "chip" }, String(g[k].length))), el("span", { class: "muted" }, hint)),
+          el("div", { class: "packgrid" }, tiles.slice(0, SHOWN)),
+          tiles.length > SHOWN && el("details", {}, el("summary", { class: "label" }, `${tiles.length - SHOWN} weitere`), el("div", { class: "packgrid" }, tiles.slice(SHOWN))));
+      }),
       el("p", { class: "label" }, "Jedes Paket behält seine 7 Sätze. Punkte: grau neu · gold am Lernen · grün sitzt."),
     ];
   }
 
   function packDone() {
-    const up = nextDue(pack.no);
+    const up = suggested(pack.no);
     return [
       packBar(),
       el("h3", {}, `${packTitle()} geschafft ✓`),
