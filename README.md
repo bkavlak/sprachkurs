@@ -1,68 +1,148 @@
-# Sprachkurs
+<div align="center">
 
-A German study app for the **telc Deutsch B1** exam (Zertifikat Deutsch). You can collect phrases (for example from your
-teacher's WhatsApp messages) and practise them with spaced repetition in packs of 7. There are four drills:
-Karte, Lücke, Neuer Kontext and Shadowing.
+# 🇩🇪 Sprachkurs
 
-The app also has:
-- speaking practice for each part of the exam, with Claude as your partner;
-- a Schreiben trainer graded by the official telc criteria;
-- a Material tab for book pages and videos, sorted by exam part.
+**A German study app for the telc Deutsch B1 exam.**
+Practise in small packs, get explanations for your mistakes, and rehearse the speaking exam with a partner.
 
-It is plain HTML, CSS and JavaScript modules. There is no build step, no dependencies and no server code.
+[![Open the app](https://img.shields.io/badge/▶_Open_the_app-bkavlak.github.io%2Fsprachkurs-FFCE00?style=for-the-badge&labelColor=000000)](https://bkavlak.github.io/sprachkurs/)
 
-## Use it
+[![test](https://github.com/bkavlak/sprachkurs/actions/workflows/test.yml/badge.svg)](https://github.com/bkavlak/sprachkurs/actions/workflows/test.yml)
+![dependencies](https://img.shields.io/badge/dependencies-0-DD0000)
+![build step](https://img.shields.io/badge/build_step-none-DD0000)
+![data](https://img.shields.io/badge/your_data-stays_on_your_device-2ea44f)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-There are three ways to run it. Pick one.
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/media/hero-light.png">
+  <img src="docs/media/hero-dark.png" alt="Sprachkurs: a practice card with the pack progress bar" width="820">
+</picture>
 
-### 1. In your browser, data stays on your device
+</div>
 
-Open the hosted copy: **https://bkavlak.github.io/sprachkurs/**
+---
 
-Or run it from a clone:
+## ✨ What it does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 📦 Practise 7 cards at a time
+You learn in packs of 7, so you never face the whole pile at once. A card rated *Schwer* comes back two cards later in
+the same pack. Spaced repetition then schedules it for tomorrow, in 3 days, and so on.
+
+</td>
+<td width="50%">
+<img src="docs/media/pack.gif" alt="Working through a pack: reveal, rate, the dots fill up">
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/media/luecke.gif" alt="Cloze drill: typing daher instead of deshalb, Claude says it also works">
+</td>
+<td width="50%" valign="top">
+
+### ✍️ Cloze with explanations
+If you type something other than the expected word, Claude tells you whether your word **also works** (a synonym,
+another correct form) or **why it doesn't** (wrong case, wrong word order…).
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🎯 Fokus für heute
+Before your exam you might want to work only on Konjunktiv II and the *da-words* (deshalb, damit, daher…). Pick the
+structures and topics you want, and they come first today. Tomorrow the normal order is back.
+
+</td>
+<td width="50%">
+<img src="docs/media/focus.png" alt="Focus picker with structures and topics">
+</td>
+</tr>
+<tr>
+<td width="50%">
+<img src="docs/media/kontext.png" alt="Neuer Kontext: a new situation, your answer, the correction">
+</td>
+<td width="50%" valign="top">
+
+### 💬 Use a sentence in a new situation
+Claude invents an everyday situation that needs the structure you're learning. You answer freely, then get a
+correction, the rule behind it and a model answer.
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🗣️ telc speaking partner and Schreiben trainer
+Rehearse Sprechen Teil 1–3 with Claude as your exam partner. Then get feedback on the official telc criteria.
+The Schreiben trainer gives you a 30-minute e-mail task and grades it the way telc does. Each part comes with a
+**Leitfaden**: the steps, useful phrases (Redemittel) and tips, each with its source.
+
+</td>
+<td width="50%">
+<img src="docs/media/telc.png" alt="TELC Sprechen Teil 2 with a Claude exam partner">
+</td>
+</tr>
+</table>
+
+You can also collect your teacher's WhatsApp phrases, sort them in **Sichten**, and file book pages and YouTube videos
+by exam part in **Material**. **Shadowing** lets you listen and speak along.
+
+<div align="center">
+<img src="docs/media/mobile.png" alt="Sprachkurs on a phone" width="260">
+<br><sub>Works on your phone too.</sub>
+</div>
+
+## 🚀 Use it
+
+| | How | Your data | Claude features |
+|---|---|---|---|
+| 🌐 **Browser** | Open **[bkavlak.github.io/sprachkurs](https://bkavlak.github.io/sprachkurs/)** | In your browser only (`localStorage`) | — |
+| 💻 **Locally** | `git clone` then `npm run serve` → http://localhost:4173 | In your browser only | — |
+| ✨ **Your own Claude artifact** | Open the clone in [Claude Code](https://claude.com/claude-code) and say *"Publish this app as a new artifact"* | Claude's artifact database, synced across your devices | ✅ all |
+| 🍴 **Your own host** | Fork, then **Settings → Pages → `main` / root** | Each visitor's own browser | — |
 
 ```bash
 git clone https://github.com/bkavlak/sprachkurs.git
 cd sprachkurs
-npm run serve        # any static file server works; ES modules don't load from file://
+npm run serve      # ES modules don't load from file://, so any static server works
 ```
 
-Then open http://localhost:4173.
+> [!NOTE]
+> Outside Claude, nothing leaves your device. Clearing your browser's site data deletes it, so back up with
+> **Verwalten → CSV export**. These features need Claude and are switched off outside it: Neuer Kontext, the speaking
+> partner, Schreiben grading, Lücke explanations, reading words from photos, and the Claude voice.
 
-Outside Claude, the app keeps everything in your browser's local storage (`src/localdb.js`). Nothing is sent
-anywhere. Clearing your browser's site data deletes it. Use **Verwalten → CSV export** to back it up.
+## 🧱 How it's built
 
-In this mode, the features that need Claude are switched off and say so:
-- Neuer Kontext;
-- the TELC speaking partner;
-- Schreiben grading;
-- reading words from photos;
-- explanations of wrong Lücke answers;
-- the Claude voice.
+Plain HTML, CSS and JavaScript modules, with no framework, no bundler and no dependencies.
 
-### 2. As your own Claude artifact, with full features, synced across devices
+```
+src/domain/   pure logic: SRS, packs, focus, prompts …   ← unit-tested with node:test
+src/store.js  the only module that knows the data layout
+src/localdb.js  the database outside Claude (localStorage)
+src/views/    one module per tab
+```
 
-Inside Claude, the app uses Claude's artifact runtime: a database, Claude for feedback, a voice, dictation and photo
-uploads. To get your own copy:
+`CLAUDE.md` has the full map. It is also the instructions for Claude Code, so you can ask Claude to extend the app.
 
-1. Clone the repo and open the folder in [Claude Code](https://claude.com/claude-code).
-2. Ask Claude: *"Publish this app as a new artifact"*.
+## 🤝 Contribute
 
-   `CLAUDE.md` tells Claude which files to publish and which capabilities to declare (db, sample with images, tts,
-   dictation, downloads, assets). The artifact and its data are private to you until you share them.
-3. Add phrases in **Hinzufügen**, or ask Claude to import them for you (see *Data* in `CLAUDE.md`).
+Ideas, fixes, tests and storage improvements are all welcome. Some starting points:
 
-### 3. Host your own copy
+- 💾 an IndexedDB backend, backup and restore, or sync;
+- 🔑 a "bring your own API key" mode, so the Claude features work outside Claude;
+- 🌍 a setting for the learner's native language (the prompts currently assume Turkish);
+- 🌱 starter content for new users.
 
-Fork the repo and turn on **Settings → Pages → Deploy from branch → `main` / root**. Each person who opens it gets their
-own local data, as in option 1.
+Read **[CONTRIBUTING.md](CONTRIBUTING.md)**, then open an issue or a pull request.
 
-## Contribute
+---
 
-Feature ideas, storage improvements (IndexedDB, sync, backups), tests and fixes are all welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
-
-[MIT](LICENSE). The Leitfaden texts in `import/leitfaden/` name their sources. Official exam facts come from the public
-telc Übungstest. telc is a trademark of telc gGmbH, and this project is not affiliated with telc gGmbH.
+<div align="center">
+<sub>MIT licensed · The screenshots use demo data · telc is a trademark of telc gGmbH, and this project is not affiliated with it.<br>
+The Leitfaden texts name their sources. Official exam facts come from the public telc Übungstest.</sub>
+</div>

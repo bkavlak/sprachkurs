@@ -58,6 +58,7 @@ export function mountPractice({ store, speech, sample, notice }) {
 
   function setFocus(f) {
     current = null; // the next card follows the new order
+    if (pack && !graded.size) packNo--; // an untouched pack is replaced, not counted
     pack = null;
     store.setFocus(f);
   }
