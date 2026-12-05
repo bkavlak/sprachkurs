@@ -35,3 +35,16 @@ export function pageOf(rows, page, size) {
   const current = Math.min(Math.max(1, page), pages);
   return { rows: size > 0 ? rows.slice((current - 1) * size, current * size) : rows, page: current, pages };
 }
+
+/**
+ * The selection that may be acted on: only ids of rows on the page the user is looking at. A row hidden by a
+ * filter, a sort or another page is never a target, so a later filter can never widen what an action touches.
+ */
+export const visibleSelection = (selected, pageRows) => new Set(pageRows.filter(p => selected.has(p.id)).map(p => p.id));
+
+/** The header checkbox: ticks (or unticks) the rows on this page only. */
+export function toggleAll(selected, pageRows, on) {
+  const next = new Set(selected);
+  pageRows.forEach(p => on ? next.add(p.id) : next.delete(p.id));
+  return next;
+}

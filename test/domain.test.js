@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { addDays, daysUntil, daysSince } from "../src/domain/dates.js";
 import { RATING, nextProgress, isDue, dueQueue } from "../src/domain/srs.js";
 import { STATUS, statusOf, clozeTarget, splitAtWord, parseLines, groupByStruktur, inboxOrder, UNSORTED } from "../src/domain/phrases.js";
-import { EMPTY_FILTER, matches, sortRows, pageOf } from "../src/domain/filter.js";
+import { EMPTY_FILTER, matches, sortRows, pageOf, visibleSelection, toggleAll } from "../src/domain/filter.js";
 import { toCsv } from "../src/domain/csv.js";
 import { partnerPrompt, examinerPrompt } from "../src/domain/prompts.js";
 
@@ -296,4 +296,39 @@ test("classifyPrompt: offers the existing labels and asks for JSON", () => {
   assert.match(p, /- Alltag/);
   assert.match(p, /"struktur"/);
   assert.match(classifyPrompt("x", "", [], []), /noch keine/);
+});
+
+// Verwalten: the regression where "select all, filter to today, Behalten" changed every phrase.
+const day = "2026-12-05";
+const book = [
+  ...["o1", "o2", "o3", "o4", "o5"].map(id => ({ id, de: id, datum: "2026-11-20", status: "neu" })),
+  ...["n1", "n2", "n3"].map(id => ({ id, de: id, datum: day, status: "neu" })),
+];
+const view = (f, page = 1, size = 50) => pageOf(sortRows(book.filter(p => matches(p, { ...EMPTY_FILTER, ...f }, {})), { key: "datum", dir: -1 }, {}), page, size);
+
+test("verwalten: Nur heute (from = to = today) keeps only today's phrases", () => {
+  assert.deepEqual(view({ from: day, to: day }).rows.map(p => p.id), ["n1", "n2", "n3"]);
+  assert.deepEqual(view({ from: day }).rows.map(p => p.id), ["n1", "n2", "n3"]);
+  assert.deepEqual(view({ to: "2026-11-30" }).rows.map(p => p.id), ["o1", "o2", "o3", "o4", "o5"]);
+});
+
+test("verwalten: ticking all, then filtering to today, targets today's rows only", () => {
+  let selected = toggleAll(new Set(), view({}).rows, true);
+  assert.equal(selected.size, 8);
+  selected = visibleSelection(selected, view({ from: day, to: day }).rows); // what draw() does after the filter
+  assert.deepEqual([...selected].sort(), ["n1", "n2", "n3"]);
+});
+
+test("verwalten: the header checkbox ticks this page only, and another page drops the selection", () => {
+  const page1 = view({}, 1, 3).rows;
+  let selected = toggleAll(new Set(), page1, true);
+  assert.deepEqual([...selected], page1.map(p => p.id));
+  assert.equal(visibleSelection(selected, view({}, 2, 3).rows).size, 0);
+  assert.equal(toggleAll(selected, page1, false).size, 0);
+});
+
+test("verwalten: a selection never includes rows hidden by a filter", () => {
+  const selected = new Set(["o1", "n1"]);
+  assert.deepEqual([...visibleSelection(selected, view({ q: "n1" }).rows)], ["n1"]);
+  assert.equal(visibleSelection(selected, view({ status: "archiv" }).rows).size, 0);
 });

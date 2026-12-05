@@ -198,11 +198,16 @@
         <button class="btn small primary" id="m-export" hidden>CSV exportieren</button>
       </div>
     </div>
-    <p id="m-msg" class="muted" aria-live="polite"></p>
+    <div id="m-confirm" class="notice row" role="alertdialog" aria-labelledby="m-confirm-text" hidden>
+      <span id="m-confirm-text"></span>
+      <button class="btn small primary" id="m-yes">Ja, ändern</button>
+      <button class="btn small" id="m-no">Abbrechen</button>
+    </div>
+    <div class="row"><p id="m-msg" class="muted" aria-live="polite"></p><button class="btn small" id="m-undo" hidden>Rückgängig</button></div>
     <div class="panel table-wrap" style="padding:8px">
       <table class="manage">
         <thead><tr>
-          <th><input type="checkbox" id="m-all" aria-label="Alle gefilterten auswählen"></th>
+          <th><input type="checkbox" id="m-all" aria-label="Alle Zeilen dieser Seite auswählen" title="Alle Zeilen dieser Seite auswählen"></th>
           <th><button data-sort="datum">Datum</button></th>
           <th><button data-sort="de">Deutsch</button></th>
           <th><button data-sort="en">Englisch</button></th>
