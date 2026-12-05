@@ -280,3 +280,12 @@ test("pack groups: focus, weak, long untouched, due, new and done, in that order
   assert.equal(nextPack(g).no, 6);
   assert.equal(nextPack({ ...g, focus: [] }).no, 1);
 });
+
+import { classifyPrompt } from "../src/domain/prompts.js";
+test("classifyPrompt: offers the existing labels and asks for JSON", () => {
+  const p = classifyPrompt("Ich gehe zum Arzt.", "", ["Verben mit Präposition"], ["Alltag"]);
+  assert.match(p, /- Verben mit Präposition/);
+  assert.match(p, /- Alltag/);
+  assert.match(p, /"struktur"/);
+  assert.match(classifyPrompt("x", "", [], []), /noch keine/);
+});

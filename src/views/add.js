@@ -4,6 +4,7 @@
  */
 import { $, el, autoGrow } from "../ui/dom.js";
 import { parseLines, uniqSorted, UNSORTED } from "../domain/phrases.js";
+import { classifyPrompt } from "../domain/prompts.js";
 
 const TELC_THEMEN = ["TELC Sprechen Teil 1", "TELC Sprechen Teil 2", "TELC Sprechen Teil 3"];
 const NEW = "\u0000new"; // the "＋ Neu…" choice; can't clash with a real label
@@ -13,10 +14,20 @@ const NEW = "\u0000new"; // the "＋ Neu…" choice; can't clash with a real lab
  * (A plain <select>, not a <datalist>: datalists don't open on click in every browser.)
  */
 function picker(select, input, noneLabel, newLabel) {
-  select.onchange = () => { input.hidden = select.value !== NEW; if (!input.hidden) input.focus(); };
+  let values = [];
+  const showInput = () => { input.hidden = select.value !== NEW; };
+  select.onchange = () => { showInput(); if (!input.hidden) input.focus(); };
   return {
     value: () => (select.value === NEW ? input.value : select.value).trim(),
-    fill(values) {
+    values: () => values,
+    /** Selects `v` if it exists, otherwise puts it in the "new" field. */
+    set(v) {
+      if (!v || values.includes(v)) select.value = v || "";
+      else { select.value = NEW; input.value = v; }
+      showInput();
+    },
+    fill(next) {
+      values = next;
       const current = select.value;
       select.replaceChildren(el("option", { value: "" }, noneLabel), ...values.map(v => el("option", { value: v }, v)),
         el("option", { value: NEW }, newLabel));
@@ -25,16 +36,35 @@ function picker(select, input, noneLabel, newLabel) {
   };
 }
 
-export function mountAdd({ store }) {
+export function mountAdd({ store, sample }) {
   const de = $("#add-de"), en = $("#add-en"), kontext1 = $("#add-kontext1");
   const struktur = picker($("#add-struktur"), $("#add-struktur-new"), "— offen lassen (Unsortiert) —", "＋ Neue Struktur…");
   const thema = picker($("#add-thema"), $("#add-thema-new"), "— kein Thema —", "＋ Neues Thema…");
-  const one = $("#add-one"), oneMsg = $("#add-one-msg");
+  const one = $("#add-one"), oneMsg = $("#add-one-msg"), suggest = $("#add-suggest");
   const text = $("#add-text"), kontext = $("#add-kontext"), save = $("#add-save"), message = $("#add-msg");
   [de, en].forEach(autoGrow);
 
   // Explicit actions: nothing to save → button off.
-  de.oninput = () => { one.disabled = !de.value.trim(); oneMsg.textContent = ""; };
+  de.oninput = () => { one.disabled = suggest.disabled = !de.value.trim(); oneMsg.textContent = ""; };
+
+  // Claude only fills the form; nothing is saved until "Satz speichern".
+  suggest.hidden = !sample;
+  suggest.onclick = async () => {
+    suggest.disabled = true;
+    oneMsg.textContent = "Claude ordnet ein …";
+    try {
+      const r = await sample.json(classifyPrompt(de.value.trim(), en.value.trim(), struktur.values(), thema.values()), { modelTier: "quick" });
+      if (!en.value.trim() && r.en) en.value = r.en;
+      struktur.set(r.struktur?.trim());
+      thema.set(r.thema?.trim());
+      if (r.kontext) kontext1.value = r.kontext;
+      en.dispatchEvent(new Event("input")); // let the textarea grow
+      oneMsg.textContent = "Vorschlag von Claude. Prüfe und ändere ihn, dann speichern.";
+    } catch (e) {
+      oneMsg.textContent = e?.code === "rate_limited" ? "Claude ist gerade ausgelastet. Versuch es gleich nochmal." : "Claude konnte keinen Vorschlag machen.";
+    }
+    suggest.disabled = !de.value.trim();
+  };
   text.oninput = () => { save.disabled = !text.value.trim(); message.textContent = ""; };
 
   one.onclick = async () => {
@@ -44,7 +74,7 @@ export function mountAdd({ store }) {
     }).filter(([, v]) => v));
     one.disabled = true;
     if (await store.addPhrases([item], { quelle: "Lehrerin" })) {
-      de.value = ""; en.value = ""; // keep Struktur/Thema/Kontext: the next sentence is often in the same group
+      de.value = ""; en.value = ""; suggest.disabled = true; // keep Struktur/Thema/Kontext: the next sentence is often in the same group
       oneMsg.textContent = `Gespeichert unter „${item.struktur || UNSORTED}“. Er wartet unter „Sichten“.`;
       de.focus();
     } else {

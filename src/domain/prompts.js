@@ -107,3 +107,18 @@ export const spokenCheckPrompt = (p, said) =>
   `1) Übersetzung: Ist das Gesagte eine korrekte, natürliche deutsche Wiedergabe der Bedeutung, auch wenn anders formuliert als der Satz? Kleine Abweichungen der Spracherkennung (Groß-/Kleinschreibung, Satzzeichen, Zahlen als Ziffern) zählen nicht.\n` +
   `2) Aussprache: Welche Wörter wurden wahrscheinlich falsch verstanden, weil sie ähnlich klingen (Hinweis auf die Aussprache), und wie spricht man sie richtig? Wenn alles erkannt wurde, sag das.\n` +
   `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "aussprache_en": "1 short English sentence on pronunciation, naming the German words"}`;
+
+/**
+ * Asks for `{en, struktur, thema, kontext}` for a sentence the learner is adding, reusing the learner's
+ * existing labels where one fits, so new phrases join their groups instead of creating near-duplicates.
+ */
+export const classifyPrompt = (de, en, strukturen, themen) =>
+  `Du ordnest einen deutschen Satz für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch) ein.\n` +
+  `Satz: "${de}"${en ? `\nBedeutung laut Lernendem: ${en}` : ""}\n\n` +
+  `Vorhandene Strukturen (bevorzugen, wörtlich übernehmen):\n${strukturen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n` +
+  `Vorhandene Themen (bevorzugen, wörtlich übernehmen):\n${themen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n\n` +
+  `struktur: die Grammatik- oder Redemittel-Gruppe, die man an diesem Satz lernt. Passt keine vorhandene, erfinde eine im Format "Kategorie: Unterkategorie" (z. B. "Konjunktiv II: höfliche Bitte", "Redemittel: Meinung äußern").\n` +
+  `thema: das Alltagsthema (ein Wort oder kurz). Ist es typisch für die mündliche telc-Prüfung, nimm "TELC Sprechen Teil 1|2|3" (1 = sich vorstellen, 2 = über ein Thema sprechen, 3 = gemeinsam etwas planen).\n` +
+  `kontext: auf Deutsch, höchstens ein Satz: wann man diesen Satz benutzt, z. B. „wenn man höflich um Hilfe bittet“.\n` +
+  `en: eine natürliche englische Übersetzung.\n` +
+  `Antworte nur mit JSON: {"en": "...", "struktur": "...", "thema": "...", "kontext": "..."}`;

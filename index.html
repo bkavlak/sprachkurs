@@ -219,7 +219,7 @@
   <section id="v-neu" class="stack" hidden>
     <div class="panel stack">
       <h2>Satz hinzufügen</h2>
-      <p class="muted">Nur Deutsch ist Pflicht. Was du leer lässt, kannst du später in „Sichten“ ergänzen oder von Claude einordnen lassen.</p>
+      <p class="muted">Nur Deutsch ist Pflicht. Struktur, Thema und Kontext wählst du selbst, oder „✨ Mit Claude ausfüllen“ schlägt sie vor (nur in Claude). Was leer bleibt, ergänzt du später in „Sichten“.</p>
       <label class="stack field"><span class="label">Deutsch *</span>
         <textarea id="add-de" rows="2" class="grow" placeholder="Ich hätte gern einen Termin."></textarea></label>
       <label class="stack field"><span class="label">Englisch</span>
@@ -234,7 +234,7 @@
       </div>
       <label class="stack field"><span class="label">Kontext / Regel</span>
         <input id="add-kontext1" type="text" placeholder="Wofür? z. B. „wenn ich höflich um etwas bitte“"></label>
-      <div class="row"><button class="btn primary" id="add-one" disabled>Satz speichern</button><span id="add-one-msg" class="muted" aria-live="polite"></span></div>
+      <div class="row"><button class="btn primary" id="add-one" disabled>Satz speichern</button><button class="btn" id="add-suggest" disabled hidden>✨ Mit Claude ausfüllen</button><span id="add-one-msg" class="muted" aria-live="polite"></span></div>
     </div>
 
     <details class="panel stack">
