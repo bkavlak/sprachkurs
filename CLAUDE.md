@@ -52,7 +52,7 @@ dictation, downloads, assets. `thumb.png` is the gallery thumbnail.
 Written by the app and by Claude with the ArtifactData tool:
 
 - `phrases/<id>`: `{de, en, struktur, thema, kontext, quelle, datum, lueke?, status?, vorschlag?}`
-  - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". In-app additions arrive as "Unsortiert": classify them.
+  - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". In-app additions arrive as "Unsortiert" unless the learner picked a Struktur in Hinzufügen: classify the rest.
   - `thema`: topic. `"TELC Sprechen Teil 1|2|3"` makes a phrase show up as a hint in the speaking trainer (always name the exam part).
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).

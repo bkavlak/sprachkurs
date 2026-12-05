@@ -264,3 +264,7 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 .today { margin: 0; padding: 8px 12px; border-radius: var(--r-sm); background: var(--card-2); font-weight: 600; font-size: .9rem }
 .today.on { background: var(--ok-soft); color: var(--ok) }
 .btn.primary small { display: block; font-weight: 500; font-size: .75rem; opacity: .85 }
+
+/* Hinzufügen: one sentence with its own classification */
+.field { gap: 4px }
+.addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }

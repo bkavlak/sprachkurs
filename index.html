@@ -218,13 +218,33 @@
   <!-- NEU -->
   <section id="v-neu" class="stack" hidden>
     <div class="panel stack">
-      <h2>Sätze aus WhatsApp einfügen</h2>
-      <p class="muted">Ein Satz pro Zeile. Übersetzung optional mit <code>=</code>: <code>Ich hätte gern einen Termin. = I'd like an appointment.</code> Neue Sätze landen unter „Sichten“ und „Unsortiert“, bis Claude sie einordnet.</p>
+      <h2>Satz hinzufügen</h2>
+      <p class="muted">Nur Deutsch ist Pflicht. Was du leer lässt, kannst du später in „Sichten“ ergänzen oder von Claude einordnen lassen.</p>
+      <label class="stack field"><span class="label">Deutsch *</span>
+        <textarea id="add-de" rows="2" class="grow" placeholder="Ich hätte gern einen Termin."></textarea></label>
+      <label class="stack field"><span class="label">Englisch</span>
+        <textarea id="add-en" rows="1" class="grow" placeholder="I'd like an appointment."></textarea></label>
+      <div class="addgrid">
+        <label class="stack field"><span class="label">Struktur</span>
+          <input id="add-struktur" type="text" list="add-struktur-list" placeholder="Wählen oder neu: „Kategorie: Unterkategorie“" autocomplete="off">
+          <datalist id="add-struktur-list"></datalist></label>
+        <label class="stack field"><span class="label">Thema</span>
+          <input id="add-thema" type="text" list="add-thema-list" placeholder="z. B. Arzt, TELC Sprechen Teil 2" autocomplete="off">
+          <datalist id="add-thema-list"></datalist></label>
+      </div>
+      <label class="stack field"><span class="label">Kontext / Regel</span>
+        <input id="add-kontext1" type="text" placeholder="Wofür? z. B. „wenn ich höflich um etwas bitte“"></label>
+      <div class="row"><button class="btn primary" id="add-one" disabled>Satz speichern</button><span id="add-one-msg" class="muted" aria-live="polite"></span></div>
+    </div>
+
+    <details class="panel stack">
+      <summary><strong>Viele Sätze auf einmal</strong> <span class="muted">(z. B. aus WhatsApp)</span></summary>
+      <p class="muted">Ein Satz pro Zeile. Übersetzung optional mit <code>=</code>: <code>Ich hätte gern einen Termin. = I'd like an appointment.</code> Sie landen unter „Sichten“ als „Unsortiert“.</p>
       <textarea id="add-text" rows="7" aria-label="Neue Sätze"></textarea>
       <div class="row">
         <input id="add-kontext" type="text" placeholder="Wofür? z. B. „wenn ich höflich widerspreche“ (optional)" aria-label="Kontext">
       </div>
-      <div class="row"><button class="btn primary" id="add-save">Speichern</button><span id="add-msg" class="muted" aria-live="polite"></span></div>
-    </div>
+      <div class="row"><button class="btn primary" id="add-save" disabled>Alle speichern</button><span id="add-msg" class="muted" aria-live="polite"></span></div>
+    </details>
   </section>
 </div>
