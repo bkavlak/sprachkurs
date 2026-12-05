@@ -6,10 +6,29 @@ import { $, el, autoGrow } from "../ui/dom.js";
 import { parseLines, uniqSorted, UNSORTED } from "../domain/phrases.js";
 
 const TELC_THEMEN = ["TELC Sprechen Teil 1", "TELC Sprechen Teil 2", "TELC Sprechen Teil 3"];
-const options = values => values.map(v => el("option", { value: v }));
+const NEW = "\u0000new"; // the "＋ Neu…" choice; can't clash with a real label
+
+/**
+ * A dropdown of existing values plus "＋ Neu…", which shows a text field for a new value.
+ * (A plain <select>, not a <datalist>: datalists don't open on click in every browser.)
+ */
+function picker(select, input, noneLabel, newLabel) {
+  select.onchange = () => { input.hidden = select.value !== NEW; if (!input.hidden) input.focus(); };
+  return {
+    value: () => (select.value === NEW ? input.value : select.value).trim(),
+    fill(values) {
+      const current = select.value;
+      select.replaceChildren(el("option", { value: "" }, noneLabel), ...values.map(v => el("option", { value: v }, v)),
+        el("option", { value: NEW }, newLabel));
+      select.value = current === NEW || values.includes(current) ? current : "";
+    },
+  };
+}
 
 export function mountAdd({ store }) {
-  const de = $("#add-de"), en = $("#add-en"), struktur = $("#add-struktur"), thema = $("#add-thema"), kontext1 = $("#add-kontext1");
+  const de = $("#add-de"), en = $("#add-en"), kontext1 = $("#add-kontext1");
+  const struktur = picker($("#add-struktur"), $("#add-struktur-new"), "— offen lassen (Unsortiert) —", "＋ Neue Struktur…");
+  const thema = picker($("#add-thema"), $("#add-thema-new"), "— kein Thema —", "＋ Neues Thema…");
   const one = $("#add-one"), oneMsg = $("#add-one-msg");
   const text = $("#add-text"), kontext = $("#add-kontext"), save = $("#add-save"), message = $("#add-msg");
   [de, en].forEach(autoGrow);
@@ -21,7 +40,7 @@ export function mountAdd({ store }) {
   one.onclick = async () => {
     // Empty optional fields are left out, so the store's defaults (struktur "Unsortiert") apply.
     const item = Object.fromEntries(Object.entries({
-      de: de.value.trim(), en: en.value.trim(), struktur: struktur.value.trim(), thema: thema.value.trim(), kontext: kontext1.value.trim(),
+      de: de.value.trim(), en: en.value.trim(), struktur: struktur.value(), thema: thema.value(), kontext: kontext1.value.trim(),
     }).filter(([, v]) => v));
     one.disabled = true;
     if (await store.addPhrases([item], { quelle: "Lehrerin" })) {
@@ -45,7 +64,7 @@ export function mountAdd({ store }) {
 
   return function draw() {
     const { phrases } = store.state;
-    $("#add-struktur-list").replaceChildren(...options(uniqSorted(phrases.map(p => p.struktur)).filter(s => s !== UNSORTED)));
-    $("#add-thema-list").replaceChildren(...options(uniqSorted([...TELC_THEMEN, ...phrases.map(p => p.thema)])));
+    struktur.fill(uniqSorted(phrases.map(p => p.struktur)).filter(s => s !== UNSORTED));
+    thema.fill(uniqSorted([...TELC_THEMEN, ...phrases.map(p => p.thema)]));
   };
 }

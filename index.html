@@ -226,11 +226,11 @@
         <textarea id="add-en" rows="1" class="grow" placeholder="I'd like an appointment."></textarea></label>
       <div class="addgrid">
         <label class="stack field"><span class="label">Struktur</span>
-          <input id="add-struktur" type="text" list="add-struktur-list" placeholder="Wählen oder neu: „Kategorie: Unterkategorie“" autocomplete="off">
-          <datalist id="add-struktur-list"></datalist></label>
+          <select id="add-struktur"></select>
+          <input id="add-struktur-new" type="text" placeholder="Neue Struktur: „Kategorie: Unterkategorie“" aria-label="Neue Struktur" hidden></label>
         <label class="stack field"><span class="label">Thema</span>
-          <input id="add-thema" type="text" list="add-thema-list" placeholder="z. B. Arzt, TELC Sprechen Teil 2" autocomplete="off">
-          <datalist id="add-thema-list"></datalist></label>
+          <select id="add-thema"></select>
+          <input id="add-thema-new" type="text" placeholder="Neues Thema, z. B. Arzt" aria-label="Neues Thema" hidden></label>
       </div>
       <label class="stack field"><span class="label">Kontext / Regel</span>
         <input id="add-kontext1" type="text" placeholder="Wofür? z. B. „wenn ich höflich um etwas bitte“"></label>
