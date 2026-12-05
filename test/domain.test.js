@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { addDays, daysUntil, daysSince } from "../src/domain/dates.js";
 import { RATING, nextProgress, isDue, dueQueue } from "../src/domain/srs.js";
 import { STATUS, statusOf, clozeTarget, splitAtWord, parseLines, groupByStruktur, inboxOrder, UNSORTED } from "../src/domain/phrases.js";
-import { EMPTY_FILTER, matches, sortRows } from "../src/domain/filter.js";
+import { EMPTY_FILTER, matches, sortRows, pageOf } from "../src/domain/filter.js";
 import { toCsv } from "../src/domain/csv.js";
 import { partnerPrompt, examinerPrompt } from "../src/domain/prompts.js";
 
@@ -98,6 +98,14 @@ test("filter: sorts by text the German way and by box numerically", () => {
   assert.deepEqual(sortRows(rows, { key: "de", dir: 1 }, {}).map(p => p.de), ["Ärger", "Bahn", "Zug"]);
   const progress = { 1: { box: 10 }, 2: { box: 2 } };
   assert.deepEqual(sortRows(rows, { key: "box", dir: -1 }, progress).map(p => p.id), ["1", "2", "3"]);
+});
+
+test("filter: pages are clamped, size 0 shows everything", () => {
+  const rows = [1, 2, 3, 4, 5];
+  assert.deepEqual(pageOf(rows, 2, 2), { rows: [3, 4], page: 2, pages: 3 });
+  assert.deepEqual(pageOf(rows, 9, 2), { rows: [5], page: 3, pages: 3 }); // past the end → last page
+  assert.deepEqual(pageOf(rows, 1, 0), { rows, page: 1, pages: 1 });
+  assert.deepEqual(pageOf([], 1, 25), { rows: [], page: 1, pages: 1 });
 });
 
 test("csv: header, CRLF, quoting of ; and quotes", () => {

@@ -177,6 +177,7 @@
         <input id="m-q" type="text" placeholder="Suchen in Deutsch, Englisch, Notiz …" aria-label="Suchen" class="span2">
         <label><span class="label">Von</span><input id="m-from" type="date"></label>
         <label><span class="label">Bis</span><input id="m-to" type="date"></label>
+        <button class="btn small" id="m-today" style="align-self:end">Nur heute</button>
         <label><span class="label">Struktur</span><select id="m-struktur"></select></label>
         <label><span class="label">Thema</span><select id="m-thema"></select></label>
         <label><span class="label">Status</span><select id="m-status">
@@ -212,6 +213,15 @@
         </tr></thead>
         <tbody id="m-rows"></tbody>
       </table>
+    </div>
+    <div class="row pager" style="justify-content:space-between">
+      <label class="row"><span class="label">Pro Seite</span><select id="m-size">
+        <option value="25">25</option><option value="50" selected>50</option><option value="100">100</option><option value="250">250</option><option value="0">Alle</option></select></label>
+      <div class="row">
+        <button class="btn small" id="m-prev">‹ Zurück</button>
+        <span id="m-page" class="muted" aria-live="polite"></span>
+        <button class="btn small" id="m-next">Weiter ›</button>
+      </div>
     </div>
   </section>
 

@@ -1,10 +1,10 @@
 /**
- * Verwalten: every phrase in a filterable, sortable table, with selection, bulk status changes and
+ * Verwalten: every phrase in a filterable, sortable, paged table, with selection, bulk status changes and
  * CSV export. Every action applies to the ticked rows only and is disabled while nothing is ticked.
  */
 import { $, $$, el, fillSelect } from "../ui/dom.js";
 import { STATUS_LABEL, STATUS, statusOf, uniqSorted } from "../domain/phrases.js";
-import { EMPTY_FILTER, matches, sortRows } from "../domain/filter.js";
+import { EMPTY_FILTER, matches, sortRows, pageOf } from "../domain/filter.js";
 import { boxOf } from "../domain/srs.js";
 import { toCsv } from "../domain/csv.js";
 import { toDay } from "../domain/dates.js";
@@ -14,6 +14,7 @@ const CONTROLS = { q: "#m-q", from: "#m-from", to: "#m-to", struktur: "#m-strukt
 
 export function mountManage({ store, downloads }) {
   let sort = { key: "datum", dir: -1 };
+  let page = 1; // back to 1 whenever the filter, the sort or the page size changes
   const selected = new Set();
   const message = text => { $("#m-msg").textContent = text; };
 
@@ -32,6 +33,11 @@ export function mountManage({ store, downloads }) {
     for (const id of selected) if (!phrases.some(p => p.id === id)) selected.delete(id);
 
     const rows = visible();
+    const shown = pageOf(rows, page, Number($("#m-size").value));
+    page = shown.page;
+    $("#m-page").textContent = `Seite ${shown.page} von ${shown.pages}`;
+    $("#m-prev").disabled = shown.page <= 1;
+    $("#m-next").disabled = shown.page >= shown.pages;
     $("#m-count").textContent = `${rows.length} von ${phrases.length} Einträgen` + (selected.size ? ` · ${selected.size} ausgewählt` : " · Zeilen anklicken zum Auswählen");
     $$("[data-bulk], #m-export, #m-copy").forEach(b => b.disabled = !selected.size);
     $("#m-export").textContent = `CSV exportieren (${selected.size})`;
@@ -39,7 +45,7 @@ export function mountManage({ store, downloads }) {
     all.checked = rows.length > 0 && rows.every(p => selected.has(p.id));
     all.indeterminate = !all.checked && rows.some(p => selected.has(p.id));
     $$("[data-sort]").forEach(b => b.dataset.sort === sort.key ? b.setAttribute("aria-sort", sort.dir > 0 ? "ascending" : "descending") : b.removeAttribute("aria-sort"));
-    $("#m-rows").replaceChildren(...rows.map(p => row(p, boxOf(progress, p.id))));
+    $("#m-rows").replaceChildren(...shown.rows.map(p => row(p, boxOf(progress, p.id))));
   }
 
   function row(p, box) {
@@ -88,16 +94,22 @@ export function mountManage({ store, downloads }) {
       .catch(() => message("Kopieren nicht erlaubt in dieser Ansicht."));
   }
 
-  Object.values(CONTROLS).forEach(sel => $(sel).addEventListener("input", draw));
+  const refilter = () => { page = 1; draw(); };
+  // Date fields fire "change" (not "input") in some browsers, e.g. Safari; listen to both.
+  Object.values(CONTROLS).forEach(sel => ["input", "change"].forEach(type => $(sel).addEventListener(type, refilter)));
+  $("#m-today").onclick = () => { $("#m-from").value = $("#m-to").value = toDay(); refilter(); };
+  $("#m-size").onchange = refilter;
+  $("#m-prev").onclick = () => { page--; draw(); };
+  $("#m-next").onclick = () => { page++; draw(); };
   $("#m-reset").onclick = () => {
     Object.entries(CONTROLS).forEach(([k, sel]) => { $(sel).value = EMPTY_FILTER[k]; });
     selected.clear();
-    draw();
+    refilter();
   };
   $("#m-all").onclick = e => { visible().forEach(p => e.target.checked ? selected.add(p.id) : selected.delete(p.id)); draw(); };
   $$("[data-sort]").forEach(b => b.onclick = () => {
     sort = { key: b.dataset.sort, dir: sort.key === b.dataset.sort ? -sort.dir : 1 };
-    draw();
+    refilter();
   });
   $$("[data-bulk]").forEach(b => b.onclick = () => bulkSetStatus(b.dataset.bulk));
   $("#m-export").hidden = !downloads;

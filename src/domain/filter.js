@@ -28,3 +28,10 @@ export function sortRows(rows, { key, dir }, progress) {
   const compare = key === "box" ? (a, b) => a - b : (a, b) => a.localeCompare(b, "de");
   return [...rows].sort((a, b) => dir * compare(value(a), value(b)) || a.id.localeCompare(b.id));
 }
+
+/** One page of `rows`: `page` counts from 1 and is clamped to the pages that exist; `size` 0 = everything on one page. */
+export function pageOf(rows, page, size) {
+  const pages = size > 0 ? Math.max(1, Math.ceil(rows.length / size)) : 1;
+  const current = Math.min(Math.max(1, page), pages);
+  return { rows: size > 0 ? rows.slice((current - 1) * size, current * size) : rows, page: current, pages };
+}
