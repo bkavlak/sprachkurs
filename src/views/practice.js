@@ -26,7 +26,7 @@ export function mountPractice({ store, speech, sample, notice }) {
   let current = null;        // the phrase on screen; kept until rated, so live updates don't swap it away
   let revealed = false;      // flashcard: answer shown
   let context = null;        // "new context" drill: {loading} | {error} | {situation, frage, tipp_en, draft, result?}
-  let pack = null;           // the pack being practised: {no (Paket number; null = focus pack), size, todo, extra?}; null = overview
+  let pack = null;           // the pack being practised: {no (Paket number; null = focus pack), size, todo}; null = overview
   let graded = new Set();     // cards of this pack already rated: a repeat after HARD doesn't move the schedule again
   let spoken = null;         // flashcard spoken answer: {listening, text, stop} while listening, then {said, check, verdict?}
   let shadow = null;         // shadowing: {reps, hidden, said, check?: {words, score}}
@@ -53,7 +53,7 @@ export function mountPractice({ store, speech, sample, notice }) {
   };
   const packTitle = () => pack.no ? `Paket ${pack.no}` : "Fokus-Paket";
 
-  /** Starts Paket `no` (its due cards, or all of them as an extra round); `null` starts a focus pack. */
+  /** Starts Paket `no` (only its due cards); `null` starts a focus pack. */
   function startPack(no) {
     pack = no ? { no, ...packToPractise(store.state.packs[no - 1], store.state.progress, toDay(), new Set(focusIds())) }
       : { no: null, ...newPack(focusIds().slice(0, PACK_SIZE)) };
@@ -129,7 +129,7 @@ export function mountPractice({ store, speech, sample, notice }) {
       el("span", { class: "packbar-title" }, packTitle()),
       el("div", { class: "dots", "aria-label": `${done} von ${pack.size} Karten geschafft` },
         Array.from({ length: pack.size }, (_, i) => el("span", { class: "dot" + (i < done ? " done" : i === done ? " now" : "") }))),
-      el("span", { class: "packbar-note" }, fresh ? `${pack.extra ? "Extrarunde" : "Neues Paket"} · ${pack.size} Karten` : done === pack.size ? "fertig" : `${done} / ${pack.size}`),
+      el("span", { class: "packbar-note" }, fresh ? `Neues Paket · ${pack.size} Karten` : done === pack.size ? "fertig" : `${done} / ${pack.size}`),
       el("button", { class: "btn small", onclick: backToPacks }, "Alle Pakete"));
   }
 
@@ -142,12 +142,12 @@ export function mountPractice({ store, speech, sample, notice }) {
     ["stale", "⏰ Lange nicht geübt", "Bevor du sie vergisst.", s => s.since >= s.overdue ? ago(s.since) : `${s.overdue} Tage überfällig`],
     ["due", "📬 Fällig", "Heute wieder dran.", s => s.since != null ? ago(s.since) : ""],
     ["fresh", "🌱 Neue Pakete", "Noch nie geübt. Eins pro Tag ist ein gutes Tempo.", () => "neu"],
-    ["done", "✓ Für heute erledigt", "Antippen für eine Extrarunde.", s => s.since != null ? ago(s.since) : ""],
+    ["done", "✓ Für heute erledigt", "Kommt wieder, sobald Karten fällig sind.", s => s.since != null ? ago(s.since) : ""],
   ];
   const SHOWN = 4; // longer groups show the rest behind "weitere"
 
   // One tile per pack: a mini dot per card coloured by its box, what is due, and why it is in its group.
-  const tile = (s, why, hot) => el("button", { class: "packtile" + (hot ? " due" : ""), onclick: () => startPack(s.no),
+  const tile = (s, why, hot) => el("button", { class: "packtile" + (hot ? " due" : ""), onclick: () => startPack(s.no), ...(!s.due && !s.focus && { disabled: "" }),
       "aria-label": `Paket ${s.no}: ${s.due ? s.due + " fällig" : "nichts fällig"}, ${why}` },
     el("span", { class: "packtile-no" }, `Paket ${s.no}`),
     el("span", { class: "minidots", "aria-hidden": "true" }, s.boxes.map(b => el("span", { class: "mini" + (b >= 3 ? " ok" : b >= 1 ? " mid" : "") }))),
@@ -170,7 +170,7 @@ export function mountPractice({ store, speech, sample, notice }) {
       el("div", { class: "row" },
         fIds.length > 0 && el("button", { class: "btn", onclick: () => startPack(null) }, `Fokus-Paket (${Math.min(PACK_SIZE, fIds.length)})`),
         up ? el("button", { class: "btn primary", onclick: () => startPack(up.no) }, `Weiter mit Paket ${up.no}`, el("small", {}, why[1].replace(/^\S+ /, "")))
-          : el("p", { class: "muted" }, "Heute ist nichts mehr fällig ✓ Tippe ein Paket an, um es trotzdem zu wiederholen.")),
+          : el("p", { class: "muted" }, "Heute ist nichts mehr fällig ✓")),
       ...GROUPS.filter(([k]) => g[k].length).map(([k, title, hint, reason]) => {
         const tiles = g[k].map(s => tile(s, reason(s), k !== "done"));
         return el("section", { class: "packgroup " + k },

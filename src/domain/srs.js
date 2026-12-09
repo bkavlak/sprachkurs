@@ -3,7 +3,7 @@
  * `{box 0–5, due day, seen, wrong, last day}`; a phrase with no progress is new and due.
  *
  * Three ratings. HARD (not recalled, or only with effort) moves the phrase one box down, at least to box 1, and
- * the practice view shows it again a few cards later in the same pack (domain/pack.js). GOOD and EASY move it up one and two boxes.
+ * the practice view shows it again after the rest of the pack (domain/pack.js). GOOD and EASY move it up one and two boxes.
  * Before an exam no gap is longer than a fifth of the days left (Cepeda et al. 2008: the best gap between
  * reviews is about 10–20 % of the time the memory must last), so every phrase is seen again before the exam.
  */

@@ -1,21 +1,20 @@
 /**
- * Practice in packs: a few cards at a time instead of the whole due queue. A card rated HARD stays in the pack
- * and comes back after a couple of other cards (short-term repetition, while it is still fresh); the pack is
- * done when every card was answered without HARD. Then the next pack starts from the (re-ordered) due queue.
+ * Practice in packs: a few cards at a time instead of the whole due queue. Rounds: every card once, then the
+ * cards rated HARD again, then those still HARD, and so on; the pack is done when every card was answered
+ * without HARD. Then the next pack starts from the (re-ordered) due queue.
  */
 import { isDue, boxOf } from "./srs.js";
 import { daysSince } from "./dates.js";
 
 export const PACK_SIZE = 7;
-const AGAIN_AFTER = 2; // other cards before a HARD card returns: soon, but not straight away
 
 /** A pack of phrase ids, in practice order. */
 export const newPack = ids => ({ size: ids.length, todo: [...ids] });
 
-/** The pack after rating `id`: answered cards leave it, a HARD card goes back in a little later. */
+/** The pack after rating `id`: answered cards leave it, a HARD card goes to the end (the next round). */
 export function afterRating(pack, id, hard) {
   const todo = pack.todo.filter(x => x !== id);
-  if (hard) todo.splice(Math.min(AGAIN_AFTER, todo.length), 0, id);
+  if (hard) todo.push(id);
   return { ...pack, todo };
 }
 
@@ -51,12 +50,10 @@ export function packSummary(ids, progress, day) {
   };
 }
 
-/** What starting a pack practises: its due cards (and any in `alsoIds`, e.g. today's focus), or all of them
- * when none is due (an extra round). */
-export function packToPractise(ids, progress, day, alsoIds = new Set()) {
-  const due = ids.filter(id => isDue(progress, id, day) || alsoIds.has(id));
-  return { ...newPack(due.length ? due : ids), extra: !due.length };
-}
+/** What starting a pack practises: only its due cards (and any in `alsoIds`, e.g. today's focus). Cards not
+ * due yet are skipped, so a pack with nothing due has nothing to practise. */
+export const packToPractise = (ids, progress, day, alsoIds = new Set()) =>
+  newPack(ids.filter(id => isDue(progress, id, day) || alsoIds.has(id)));
 
 const STALE_DAYS = 3; // a pack untouched this long (or with cards this overdue) is "lange nicht geübt"
 

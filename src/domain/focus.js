@@ -39,12 +39,13 @@ export function focusOptions(phrases) {
 
 /**
  * Practice order: focus phrases that are due, then focus phrases not yet due (soonest first: asked for
- * today, so they are pulled forward, but only if not already practised today), then the rest of the due queue.
+ * today, so they are pulled forward, but only if not already practised today and not yet known, i.e. below
+ * box 3, green in the overview), then the rest of the due queue.
  */
 export function focusQueue(phrases, progress, day, f) {
   const due = dueQueue(phrases, progress, day);
   if (isEmptyFocus(f)) return due;
   const want = p => inFocus(p, f);
-  const ahead = phrases.filter(p => want(p) && !isDue(progress, p.id, day) && progress[p.id].last !== day).sort((a, b) => progress[a.id].due.localeCompare(progress[b.id].due));
+  const ahead = phrases.filter(p => want(p) && !isDue(progress, p.id, day) && progress[p.id].last !== day && progress[p.id].box < 3).sort((a, b) => progress[a.id].due.localeCompare(progress[b.id].due));
   return [...due.filter(want), ...ahead, ...due.filter(p => !want(p))];
 }

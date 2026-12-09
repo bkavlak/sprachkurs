@@ -210,9 +210,12 @@ test("focus: only today's, category covers its labels, picked phrases first, not
   const p = (id, struktur, thema = "") => ({ id, struktur, thema });
   const phrases = [p("a", "Passiv"), p("b", "Redemittel: Meinung"), p("c", "Redemittelchen"), p("d", "Modalverben", "Gesundheit"), p("e", "Redemittel: Vergleich")];
   assert.deepEqual(phrases.map(x => inFocus(x, f)), [false, true, false, true, true]);
-  const progress = { e: { box: 3, due: "2026-12-05" }, d: { box: 1, due: "2026-12-09" } };
+  const progress = { e: { box: 2, due: "2026-12-05" }, d: { box: 1, due: "2026-12-09" } };
   assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", f).map(x => x.id), ["b", "e", "d", "a", "c"]);
   assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", NO_FOCUS).map(x => x.id), ["a", "b", "c"]);
+  progress.d.box = 3; // known (green), not due: not pulled forward
+  assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", f).map(x => x.id), ["b", "e", "a", "c"]);
+  progress.d.box = 1;
   progress.e.last = "2026-12-01"; // rated today: not pulled forward again
   assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", f).map(x => x.id), ["b", "d", "a", "c"]);
   assert.deepEqual(focusOptions(phrases).struktur, [
@@ -222,15 +225,15 @@ test("focus: only today's, category covers its labels, picked phrases first, not
 
 import { newPack, afterRating, keepIn } from "../src/domain/pack.js";
 
-test("pack: answered cards leave, a hard card returns two cards later, the pack ends when all are known", () => {
+test("pack: rounds — every card once, then the hard ones, then those still hard", () => {
   let p = newPack(["a", "b", "c", "d"]);
   p = afterRating(p, "a", true);
-  assert.deepEqual(p.todo, ["b", "c", "a", "d"]);
-  p = afterRating(afterRating(p, "b", false), "c", false);
-  assert.deepEqual(p.todo, ["a", "d"]);
-  p = afterRating(p, "a", true); // fewer cards left than the gap: goes to the end
-  assert.deepEqual(p.todo, ["d", "a"]);
-  p = afterRating(afterRating(p, "d", false), "a", false);
+  assert.deepEqual(p.todo, ["b", "c", "d", "a"]);
+  p = afterRating(afterRating(afterRating(p, "b", false), "c", true), "d", false);
+  assert.deepEqual(p.todo, ["a", "c"], "round 2: the hard ones, in the order they were missed");
+  p = afterRating(afterRating(p, "a", false), "c", true);
+  assert.deepEqual(p.todo, ["c"]);
+  p = afterRating(p, "c", false);
   assert.deepEqual(p.todo, []);
   assert.equal(p.size, 4);
   assert.deepEqual(keepIn(newPack(["a", "b"]), new Set(["b"])).todo, ["b"]);
@@ -257,8 +260,7 @@ test("pack summary and what a pack practises", () => {
   const progress = { a: { box: 3, due: "2026-12-10", last: "2026-12-03" }, b: { box: 1, due: "2026-12-04", last: "2026-12-02" } };
   assert.deepEqual(packSummary(["a", "b", "c"], progress, "2026-12-04"), { due: 2, boxes: [3, 1, 0], last: "2026-12-03" });
   assert.deepEqual(packToPractise(["a", "b", "c"], progress, "2026-12-04").todo, ["b", "c"]);
-  const extra = packToPractise(["a"], progress, "2026-12-04");
-  assert.deepEqual([extra.todo, extra.extra], [["a"], true]);
+  assert.deepEqual(packToPractise(["a"], progress, "2026-12-04").todo, [], "nothing due: nothing to practise");
 });
 
 import { packGroups, nextPack } from "../src/domain/pack.js";
