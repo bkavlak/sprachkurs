@@ -53,6 +53,8 @@ test("phrases: missing status counts as active", () => {
 
 test("phrases: cloze uses lueke when present, else a rotating word", () => {
   assert.equal(clozeTarget({ id: "t1", de: "Ich warte auf die S-Bahn.", lueke: "auf" }), "auf");
+  assert.equal(clozeTarget({ id: "t2", de: "Ich freue mich auf das Wochenende.", lueke: "freue mich" }), "freue mich");
+  assert.equal(clozeTarget({ id: "t3", de: "Das ist z.B. gut.", lueke: "z.B." }), "z.B.");
   const p = { id: "x", de: "Ich warte auf die Bahn." };
   const a = clozeTarget(p, 0), b = clozeTarget(p, 1);
   assert.notEqual(a, b);

@@ -30,6 +30,7 @@ export function mountPractice({ store, speech, sample, notice }) {
   let graded = new Set();     // cards of this pack already rated: a repeat after HARD doesn't move the schedule again
   let spoken = null;         // flashcard spoken answer: {listening, text, stop} while listening, then {said, check, verdict?}
   let shadow = null;         // shadowing: {reps, hidden, said, check?: {words, score}}
+  let gap = null;            // cloze: {answer, checked, verdict?: {loading} | {error} | {ok, text}}; kept so a redraw can't wipe it
 
   $$("[data-mode]").forEach(b => b.onclick = () => {
     mode = b.dataset.mode;
@@ -108,7 +109,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     if (!store.state.available) return root.replaceChildren(el("p", { class: "muted" }, "Zum Üben die Seite in Claude öffnen."));
     if (!phrases.length) return root.replaceChildren(el("p", { class: "muted" }, "Noch keine Sätze. Füge sie unter „Hinzufügen“ ein oder schick sie Claude im Chat."));
     if (current && !phrases.some(p => p.id === current.id)) current = null;
-    if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; spoken?.stop?.(); spoken = null; }
+    if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; gap = null; spoken?.stop?.(); spoken = null; }
     root.classList.toggle("focused", !!current && inFocus(current, f));
     if (!pack) return root.replaceChildren(...overview());
     if (!current) return root.replaceChildren(...packDone());
@@ -305,43 +306,49 @@ export function mountPractice({ store, speech, sample, notice }) {
   }
 
   function cloze(p) {
+    const g = gap ||= { answer: "", checked: false, verdict: null };
     const word = clozeTarget(p, store.state.progress[p.id]?.seen || 0);
     const [before, after] = splitAtWord(p.de, word);
     const input = el("input", { type: "text", id: "cloze-in", autocomplete: "off", "aria-label": "Fehlendes Wort", style: "max-width:260px" });
-    const result = el("div", { class: "stack" });
+    input.value = g.answer;
+    input.oninput = () => { g.answer = input.value; };
+    const v = g.verdict;
+    const verdict = v && el("div", {}, v.loading ? el("p", { class: "muted" }, "Claude prüft deine Antwort …")
+      : v.error ? el("p", { class: "muted" }, v.error)
+      : el("div", { class: "feedback stack" + (v.ok ? " good" : "") },
+        el("p", {}, el("b", {}, v.ok ? `„${g.answer.trim()}“ passt auch ✓` : `„${g.answer.trim()}“ passt hier nicht`)),
+        el("p", {}, v.text)));
     const check = () => {
-      const answer = input.value.trim(), right = answer.toLowerCase() === word.toLowerCase();
-      const verdict = el("div");
-      result.replaceChildren(...[
-        el("p", {}, right ? el("span", { class: "diff-right" }, "Richtig: " + word)
-          : [el("span", { class: "diff-wrong" }, answer || "—"), " → ", el("span", { class: "diff-right" }, word)]),
-        verdict, el("p", {}, p.de), speech.speakButton(p.de), ratingButtons(p),
-      ].filter(Boolean));
-      input.disabled = true;
-      if (!right && answer && sample) explainCloze(p, word, answer, verdict);
+      g.answer = input.value; g.checked = true;
+      const answer = g.answer.trim();
+      if (answer.toLowerCase() !== word.toLowerCase() && answer && sample) explainCloze(p, word, answer, g);
+      draw();
     };
+    const right = g.answer.trim().toLowerCase() === word.toLowerCase();
+    input.disabled = g.checked;
     input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
-    setTimeout(() => input.focus(), 0);
+    if (!g.checked) setTimeout(() => { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }, 0); // a redraw keeps typing where it was
     return [
       el("p", { class: "card-de" }, before, el("span", { class: "cloze-gap" }, word), after),
       p.en && el("p", { class: "muted" }, p.en),
-      el("div", { class: "row" }, input, el("button", { class: "btn primary", onclick: check }, "Prüfen")),
-      result,
+      el("div", { class: "row" }, input, !g.checked && el("button", { class: "btn primary", onclick: check }, "Prüfen")),
+      g.checked && el("div", { class: "stack" },
+        el("p", {}, right ? el("span", { class: "diff-right" }, "Richtig: " + word)
+          : [el("span", { class: "diff-wrong" }, g.answer.trim() || "—"), " → ", el("span", { class: "diff-right" }, word)]),
+        verdict, el("p", {}, p.de), speech.speakButton(p.de), ratingButtons(p)),
     ];
   }
 
   /** Says why a wrong cloze answer is wrong, or that it works too (synonym, other correct form). */
-  async function explainCloze(p, word, answer, box) {
-    box.replaceChildren(el("p", { class: "muted" }, "Claude prüft deine Antwort …"));
+  async function explainCloze(p, word, answer, g) {
+    g.verdict = { loading: true };
     try {
       const r = await sample.json(clozeCheckPrompt(p, word, answer), { modelTier: "quick" });
-      const ok = r.urteil === "passt";
-      box.replaceChildren(el("div", { class: "feedback stack" + (ok ? " good" : "") },
-        el("p", {}, el("b", {}, ok ? `„${answer}“ passt auch ✓` : `„${answer}“ passt hier nicht`)),
-        el("p", {}, r.erklaerung_en || "")));
+      g.verdict = { ok: r.urteil === "passt", text: r.erklaerung_en || "" };
     } catch (e) {
-      box.replaceChildren(el("p", { class: "muted" }, e.code === "not_granted" ? "Claude-Zugriff wurde abgelehnt." : `Erklärung nicht verfügbar (${e.code}).`));
+      g.verdict = { error: e.code === "not_granted" ? "Claude-Zugriff wurde abgelehnt." : `Erklärung nicht verfügbar (${e.code}).` };
     }
+    if (gap === g) draw();
   }
 
   function newContext(p) {

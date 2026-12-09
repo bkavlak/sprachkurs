@@ -40,7 +40,7 @@ const strip = w => w.replace(/[.,!?;:„“"…]/g, "");
 /** The word to blank in a cloze: the phrase's own `lueke` when it occurs, else one that rotates with each review. */
 export function clozeTarget(p, timesSeen = 0) {
   const words = p.de.split(/\s+/);
-  if (p.lueke && words.some(w => strip(w) === p.lueke)) return p.lueke;
+  if (p.lueke && splitAtWord(p.de, p.lueke)[0] !== p.de) return p.lueke; // same whole-word rule as the import (material.js)
   const candidates = words.slice(1).map(strip).filter(w => w.length >= 3);
   return candidates.length ? candidates[(p.id.charCodeAt(0) + timesSeen) % candidates.length] : words[0];
 }

@@ -88,7 +88,9 @@ export function mountAdd({ store, sample }) {
     if (!items.length) return;
     save.disabled = true;
     const saved = await store.addPhrases(items, { quelle: "Lehrerin", kontext: kontext.value.trim() });
-    if (saved === items.length) { text.value = ""; kontext.value = ""; } else save.disabled = false;
+    // addPhrases stops at the first failed write: leave only the unsaved lines, so a retry can't save one twice.
+    text.value = text.value.split("\n").filter(l => l.trim()).slice(saved).join("\n");
+    if (saved === items.length) kontext.value = ""; else save.disabled = false;
     message.textContent = `${saved} von ${items.length} gespeichert. Sie warten unter „Sichten“; sag Claude „sortiere die neuen Sätze“.`;
   };
 
