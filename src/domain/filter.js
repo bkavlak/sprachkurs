@@ -1,10 +1,9 @@
 /** Filtering and sorting for the Verwalten table. */
 import { statusOf, searchText } from "./phrases.js";
 import { boxOf } from "./srs.js";
-import { isUnder } from "./struktur.js";
 
-/** Every field empty = no restriction. `struktur`/`funktion` are tree nodes and match everything under them. `from`/`to` are inclusive days; `level` is "", "nie", "schwach" (box 0–2) or "sitzt" (box 3–5). */
-export const EMPTY_FILTER = Object.freeze({ q: "", from: "", to: "", struktur: "", funktion: "", thema: "", status: "", quelle: "", level: "" });
+/** Every field empty = no restriction. `from`/`to` are inclusive days; `level` is "", "nie", "schwach" (box 0–2) or "sitzt" (box 3–5). */
+export const EMPTY_FILTER = Object.freeze({ q: "", from: "", to: "", struktur: "", thema: "", status: "", quelle: "", level: "" });
 
 const LEVEL = {
   nie: g => !g,
@@ -16,8 +15,7 @@ export function matches(p, f, progress) {
   const date = p.datum || "";
   return (!f.q || searchText(p).includes(f.q.toLowerCase()))
     && (!f.from || date >= f.from) && (!f.to || date <= f.to)
-    && (!f.struktur || isUnder(p.struktur, f.struktur))
-    && (!f.funktion || isUnder(p.funktion, f.funktion))
+    && (!f.struktur || p.struktur === f.struktur)
     && (!f.thema || p.thema === f.thema)
     && (!f.status || statusOf(p) === f.status)
     && (!f.quelle || p.quelle === f.quelle)

@@ -2,7 +2,6 @@
 import { $, el, fillSelect } from "../ui/dom.js";
 import { STATUS, withStatus, groupByStruktur, uniqSorted, searchText } from "../domain/phrases.js";
 import { boxOf, MAX_BOX } from "../domain/srs.js";
-import { ancestors, SEP } from "../domain/struktur.js";
 
 export function mountLibrary({ store, speech }) {
   const root = $("#library"), search = $("#q"), themaFilter = $("#f-thema");
@@ -18,10 +17,9 @@ export function mountLibrary({ store, speech }) {
     const shown = phrases.filter(p => (!thema || p.thema === thema) && (!q || searchText(p).includes(q)));
 
     root.replaceChildren(...groupByStruktur(shown).map(([name, list]) => {
-      // The note of the group itself, else of its nearest genus ("Satz > Nebensatz" covers every kind of Nebensatz).
-      const note = ancestors(name).reverse().map(a => grammar.find(g => g.struktur === a)).find(Boolean);
+      const note = grammar.find(g => g.struktur === name);
       return el("div", { class: "panel group" },
-        el("div", { class: "row", style: "justify-content:space-between" }, el("h3", {}, name.split(SEP).join(" › ")), el("span", { class: "label" }, list.length + " Sätze")),
+        el("div", { class: "row", style: "justify-content:space-between" }, el("h3", {}, name), el("span", { class: "label" }, list.length + " Sätze")),
         note && el("div", { class: "grammar" }, el("p", {}, note.regel), note.beispiele?.length && el("ul", {}, note.beispiele.map(b => el("li", {}, b)))),
         list.map(p => row(p, boxOf(progress, p.id))));
     }));
@@ -33,7 +31,6 @@ export function mountLibrary({ store, speech }) {
       p.en && el("div", { class: "muted" }, p.en),
       p.kontext && el("div", { class: "muted", style: "font-size:.9rem" }, "→ " + p.kontext),
       el("div", { class: "row", style: "margin-top:4px" },
-        p.funktion && el("span", { class: "chip", title: p.funktion }, p.funktion.split(SEP).pop()),
         p.thema && el("span", { class: "chip" }, p.thema),
         p.quelle && el("span", { class: "chip" + (p.quelle === "Lehrerin" ? " pen" : "") }, p.quelle),
         speech.speakButton(p.de),

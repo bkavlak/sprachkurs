@@ -1,30 +1,41 @@
 /**
  * Fokus für heute: the learner picks structures and topics to practise first today. Tomorrow the default
- * order (srs.dueQueue) is back on its own. Stored as `settings/main.focus = {day, struktur[], funktion[], thema[]}`.
+ * order (srs.dueQueue) is back on its own. Stored as `settings/main.focus = {day, struktur[], thema[]}`.
  *
- * Struktur and Funktion are trees (domain/struktur.js): picking a node picks everything under it.
+ * A struktur label "Kategorie: Unterkategorie" is two levels ("Redemittel: Meinung äußern"); picking the
+ * category picks every label under it. A label without ": " is a category of its own.
  */
 import { dueQueue, isDue } from "./srs.js";
 import { UNSORTED } from "./phrases.js";
-import { isUnder, nodes } from "./struktur.js";
 
-export const NO_FOCUS = Object.freeze({ struktur: [], funktion: [], thema: [] });
+export const NO_FOCUS = Object.freeze({ struktur: [], thema: [] });
+
+export const categoryOf = struktur => (struktur || UNSORTED).split(": ")[0];
 
 /** Today's focus from the stored one; an empty focus when it was set on another day or never. */
-export const focusFor = (stored, day) => stored?.day === day
-  ? { struktur: stored.struktur || [], funktion: stored.funktion || [], thema: stored.thema || [] } : NO_FOCUS;
+export const focusFor = (stored, day) => stored?.day === day ? { struktur: stored.struktur || [], thema: stored.thema || [] } : NO_FOCUS;
 
-export const isEmptyFocus = f => !f.struktur.length && !f.funktion.length && !f.thema.length;
+export const isEmptyFocus = f => !f.struktur.length && !f.thema.length;
 
-export const inFocus = (p, f) => f.struktur.some(k => isUnder(p.struktur || UNSORTED, k))
-  || f.funktion.some(k => isUnder(p.funktion, k)) || f.thema.includes(p.thema);
+export function inFocus(p, f) {
+  const s = p.struktur || UNSORTED;
+  return f.struktur.some(k => s === k || s.startsWith(k + ": ")) || f.thema.includes(p.thema);
+}
 
-/** Choices for the picker: every node of both trees in tree order (`{key, label, depth}`), and the topics. */
-export const focusOptions = phrases => ({
-  struktur: nodes(phrases.map(p => p.struktur || UNSORTED)),
-  funktion: nodes(phrases.map(p => p.funktion)),
-  thema: [...new Set(phrases.map(p => p.thema).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de")),
-});
+/** Choices for the picker: categories (with their labels when there is more than one) and topics, sorted. */
+export function focusOptions(phrases) {
+  const byCategory = new Map();
+  for (const p of phrases) {
+    const s = p.struktur || UNSORTED, c = categoryOf(s);
+    byCategory.set(c, (byCategory.get(c) || new Set()).add(s));
+  }
+  const de = (a, b) => a.localeCompare(b, "de");
+  return {
+    struktur: [...byCategory].sort(([a], [b]) => de(a, b)).map(([category, labels]) =>
+      ({ category, labels: labels.size > 1 ? [...labels].filter(l => l !== category).sort(de) : [] })),
+    thema: [...new Set(phrases.map(p => p.thema).filter(Boolean))].sort(de),
+  };
+}
 
 /**
  * Practice order: focus phrases that are due, then focus phrases not yet due (soonest first: asked for

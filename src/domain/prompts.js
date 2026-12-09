@@ -2,7 +2,6 @@
  * Everything the app asks Claude, in one place. Each call to Claude is memoryless,
  * so every prompt carries its full instructions and the expected answer format.
  */
-import { ROOTS } from "./struktur.js";
 
 const describe = p =>
   `Satz: "${p.de}"${p.en ? ` (Bedeutung: ${p.en})` : ""}\nStruktur: ${p.struktur || "?"}${p.kontext ? `\nVerwendung laut Lehrerin: ${p.kontext}` : ""}`;
@@ -110,18 +109,16 @@ export const spokenCheckPrompt = (p, said) =>
   `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "aussprache_en": "1 short English sentence on pronunciation, naming the German words"}`;
 
 /**
- * Asks for `{en, struktur, funktion, thema, kontext}` for a sentence the learner is adding, reusing the learner's
+ * Asks for `{en, struktur, thema, kontext}` for a sentence the learner is adding, reusing the learner's
  * existing labels where one fits, so new phrases join their groups instead of creating near-duplicates.
  */
-export const classifyPrompt = (de, en, strukturen, funktionen, themen) =>
+export const classifyPrompt = (de, en, strukturen, themen) =>
   `Du ordnest einen deutschen Satz für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch) ein.\n` +
   `Satz: "${de}"${en ? `\nBedeutung laut Lernendem: ${en}` : ""}\n\n` +
   `Vorhandene Strukturen (bevorzugen, wörtlich übernehmen):\n${strukturen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n` +
-  `Vorhandene Sprachhandlungen (bevorzugen, wörtlich übernehmen):\n${funktionen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n` +
   `Vorhandene Themen (bevorzugen, wörtlich übernehmen):\n${themen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n\n` +
-  `struktur: die Form, die man an diesem Satz lernt, als Pfad vom Oberbegriff zum Unterbegriff, getrennt mit " > ". Oberste Ebene (nach Profile deutsch): ${ROOTS.struktur.join(", ")} (z. B. "Wort > Verb > Modus > Konjunktiv II", "Satz > Nebensatz > kausal (weil, da)", "Wortschatz > Redemittel"). Passt keine vorhandene, häng einen neuen Unterbegriff an einen vorhandenen Pfad.\n` +
-  `funktion: nur bei Redemitteln, was man mit dem Satz tut, ebenso als Pfad. Oberste Ebene (Sprachhandlungen nach Profile deutsch): ${ROOTS.funktion.join(", ")} (z. B. "Bewertung und Kommentar > Meinung äußern"). Sonst "".\n` +
+  `struktur: die Grammatik- oder Redemittel-Gruppe, die man an diesem Satz lernt. Passt keine vorhandene, erfinde eine im Format "Kategorie: Unterkategorie" (z. B. "Konjunktiv II: höfliche Bitte", "Redemittel: Meinung äußern").\n` +
   `thema: das Alltagsthema (ein Wort oder kurz). Ist es typisch für die mündliche telc-Prüfung, nimm "TELC Sprechen Teil 1|2|3" (1 = sich vorstellen, 2 = über ein Thema sprechen, 3 = gemeinsam etwas planen).\n` +
   `kontext: auf Deutsch, höchstens ein Satz: wann man diesen Satz benutzt, z. B. „wenn man höflich um Hilfe bittet“.\n` +
   `en: eine natürliche englische Übersetzung.\n` +
-  `Antworte nur mit JSON: {"en": "...", "struktur": "...", "funktion": "...", "thema": "...", "kontext": "..."}`;
+  `Antworte nur mit JSON: {"en": "...", "struktur": "...", "thema": "...", "kontext": "..."}`;

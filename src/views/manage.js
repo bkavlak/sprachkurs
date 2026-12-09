@@ -4,8 +4,7 @@
  * ticked. Ticks never survive a filter, sort or page change (see `visibleSelection`), and status changes ask first
  * and can be undone.
  */
-import { $, $$, el, fillSelect, fillTreeSelect } from "../ui/dom.js";
-import { nodes, SEP } from "../domain/struktur.js";
+import { $, $$, el, fillSelect } from "../ui/dom.js";
 import { STATUS_LABEL, STATUS, statusOf, uniqSorted } from "../domain/phrases.js";
 import { EMPTY_FILTER, matches, sortRows, pageOf, visibleSelection, toggleAll } from "../domain/filter.js";
 import { boxOf } from "../domain/srs.js";
@@ -15,7 +14,7 @@ import { toDay } from "../domain/dates.js";
 const BULK_LABEL = { aktiv: "Behalten", archiv: "Verwerfen", neu: "Zu Sichten" };
 
 // Filter field → its control in the page.
-const CONTROLS = { q: "#m-q", from: "#m-from", to: "#m-to", struktur: "#m-struktur", funktion: "#m-funktion", thema: "#m-thema", status: "#m-status", quelle: "#m-quelle", level: "#m-level" };
+const CONTROLS = { q: "#m-q", from: "#m-from", to: "#m-to", struktur: "#m-struktur", thema: "#m-thema", status: "#m-status", quelle: "#m-quelle", level: "#m-level" };
 
 export function mountManage({ store, downloads }) {
   let sort = { key: "datum", dir: -1 };
@@ -35,8 +34,7 @@ export function mountManage({ store, downloads }) {
 
   function draw() {
     const { phrases, progress } = store.state;
-    fillTreeSelect($("#m-struktur"), nodes(phrases.map(p => p.struktur)), "Alle");
-    fillTreeSelect($("#m-funktion"), nodes(phrases.map(p => p.funktion)), "Alle");
+    fillSelect($("#m-struktur"), uniqSorted(phrases.map(p => p.struktur)), "Alle");
     fillSelect($("#m-thema"), uniqSorted(phrases.map(p => p.thema)), "Alle");
     fillSelect($("#m-quelle"), uniqSorted(phrases.map(p => p.quelle)), "Alle");
     const rows = visible();
@@ -73,8 +71,7 @@ export function mountManage({ store, downloads }) {
       el("td", { style: "white-space:nowrap" }, p.datum || ""),
       el("td", { class: "de-cell" }, p.de),
       el("td", { class: "en-cell" }, p.en || ""),
-      el("td", {}, (p.struktur || "").split(SEP).join(" › ")),
-      el("td", {}, (p.funktion || "").split(SEP).join(" › ")),
+      el("td", {}, p.struktur || ""),
       el("td", {}, p.thema || ""),
       el("td", {}, el("span", { class: "chip" + (statusOf(p) === STATUS.ARCHIVED ? " pen" : "") }, STATUS_LABEL[statusOf(p)])),
       el("td", { class: "num" }, box));
