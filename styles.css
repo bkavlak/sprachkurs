@@ -209,7 +209,13 @@ input[type=file] { max-width: 100% }
 .peek { display: block; width: 100%; border: 0; background: none; padding: 0; text-align: left; color: inherit; cursor: pointer }
 textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing: content }
 /* Fokus für heute: toggle chips; a sub-label sits under its category */
-.focus > summary { font-weight: 600 }
+/* The summary looks like a button with an "Auswählen" hint, so it reads as something to open */
+.focus > summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 600; border: 1.5px dashed var(--gold); border-radius: var(--r-sm); background: var(--gold-soft) }
+.focus > summary:hover { border-style: solid }
+.focus > summary::before { content: "🎯" }
+.focus > summary::after { content: "Auswählen ▾"; margin-left: auto; flex-shrink: 0; padding: 3px 10px; border-radius: 999px; background: var(--card); color: var(--ink); font: 600 .75rem/1.3 var(--body) }
+.focus[open] > summary { margin-bottom: 10px; border-style: solid }
+.focus[open] > summary::after { content: "Schließen ▴" }
 .picks { display: flex; flex-wrap: wrap; gap: 6px }
 .pick { border: 1.5px solid var(--line); background: var(--card); color: var(--ink-soft); border-radius: 999px; padding: 5px 12px; font: 600 .8rem/1.3 var(--body); text-align: left; cursor: pointer }
 .pick.sub { font-weight: 500; font-size: .75rem; border-style: dashed }
