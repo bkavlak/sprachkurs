@@ -27,6 +27,13 @@ export function fillSelect(select, values, allLabel) {
   select.value = values.includes(current) ? current : "";
 }
 
+/** Like fillSelect, for tree nodes (`{key, label, depth}`, domain/struktur.js nodes): indented by depth. */
+export function fillTreeSelect(select, nodes, allLabel) {
+  const current = select.value;
+  select.replaceChildren(el("option", { value: "" }, allLabel), ...nodes.map(n => el("option", { value: n.key }, "\u00a0\u00a0".repeat(n.depth) + n.label)));
+  select.value = nodes.some(n => n.key === current) ? current : "";
+}
+
 /** Lets a textarea (class "grow") grow with its text, so long text is never hidden in a one-line box on a phone. */
 export function autoGrow(textarea) {
   // A textarea on a hidden tab measures 0: leave it at its CSS minimum then, and fit once it is seen or used.

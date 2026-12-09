@@ -206,11 +206,13 @@ test("shadowing: spoken words are matched in order, case and punctuation ignored
 
 import { focusFor, focusOptions, focusQueue, inFocus, NO_FOCUS } from "../src/domain/focus.js";
 
-test("focus: only today's, category covers its labels, picked phrases first, not-due ones pulled forward", () => {
+test("focus: only today's, a node covers its subtree, picked phrases first, not-due ones pulled forward", () => {
   assert.deepEqual(focusFor({ day: "2026-11-30", struktur: ["Passiv"], thema: [] }, "2026-12-01"), NO_FOCUS);
-  const f = focusFor({ day: "2026-12-01", struktur: ["Redemittel"], thema: ["Gesundheit"] }, "2026-12-01");
-  const p = (id, struktur, thema = "") => ({ id, struktur, thema });
-  const phrases = [p("a", "Passiv"), p("b", "Redemittel: Meinung"), p("c", "Redemittelchen"), p("d", "Modalverben", "Gesundheit"), p("e", "Redemittel: Vergleich")];
+  const f = focusFor({ day: "2026-12-01", struktur: ["Satz > Nebensatz"], thema: ["Gesundheit"] }, "2026-12-01");
+  assert.deepEqual(f.funktion, [], "a focus stored before funktion existed");
+  const p = (id, struktur, thema = "", funktion) => ({ id, struktur, thema, funktion });
+  const phrases = [p("a", "Wort > Verb > Passiv"), p("b", "Satz > Nebensatz > kausal"), p("c", "Satz > Nebensatzkette"),
+    p("d", "Wort > Verb > Modalverb", "Gesundheit"), p("e", "Satz > Nebensatz")];
   assert.deepEqual(phrases.map(x => inFocus(x, f)), [false, true, false, true, true]);
   const progress = { e: { box: 2, due: "2026-12-05" }, d: { box: 1, due: "2026-12-09" } };
   assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", f).map(x => x.id), ["b", "e", "d", "a", "c"]);
@@ -220,9 +222,35 @@ test("focus: only today's, category covers its labels, picked phrases first, not
   progress.d.box = 1;
   progress.e.last = "2026-12-01"; // rated today: not pulled forward again
   assert.deepEqual(focusQueue(phrases, progress, "2026-12-01", f).map(x => x.id), ["b", "d", "a", "c"]);
-  assert.deepEqual(focusOptions(phrases).struktur, [
-    { category: "Modalverben", labels: [] }, { category: "Passiv", labels: [] },
-    { category: "Redemittel", labels: ["Redemittel: Meinung", "Redemittel: Vergleich"] }, { category: "Redemittelchen", labels: [] }]);
+  const g = { ...NO_FOCUS, funktion: ["Bewertung und Kommentar"] };
+  assert.ok(inFocus(p("x", "Wortschatz > Redemittel", "", "Bewertung und Kommentar > Meinung äußern"), g));
+  assert.ok(!inFocus(p("y", "Wortschatz > Redemittel"), g));
+  assert.deepEqual(focusOptions(phrases).struktur.map(n => n.key), ["Satz", "Satz > Nebensatz", "Satz > Nebensatz > kausal",
+    "Satz > Nebensatzkette", "Wort", "Wort > Verb", "Wort > Verb > Modalverb", "Wort > Verb > Passiv"]);
+});
+
+import { ancestors, isUnder, migrate, nodes } from "../src/domain/struktur.js";
+
+test("struktur: paths, subtrees and the move of old flat labels", () => {
+  assert.deepEqual(ancestors("A > B > C"), ["A", "A > B", "A > B > C"]);
+  assert.ok(isUnder("A > B > C", "A > B") && isUnder("A > B", "A > B") && !isUnder("A > BC", "A > B") && !isUnder(undefined, "A"));
+  assert.deepEqual(nodes(["Wortschatz", "Wort > Verb > Passiv", "Wort > Adjektiv"]).map(n => n.key),
+    ["Wort", "Wort > Adjektiv", "Wort > Verb", "Wort > Verb > Passiv", "Wortschatz"], "a subtree stays together");
+  assert.deepEqual(nodes(["Wort > Verb", "", undefined]), [{ key: "Wort", label: "Wort", depth: 0 }, { key: "Wort > Verb", label: "Verb", depth: 1 }]);
+  assert.deepEqual(migrate({ struktur: "Redemittel: Meinung äußern" }), { struktur: "Wortschatz > Redemittel", funktion: "Bewertung und Kommentar > Meinung äußern" });
+  assert.deepEqual(migrate({ struktur: "Redemittel: unbekannt" }), { struktur: "Wortschatz > Redemittel" });
+  const clause = de => migrate({ struktur: "Nebensätze: weil, dass, wenn, ob, damit", de }).struktur;
+  assert.equal(clause("Auch wenn ich es nicht brauche, kaufe ich es."), "Satz > Nebensatz > konzessiv (obwohl, auch wenn)");
+  assert.equal(clause("Ich lerne, weil ich hier arbeiten möchte."), "Satz > Nebensatz > kausal (weil, da)");
+  assert.equal(clause("Wenn man keine Kompromisse machen möchte, …"), "Satz > Nebensatz > konditional (wenn, falls)");
+  assert.equal(clause("Niemand sagt, was er haben möchte."), "Satz > Nebensatz > Inhaltssatz (dass, ob, w-Wort)");
+  assert.equal(clause(undefined), "Satz > Nebensatz", "a grammar note has no sentence: the genus");
+  assert.equal(migrate({ struktur: "Infinitiv mit zu / um … zu", de: "Ich nehme einen Kredit auf, um ein Haus zu kaufen." }).struktur, "Satz > Infinitivkonstruktion > um … zu (final)");
+  assert.equal(migrate({ struktur: "Infinitiv mit zu / um … zu" }).struktur, "Satz > Infinitivkonstruktion");
+  assert.equal(migrate({ struktur: "Passiv: werden + Partizip II" }).struktur, "Wort > Verb > Passiv");
+  assert.equal(migrate({ struktur: "Wort > Verb > Passiv" }), null, "already migrated: nothing to do");
+  assert.equal(migrate({ struktur: "Unsortiert" }), null);
+  assert.equal(migrate({ struktur: "Etwas Neues" }), null, "unknown labels are left for Claude");
 });
 
 import { newPack, afterRating, keepIn } from "../src/domain/pack.js";
@@ -295,11 +323,13 @@ test("pack groups: focus, weak, long untouched, due, new and done, in that order
 
 import { classifyPrompt } from "../src/domain/prompts.js";
 test("classifyPrompt: offers the existing labels and asks for JSON", () => {
-  const p = classifyPrompt("Ich gehe zum Arzt.", "", ["Verben mit Präposition"], ["Alltag"]);
-  assert.match(p, /- Verben mit Präposition/);
+  const p = classifyPrompt("Ich gehe zum Arzt.", "", ["Wort > Verb > Valenz > mit Präposition"], ["Informationsaustausch > Fragen stellen"], ["Alltag"]);
+  assert.match(p, /- Wort > Verb > Valenz > mit Präposition/);
+  assert.match(p, /- Informationsaustausch > Fragen stellen/);
+  assert.match(p, /"funktion"/);
   assert.match(p, /- Alltag/);
   assert.match(p, /"struktur"/);
-  assert.match(classifyPrompt("x", "", [], []), /noch keine/);
+  assert.match(classifyPrompt("x", "", [], [], []), /noch keine/);
 });
 
 // Verwalten: the regression where "select all, filter to today, Behalten" changed every phrase.

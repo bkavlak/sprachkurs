@@ -24,10 +24,13 @@ export function mountReview({ store, speech }) {
     const en = el("textarea", { id: "rv-en", rows: "1", class: "grow", "aria-label": "Englisch" });
     const kontext = el("textarea", { id: "rv-kontext", rows: "1", class: "grow", "aria-label": "Kontext / Notiz" });
     const struktur = el("select", { id: "rv-struktur", "aria-label": "Struktur" });
+    const funktion = el("select", { id: "rv-funktion", "aria-label": "Sprachhandlung" });
     de.value = p.de; en.value = p.en || ""; kontext.value = p.kontext || "";
     fillSelect(struktur, uniqSorted(phrases.map(x => x.struktur)).filter(s => s !== UNSORTED), UNSORTED);
     struktur.value = p.struktur || "";
-    const edits = () => ({ de: de.value.trim(), en: en.value.trim(), kontext: kontext.value.trim(), struktur: struktur.value || UNSORTED });
+    fillSelect(funktion, uniqSorted(phrases.map(x => x.funktion)), "— keine —");
+    funktion.value = p.funktion || "";
+    const edits = () => ({ de: de.value.trim(), en: en.value.trim(), kontext: kontext.value.trim(), struktur: struktur.value || UNSORTED, funktion: funktion.value });
     const field = (label, input) => el("label", { class: "stack", style: "gap:4px" }, el("span", { class: "label" }, label), input);
 
     card.replaceChildren(...[
@@ -35,7 +38,7 @@ export function mountReview({ store, speech }) {
         el("span", { class: "label" }, `${inbox.length} zu sichten · ${p.datum || ""}`), p.thema && el("span", { class: "chip" }, p.thema)),
       p.vorschlag && el("p", { class: "chip pen", style: "align-self:flex-start; white-space:normal" }, "Claude: " + p.vorschlag),
       de, speech.speakButton(p.de),
-      field("Bedeutung", en), field("Kontext / Regel", kontext), field("Struktur", struktur),
+      field("Bedeutung", en), field("Kontext / Regel", kontext), field("Struktur", struktur), field("Sprachhandlung", funktion),
       el("div", { class: "row" },
         el("button", { class: "btn ok", onclick: () => store.setStatus(p, STATUS.ACTIVE, edits()) }, "Behalten"),
         el("button", { class: "btn pen", onclick: () => store.setStatus(p, STATUS.ARCHIVED, edits()) }, "Verwerfen"),

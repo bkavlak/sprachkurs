@@ -8,6 +8,7 @@ import { $, $$, el, autoGrow } from "../ui/dom.js";
 import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken } from "../domain/phrases.js";
 import { RATING, boxOf, nextProgress } from "../domain/srs.js";
 import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack } from "../domain/pack.js";
+import { leaf } from "../domain/struktur.js";
 import { NO_FOCUS, focusFor, isEmptyFocus, inFocus, focusOptions, focusQueue } from "../domain/focus.js";
 import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt } from "../domain/prompts.js";
 import { toDay, daysUntil, daysSince } from "../domain/dates.js";
@@ -76,21 +77,33 @@ export function mountPractice({ store, speech, sample, notice }) {
 
   // Choosing is the action: each tap changes today's order at once. Lifting it is a button, off while nothing is picked.
   function drawFocus(phrases, f) {
-    const picked = [...f.struktur, ...f.thema];
+    const picked = [...f.struktur, ...f.funktion, ...f.thema].map(leaf);
     const count = phrases.filter(p => inFocus(p, f)).length;
     focusBox.querySelector("summary").textContent = picked.length
       ? `Fokus heute: ${picked.join(" · ")} (${count} Sätze)` : "Fokus für heute wählen (sonst normale Reihenfolge)";
     const toggle = (kind, key) => setFocus({ ...f, [kind]: f[kind].includes(key) ? f[kind].filter(k => k !== key) : [...f[kind], key] });
     const pick = (kind, key, text, sub) => el("button", { class: "pick" + (sub ? " sub" : ""), "aria-pressed": String(f[kind].includes(key)), onclick: () => toggle(kind, key) }, text);
+    // A tree as indented rows; siblings that follow each other (the leaves under one node) share a row.
+    const tree = (kind, list) => {
+      const rows = [];
+      list.forEach(n => {
+        const last = rows.at(-1), parent = n.key.slice(0, -n.label.length);
+        if (last && last.parent === parent) last.nodes.push(n); else rows.push({ parent, depth: n.depth, nodes: [n] });
+      });
+      return el("div", { class: "stack", style: "gap:6px" }, rows.map(r =>
+        el("div", { class: "picks", style: `margin-left:${r.depth * 16}px` }, r.nodes.map(n => pick(kind, n.key, n.label, n.depth > 0)))));
+    };
     const options = focusOptions(phrases);
-    focusBox.querySelector("div").replaceChildren(
-      el("p", { class: "muted" }, "Wähle Strukturen und Themen: daraus wird heute ein Fokus-Paket, auch mit Sätzen, die noch nicht fällig sind. Morgen ist der Fokus wieder leer."),
-      el("p", { class: "label" }, "Strukturen"),
-      el("div", { class: "picks" }, options.struktur.flatMap(({ category, labels }) =>
-        [pick("struktur", category, category), ...labels.map(l => pick("struktur", l, l.slice(category.length + 2), true))])),
+    focusBox.querySelector("div").replaceChildren(...[
+      el("p", { class: "muted" }, "Wähle Strukturen, Sprachhandlungen und Themen: daraus wird heute ein Fokus-Paket, auch mit Sätzen, die noch nicht fällig sind. Ein Oberbegriff wählt alles darunter. Morgen ist der Fokus wieder leer."),
+      el("p", { class: "label" }, "Struktur (Grammatik und Wortschatz)"),
+      tree("struktur", options.struktur),
+      options.funktion.length && el("p", { class: "label" }, "Sprachhandlung"),
+      options.funktion.length && tree("funktion", options.funktion),
       el("p", { class: "label" }, "Themen"),
       el("div", { class: "picks" }, options.thema.map(t => pick("thema", t, t))),
-      el("div", {}, el("button", { class: "btn small", ...(!picked.length && { disabled: "" }), onclick: () => setFocus(NO_FOCUS) }, "Fokus aufheben")));
+      el("div", {}, el("button", { class: "btn small", ...(!picked.length && { disabled: "" }), onclick: () => setFocus(NO_FOCUS) }, "Fokus aufheben")),
+    ].filter(Boolean));
   }
 
   function rate(p, rating) {
@@ -117,7 +130,8 @@ export function mountPractice({ store, speech, sample, notice }) {
     const p = current, focused = inFocus(p, f);
     const head = el("div", { class: "row" },
       focused && el("span", { class: "chip gold" }, "Fokus"),
-      el("span", { class: "chip" }, p.struktur || UNSORTED), p.thema && el("span", { class: "chip" }, p.thema),
+      el("span", { class: "chip", title: p.struktur || UNSORTED }, leaf(p.struktur || UNSORTED)), p.funktion && el("span", { class: "chip", title: p.funktion }, leaf(p.funktion)),
+      p.thema && el("span", { class: "chip" }, p.thema),
       el("span", { class: "label" }, `Box ${boxOf(store.state.progress, p.id)}/5`));
     const body = mode === "karte" ? flashcard(p) : mode === "luecke" ? cloze(p) : mode === "shadow" ? shadowing(p) : newContext(p);
     root.replaceChildren(packBar(), head, ...body.filter(Boolean));

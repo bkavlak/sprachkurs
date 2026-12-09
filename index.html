@@ -179,6 +179,7 @@
         <label><span class="label">Bis</span><input id="m-to" type="date"></label>
         <button class="btn small" id="m-today" style="align-self:end">Nur heute</button>
         <label><span class="label">Struktur</span><select id="m-struktur"></select></label>
+        <label><span class="label">Sprachhandlung</span><select id="m-funktion"></select></label>
         <label><span class="label">Thema</span><select id="m-thema"></select></label>
         <label><span class="label">Status</span><select id="m-status">
           <option value="">Alle</option><option value="neu">Zu sichten</option><option value="aktiv">Aktiv</option><option value="archiv">Verworfen</option></select></label>
@@ -212,6 +213,7 @@
           <th><button data-sort="de">Deutsch</button></th>
           <th><button data-sort="en">Englisch</button></th>
           <th><button data-sort="struktur">Struktur</button></th>
+          <th><button data-sort="funktion">Sprachhandlung</button></th>
           <th><button data-sort="thema">Thema</button></th>
           <th><button data-sort="status">Status</button></th>
           <th class="num"><button data-sort="box">Box</button></th>
@@ -242,7 +244,10 @@
       <div class="addgrid">
         <label class="stack field"><span class="label">Struktur</span>
           <select id="add-struktur"></select>
-          <input id="add-struktur-new" type="text" placeholder="Neue Struktur: „Kategorie: Unterkategorie“" aria-label="Neue Struktur" hidden></label>
+          <input id="add-struktur-new" type="text" placeholder="Neue Struktur: „Wort > Verb > Modus > Konjunktiv II“" aria-label="Neue Struktur" hidden></label>
+        <label class="stack field"><span class="label">Sprachhandlung</span>
+          <select id="add-funktion"></select>
+          <input id="add-funktion-new" type="text" placeholder="Neu: „Handlungsregulierung > um Hilfe bitten“" aria-label="Neue Sprachhandlung" hidden></label>
         <label class="stack field"><span class="label">Thema</span>
           <select id="add-thema"></select>
           <input id="add-thema-new" type="text" placeholder="Neues Thema, z. B. Arzt" aria-label="Neues Thema" hidden></label>

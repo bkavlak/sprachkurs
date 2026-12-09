@@ -6,9 +6,9 @@
  * Database layout (also documented in CLAUDE.md, since Claude writes to it directly):
  *   phrases/<id>   a phrase (see domain/phrases.js)
  *   progress/<id>  spaced-repetition progress of phrase <id> (see domain/srs.js)
- *   grammar/<id>   {struktur, regel, beispiele[]}: the note shown above a structure group
+ *   grammar/<id>   {struktur, regel, beispiele[]}: the note shown above a structure group (and the groups under it)
  *   themen/<id>    {titel, impuls}: the teacher's discussion topics
- *   settings/main  {examDate, focus?: {day, struktur[], thema[]}}
+ *   settings/main  {examDate, focus?: {day, struktur[], funktion[], thema[]}}
  *   fotos/<id>     {asset, teil, quelle, datum}: a photographed book page; `asset` is the image's asset id
  *   videos/<id>    {youtube, titel, teil, datum}: a YouTube video id, filed under an exam part
  *   aufgaben/<id>  {teil, titel, situation, mail?, leitpunkte[], register?, quelle}: exam tasks from books, used by the trainers
@@ -24,6 +24,7 @@ import { nextProgress } from "./domain/srs.js";
 import { STATUS, UNSORTED, withStatus } from "./domain/phrases.js";
 import { assignPacks } from "./domain/pack.js";
 import { toDay } from "./domain/dates.js";
+import { migrate } from "./domain/struktur.js";
 
 export function createStore(db, { onError, assets }) {
   let state = { available: !!db, loaded: false, phrases: [], progress: {}, grammar: [], topics: [], settings: {}, photos: [], videos: [], leitfaden: {}, tasks: [], packs: null };
@@ -36,9 +37,9 @@ export function createStore(db, { onError, assets }) {
   if (db) {
     const lost = e => onError(`Verbindung zur Sammlung unterbrochen (${e.code}). Lade die Seite neu.`);
     const docs = snap => snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    db.collection("phrases").onSnapshot(s => { update({ loaded: true, phrases: docs(s) }); keepPacksAssigned(); }, lost);
+    db.collection("phrases").onSnapshot(s => { update({ loaded: true, phrases: docs(s) }); keepPacksAssigned(); migrateLabels("phrases", state.phrases); }, lost);
     db.collection("progress").onSnapshot(s => update({ progress: Object.fromEntries(s.docs.map(d => [d.id, d.data()])) }), lost);
-    db.collection("grammar").onSnapshot(s => update({ grammar: docs(s) }), lost);
+    db.collection("grammar").onSnapshot(s => { update({ grammar: docs(s) }); migrateLabels("grammar", state.grammar); }, lost);
     db.collection("themen").onSnapshot(s => update({ topics: docs(s) }), lost);
     db.doc("settings/main").onSnapshot(s => update({ settings: s.data() || {} }), lost);
     db.collection("fotos").onSnapshot(s => update({ photos: docs(s) }), lost);
@@ -56,6 +57,18 @@ export function createStore(db, { onError, assets }) {
     if (packs === state.packs) return;
     update({ packs });
     write("packs/main", { list: packs.map(ids => ({ ids })) });
+  }
+
+  // One-off move of old flat Struktur labels into the trees (domain/struktur.js). Idempotent, so a second open
+  // tab doing the same writes the same values; `migrating` keeps one tab from starting it twice.
+  const migrating = new Set();
+  async function migrateLabels(collection, list) {
+    for (const { id, ...doc } of list) {
+      const next = migrate(doc), key = collection + "/" + id;
+      if (!next || migrating.has(key)) continue;
+      migrating.add(key);
+      if (!await write(key, { ...doc, ...next })) return; // reported once; the next open retries
+    }
   }
 
   /** Replaces one document. The single place writes happen, so every failure is reported the same way. */
@@ -107,7 +120,7 @@ export function createStore(db, { onError, assets }) {
     },
 
     /**
-     * Adds `items` (`{de, en?, kontext?, struktur?, lueke?}`) as new phrases waiting in Sichten; `source`
+     * Adds `items` (`{de, en?, kontext?, struktur?, funktion?, lueke?}`) as new phrases waiting in Sichten; `source`
      * (`{quelle, thema?, kontext?, foto?}`) fills what an item leaves out. Resolves how many were saved.
      */
     async addPhrases(items, source) {
@@ -161,9 +174,9 @@ export function createStore(db, { onError, assets }) {
       return remove(`videos/${video.id}`);
     },
 
-    /** Sets today's practice focus (`{struktur[], thema[]}`, see domain/focus.js). Shown immediately; the write follows. */
-    setFocus({ struktur, thema }) {
-      const settings = { ...state.settings, focus: { day: toDay(), struktur, thema } };
+    /** Sets today's practice focus (`{struktur[], funktion[], thema[]}`, see domain/focus.js). Shown immediately; the write follows. */
+    setFocus({ struktur, funktion, thema }) {
+      const settings = { ...state.settings, focus: { day: toDay(), struktur, funktion, thema } };
       update({ settings });
       return write("settings/main", settings);
     },

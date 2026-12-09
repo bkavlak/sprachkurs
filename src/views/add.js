@@ -39,6 +39,7 @@ function picker(select, input, noneLabel, newLabel) {
 export function mountAdd({ store, sample }) {
   const de = $("#add-de"), en = $("#add-en"), kontext1 = $("#add-kontext1");
   const struktur = picker($("#add-struktur"), $("#add-struktur-new"), "— offen lassen (Unsortiert) —", "＋ Neue Struktur…");
+  const funktion = picker($("#add-funktion"), $("#add-funktion-new"), "— keine —", "＋ Neue Sprachhandlung…");
   const thema = picker($("#add-thema"), $("#add-thema-new"), "— kein Thema —", "＋ Neues Thema…");
   const one = $("#add-one"), oneMsg = $("#add-one-msg"), suggest = $("#add-suggest");
   const text = $("#add-text"), kontext = $("#add-kontext"), save = $("#add-save"), message = $("#add-msg");
@@ -53,9 +54,10 @@ export function mountAdd({ store, sample }) {
     suggest.disabled = true;
     oneMsg.textContent = "Claude ordnet ein …";
     try {
-      const r = await sample.json(classifyPrompt(de.value.trim(), en.value.trim(), struktur.values(), thema.values()), { modelTier: "quick" });
+      const r = await sample.json(classifyPrompt(de.value.trim(), en.value.trim(), struktur.values(), funktion.values(), thema.values()), { modelTier: "quick" });
       if (!en.value.trim() && r.en) en.value = r.en;
       struktur.set(r.struktur?.trim());
+      funktion.set(r.funktion?.trim());
       thema.set(r.thema?.trim());
       if (r.kontext) kontext1.value = r.kontext;
       en.dispatchEvent(new Event("input")); // let the textarea grow
@@ -70,7 +72,7 @@ export function mountAdd({ store, sample }) {
   one.onclick = async () => {
     // Empty optional fields are left out, so the store's defaults (struktur "Unsortiert") apply.
     const item = Object.fromEntries(Object.entries({
-      de: de.value.trim(), en: en.value.trim(), struktur: struktur.value(), thema: thema.value(), kontext: kontext1.value.trim(),
+      de: de.value.trim(), en: en.value.trim(), struktur: struktur.value(), funktion: funktion.value(), thema: thema.value(), kontext: kontext1.value.trim(),
     }).filter(([, v]) => v));
     one.disabled = true;
     if (await store.addPhrases([item], { quelle: "Lehrerin" })) {
@@ -97,6 +99,7 @@ export function mountAdd({ store, sample }) {
   return function draw() {
     const { phrases } = store.state;
     struktur.fill(uniqSorted(phrases.map(p => p.struktur)).filter(s => s !== UNSORTED));
+    funktion.fill(uniqSorted(phrases.map(p => p.funktion)));
     thema.fill(uniqSorted([...TELC_THEMEN, ...phrases.map(p => p.thema)]));
   };
 }

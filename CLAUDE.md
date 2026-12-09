@@ -17,7 +17,7 @@ src/
   store.js          the only module that knows the database layout; all reads and writes go through it
   router.js         tabs via #hash
   domain/           pure logic, no DOM, no db — unit-tested
-    dates.js srs.js pack.js focus.js phrases.js filter.js csv.js prompts.js material.js leitfaden.js
+    dates.js srs.js pack.js focus.js phrases.js filter.js csv.js prompts.js material.js leitfaden.js struktur.js
   ui/               dom.js (el, $, fillSelect), speech.js (listen/speak buttons), notice.js (banner), leitfaden.js (renderer)
   views/            one module per tab; `mountX(context)` wires controls once and returns `draw()`
 test/               node:test unit tests for src/domain
@@ -51,22 +51,30 @@ dictation, downloads, assets. `thumb.png` is the gallery thumbnail.
 
 Written by the app and by Claude with the ArtifactData tool:
 
-- `phrases/<id>`: `{de, en, struktur, thema, kontext, quelle, datum, lueke?, status?, vorschlag?}`
-  - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". In-app additions arrive as "Unsortiert" unless the learner picked a Struktur in Hinzufügen: classify the rest.
+- `phrases/<id>`: `{de, en, struktur, funktion?, thema, kontext, quelle, datum, lueke?, status?, vorschlag?}`
+  - Two facets, each a genus–species path joined by " > " (`src/domain/struktur.js`); a node covers everything under it
+    in filters and Fokus. Top levels follow Profile deutsch; deeper levels are ours. Reuse existing paths, extend a leaf
+    rather than invent a new branch.
+  - `struktur`: the form. Roots `Satz` / `Wort` / `Wortschatz`, e.g. "Satz > Nebensatz > kausal (weil, da)",
+    "Wort > Verb > Valenz > mit Präposition", "Wortschatz > Redemittel". In-app additions arrive as "Unsortiert" unless
+    the learner picked one in Hinzufügen: classify the rest.
+  - `funktion`: the speech act (Sprachhandlung), only where it matters (Redemittel). Roots: Informationsaustausch,
+    Bewertung und Kommentar, Gefühlsausdruck, Handlungsregulierung, Soziale Konventionen, Redeorganisation,
+    e.g. "Bewertung und Kommentar > Meinung äußern".
+  - Old flat labels ("Kategorie: Unterkategorie") are moved into the trees by the app on load (`migrate`).
   - `thema`: topic. `"TELC Sprechen Teil 1|2|3"` makes a phrase show up as a hint in the speaking trainer (always name the exam part).
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).
   - `status`: `neu` (waits in Sichten), `aktiv` (practised), `archiv` (discarded). Missing = `aktiv`. New teacher phrases always go in as `neu`.
   - `vorschlag`: optional note shown in Sichten when Claude thinks a phrase is weak ("verwerfen? …").
-- `grammar/<slug>`: `{struktur, regel, beispiele[]}`, shown above the phrase group with the same `struktur`.
+- `grammar/<slug>`: `{struktur, regel, beispiele[]}`, shown above the phrase group with that `struktur` or under it.
 - `themen/<id>`: `{titel, impuls}`: teacher's discussion topics, selectable in TELC Sprechen Teil 2.
 - `progress/<phraseId>`: `{box 0-5, due, seen, wrong, last}`, written by the app. High `wrong` = weak spot.
-- `settings/main`: `{examDate, focus?}`. `focus = {day, struktur[], thema[]}` is "Fokus für heute" in Üben: the picked
+- `settings/main`: `{examDate, focus?}`. `focus = {day, struktur[], funktion[], thema[]}` is "Fokus für heute" in Üben: the picked
   structures/topics make an extra "Fokus-Paket" that day only (`src/domain/focus.js`).
 - `packs/main`: `{list: [{ids[]}]}`: the fixed practice packs, Paket n = `list[n-1]`, 7 phrase ids each. Written by the
   app (`assignPacks` in `src/domain/pack.js`): new active phrases fill the last pack, archived ones leave theirs, and
-  numbers never shift. Don't rewrite it by hand; adding phrases is enough. Üben groups the packs by priority (`packGroups`): focus, weak (cards got wrong), long untouched, due, new, done. A struktur "Kategorie: Unterkategorie" is two levels:
-  picking the category picks every label under it, so name new structures that way (e.g. "Konjunktiv I: indirekte Rede").
+  numbers never shift. Don't rewrite it by hand; adding phrases is enough. Üben groups the packs by priority (`packGroups`): focus, weak (cards got wrong), long untouched, due, new, done.
 - `fotos/<id>`: `{asset, teil, quelle, datum}`: a photographed book page. `asset` is the artifact asset id (shown at
   `/_blob/<asset>`); `teil` is a key from `SECTIONS` in `src/domain/material.js`. Phrases taken from it carry `foto: <id>`.
 - `videos/<id>`: `{youtube, titel, teil, datum}`: `youtube` is the 11-character video id (never a full URL).
