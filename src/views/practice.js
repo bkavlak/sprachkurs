@@ -5,15 +5,15 @@
  * the structures and topics the learner picked (domain/focus.js).
  */
 import { $, $$, el, autoGrow } from "../ui/dom.js";
-import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken } from "../domain/phrases.js";
+import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken, isWriting } from "../domain/phrases.js";
 import { RATING, boxOf, nextProgress } from "../domain/srs.js";
 import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack } from "../domain/pack.js";
 import { NO_FOCUS, focusFor, isEmptyFocus, inFocus, focusOptions, focusQueue } from "../domain/focus.js";
-import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt } from "../domain/prompts.js";
+import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt, writtenCheckPrompt } from "../domain/prompts.js";
 import { toDay, daysUntil, daysSince } from "../domain/dates.js";
 
 const MODE_HELP = {
-  karte: "Lies die Bedeutung und sag den deutschen Satz: laut für dich, dann aufdecken, oder mit 🎙 — dann deckt die Karte sich selbst auf und bewertet, was du gesagt hast.",
+  karte: "Lies die Bedeutung und sag den deutschen Satz: laut für dich, dann aufdecken, oder mit 🎙 — dann deckt die Karte sich selbst auf und bewertet, was du gesagt hast. Sätze für TELC Schreiben tippst du und prüfst sie, oder deckst sie auf.",
   luecke: "Ein Wort fehlt. Tippe es ein. Gut für Präpositionen, Endungen und Verbposition.",
   kontext: "Claude erfindet eine neue Situation für deine Struktur. Antworte frei, du bekommst Korrektur und Musterantwort.",
   shadow: "Shadowing ohne Text: 1. anhören, 2. dreimal gleichzeitig mitsprechen, 3. allein nachsprechen. Nur hören, nicht lesen: achte auf Betonung und Satzmelodie. Satz und Übersetzung siehst du erst, wenn du den Text aufdeckst.",
@@ -212,40 +212,85 @@ export function mountPractice({ store, speech, sample, notice }) {
 
   function flashcard(p) {
     const prompt = [el("p", { class: "card-en" }, p.en || "(keine Übersetzung — sag den Satz aus dem Kontext)"), p.kontext && el("p", { class: "muted" }, "Kontext: " + p.kontext)];
+    if (!revealed && isWriting(p)) return [...prompt, ...typeCard(p)];
     if (!revealed) {
-      const listening = !!spoken?.listening;
+      const listening = !!spoken?.listening, paused = !!spoken?.paused, busy = listening || paused;
       return [...prompt,
-        listening && el("p", { class: "card-de heard", "aria-live": "polite" }, spoken.text || "Ich höre zu … sprich jetzt."),
+        busy && el("p", { class: "card-de heard", "aria-live": "polite" }, spoken.text || (paused ? "(noch nichts gehört)" : "Ich höre zu … sprich jetzt.")),
+        paused && el("p", { class: "muted" }, "Pausiert: „▶ Weiter“ hängt an, was du schon gesagt hast."),
         el("div", { class: "row" },
           el("button", { class: "btn primary", onclick: () => { spoken?.stop?.(); revealed = true; draw(); speech.say(p.de); } }, "Aufdecken"),
-          speech.canListen && el("button", { class: "btn mic", "aria-pressed": String(listening), onclick: () => sayCard(p) }, listening ? "■ Fertig" : "🎙 Auf Deutsch sagen"))];
+          speech.canListen && el("button", { class: "btn mic", "aria-pressed": String(listening),
+            onclick: () => paused ? judgeSpoken(p, spoken.text) : sayCard(p) }, busy ? "■ Fertig" : "🎙 Auf Deutsch sagen"),
+          listening && el("button", { class: "btn", onclick: pauseCard }, "⏸ Pause"),
+          paused && el("button", { class: "btn", onclick: () => sayCard(p, spoken.text) }, "▶ Weiter"),
+          busy && el("button", { class: "btn", onclick: () => restartCard(p) }, "↺ Von vorn"))];
     }
     return [...prompt, el("div", { class: "reveal stack" }, el("p", { class: "card-de" }, p.de), speech.speakButton(p.de),
       spoken?.said && spokenResult(), ratingButtons(p))];
   }
 
   // Speak the German, and the card reveals itself once you pause: what was heard, word by word, plus Claude's check.
-  function sayCard(p) {
+  // `before`: what was said before a ⏸ Pause; the new words are added to it.
+  function sayCard(p, before = "") {
     if (spoken?.listening) return spoken.stop();
-    const s = spoken = { listening: true, text: "" };
+    const join = text => [before, text].filter(Boolean).join(" ");
+    const s = spoken = { listening: true, text: before };
     s.stop = speech.listen({
-      onText: text => { if (spoken === s) { s.text = text; draw(); } },
-      onDone: said => {
+      onText: text => { if (spoken === s) { s.text = join(text); draw(); } },
+      onDone: heard => {
         if (spoken !== s) return;
-        if (!said) { spoken = null; return draw(); }
-        const check = compareSpoken(p.de, said);
-        spoken = { said, check, verdict: check.score < 1 && sample ? { loading: true } : null };
-        revealed = true;
-        draw();
-        if (spoken.verdict) checkSpoken(p, spoken);
+        const said = join(heard);
+        if (s.pausing) { spoken = { paused: true, text: said }; return draw(); }
+        judgeSpoken(p, said);
       },
     });
     draw();
   }
 
+  // Schreiben phrases are written in the exam, so the card is typed, not spoken; the check is the same.
+  function typeCard(p) {
+    const s = spoken ||= { draft: "" };
+    const box = el("textarea", { rows: "2", class: "grow", "aria-label": "Der Satz auf Deutsch", placeholder: "Schreib den Satz auf Deutsch …" });
+    box.value = s.draft;
+    autoGrow(box);
+    const check = () => judgeSpoken(p, box.value.trim(), true);
+    box.oninput = () => { s.draft = box.value; checkBtn.toggleAttribute("disabled", !box.value.trim()); };
+    box.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (box.value.trim()) check(); } });
+    const checkBtn = el("button", { class: "btn primary", onclick: check, ...(!s.draft.trim() && { disabled: "" }) }, "Prüfen");
+    setTimeout(() => { box.focus(); box.setSelectionRange(box.value.length, box.value.length); }, 0); // a redraw keeps typing where it was
+    return [box, el("div", { class: "row" }, checkBtn,
+      el("button", { class: "btn", onclick: () => { revealed = true; draw(); speech.say(p.de); } }, "Aufdecken"))];
+  }
+
+  function judgeSpoken(p, said, typed = false) {
+    if (!said) { spoken = null; return draw(); }
+    const check = compareSpoken(p.de, said);
+    // Typed: capitals and punctuation count, so only an exact match skips Claude's check.
+    const exact = typed ? said === p.de.trim() : check.score === 1;
+    spoken = { said, typed, exact, check, verdict: !exact && sample ? { loading: true } : null };
+    revealed = true;
+    draw();
+    if (spoken.verdict) checkSpoken(p, spoken);
+  }
+
+  // Stop the microphone but keep what was heard; its onDone turns it into the paused state.
+  function pauseCard() {
+    spoken.pausing = true;
+    spoken.stop();
+  }
+
+  // Throw away what was heard (spoken !== s, so its onDone is ignored) and listen again from the start.
+  async function restartCard(p) {
+    const s = spoken;
+    spoken = null;
+    await s.stop?.();
+    sayCard(p);
+  }
+
   async function checkSpoken(p, s) {
     try {
-      s.verdict = await sample.json(spokenCheckPrompt(p, s.said), { modelTier: "quick" });
+      s.verdict = await sample.json((s.typed ? writtenCheckPrompt : spokenCheckPrompt)(p, s.said), { modelTier: "quick" });
     } catch (e) {
       s.verdict = { error: e.code === "not_granted" ? "Claude-Zugriff wurde abgelehnt" : e.code };
     }
@@ -255,17 +300,20 @@ export function mountPractice({ store, speech, sample, notice }) {
   const VERDICT = { richtig: "Übersetzung richtig ✓", passt: "Anders gesagt, passt aber ✓", falsch: "Übersetzung noch nicht richtig" };
 
   function spokenResult() {
-    const { said, check, verdict: v } = spoken, pct = Math.round(check.score * 100);
-    const good = pct === 100 || v?.urteil === "richtig" || v?.urteil === "passt";
+    const { said, typed, exact, check, verdict: v } = spoken, pct = Math.round(check.score * 100);
+    const good = exact || v?.urteil === "richtig" || v?.urteil === "passt";
     return el("div", { class: "feedback stack" + (good ? " good" : "") },
-      el("p", {}, el("span", { class: "label" }, "Gehört: "), said),
+      el("p", {}, el("span", { class: "label" }, typed ? "Geschrieben: " : "Gehört: "), said),
       el("p", {}, ...check.words.flatMap(w => [el("span", { class: w.ok ? "diff-right" : "diff-wrong" }, w.word), " "])),
-      el("p", {}, el("b", {}, `${pct} % der Wörter erkannt`), pct === 100 ? " – Übersetzung und Aussprache passen ✓" : ": rot = nicht gehört oder anders gesagt."),
-      v?.loading && el("p", { class: "muted" }, "Claude prüft Übersetzung und Aussprache …"),
+      el("p", {}, el("b", {}, `${pct} % der Wörter ${typed ? "getroffen" : "erkannt"}`),
+        typed ? (exact ? " – genau richtig geschrieben ✓" : pct === 100 ? ": aber Groß-/Kleinschreibung oder Satzzeichen weichen ab." : ": rot = fehlt oder anders geschrieben.")
+          : pct === 100 ? " – Übersetzung und Aussprache passen ✓" : ": rot = nicht gehört oder anders gesagt."),
+      v?.loading && el("p", { class: "muted" }, typed ? "Claude prüft Übersetzung und Schreibung …" : "Claude prüft Übersetzung und Aussprache …"),
       v?.error && el("p", { class: "muted" }, `Claudes Prüfung ging nicht (${v.error}).`),
       v?.urteil && el("p", {}, el("b", {}, VERDICT[v.urteil] || v.urteil), " ", v.uebersetzung_en || ""),
       v?.aussprache_en && el("p", {}, el("span", { class: "label" }, "Aussprache: "), v.aussprache_en),
-      el("p", { class: "label" }, "Aussprache ist geschätzt: Claude hört keine Aufnahme, nur was die Spracherkennung verstanden hat."));
+      v?.schreibung_en && el("p", {}, el("span", { class: "label" }, "Schreibung: "), v.schreibung_en),
+      !typed && el("p", { class: "label" }, "Aussprache ist geschätzt: Claude hört keine Aufnahme, nur was die Spracherkennung verstanden hat."));
   }
 
   function shadowing(p) {

@@ -53,7 +53,7 @@ Written by the app and by Claude with the ArtifactData tool:
 
 - `phrases/<id>`: `{de, en, struktur, thema, kontext, quelle, datum, lueke?, status?, vorschlag?}`
   - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". In-app additions arrive as "Unsortiert" unless the learner picked a Struktur in Hinzufügen: classify the rest.
-  - `thema`: topic. `"TELC Sprechen Teil 1|2|3"` makes a phrase show up as a hint in the speaking trainer (always name the exam part).
+  - `thema`: topic. `"TELC Sprechen Teil 1|2|3"` makes a phrase show up as a hint in the speaking trainer (always name the exam part). `"TELC Schreiben"` (`isWriting` in `src/domain/phrases.js`) makes the Karte drill ask to type the sentence instead of speaking it (seeded by `import/schreiben_redemittel_2026-12-11.py`, struktur `Schreiben: <Schritt>`).
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).
   - `status`: `neu` (waits in Sichten), `aktiv` (practised), `archiv` (discarded). Missing = `aktiv`. New teacher phrases always go in as `neu`.

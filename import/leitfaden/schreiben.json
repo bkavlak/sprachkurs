@@ -31,7 +31,11 @@
     "entschuldige bitte, dass ich erst jetzt antworte.",
     "vielen Dank für Ihre Nachricht.",
     "ich schreibe Ihnen, weil ich eine Frage zu … habe.",
-    "Danke für deinen Brief."
+    "Danke für deinen Brief.",
+    "wie geht es dir? Mir geht es gut, danke.",
+    "lange nichts von dir gehört! Schön, dass du geschrieben hast.",
+    "ich habe gerade deine E-Mail bekommen und möchte dir gleich antworten.",
+    "ich interessiere mich für … und hätte einige Fragen."
    ]
   },
   {
@@ -50,13 +54,136 @@
    ]
   },
   {
+   "titel": "Muster für jeden Leitpunkt",
+   "tun": "Drei Bausteine pro Punkt: 1) Überleitung, die den Punkt nennt, 2) deine Antwort, 3) Begründung oder Beispiel (weil, denn, deshalb). Jeder Punkt ein eigener Absatz.",
+   "redemittel": [
+    "Du hast gefragt, wie es mir in der neuen Stadt geht.",
+    "Zu deiner Frage nach dem Wochenende: …",
+    "Was deinen Plan betrifft, finde ich ihn super.",
+    "Nun zu deinem Vorschlag: …",
+    "Übrigens wollte ich dir noch erzählen, dass …",
+    "Ein Beispiel: Letzte Woche …"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: von sich erzählen",
+   "tun": "Perfekt für Vergangenes, eine Einzelheit (wann, wo, mit wem) und ein Gefühl.",
+   "redemittel": [
+    "Stell dir vor, ich habe eine neue Wohnung gefunden!",
+    "Seit zwei Monaten wohne ich jetzt in …",
+    "Letztes Wochenende war ich mit meiner Schwester in …",
+    "Es hat mir sehr gut gefallen, weil …",
+    "Am Anfang war es schwierig, aber jetzt …"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: Meinung sagen, Rat geben",
+   "tun": "Meinung plus Grund. Beim Rat Konjunktiv II: würde, solltest, wäre.",
+   "redemittel": [
+    "Ich finde, dass …",
+    "Meiner Meinung nach ist das eine gute Idee, denn …",
+    "An deiner Stelle würde ich …",
+    "Du solltest unbedingt …",
+    "Ich würde dir raten, mit ihm zu sprechen.",
+    "Vielleicht wäre es besser, wenn du …"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: Vorschlag machen, Treffen planen",
+   "tun": "Konkret werden: Tag, Uhrzeit, Ort, dazu eine Alternative.",
+   "redemittel": [
+    "Was hältst du davon, wenn wir …?",
+    "Wie wäre es mit Samstagnachmittag?",
+    "Ich schlage vor, dass wir uns um 15 Uhr am Bahnhof treffen.",
+    "Wir könnten zusammen …",
+    "Passt dir der nächste Freitag?",
+    "Wenn du keine Zeit hast, können wir auch …"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: Einladung annehmen oder absagen",
+   "tun": "Zusage mit Freude und einer Frage; Absage immer mit Grund und Gegenvorschlag.",
+   "redemittel": [
+    "Vielen Dank für die Einladung, ich komme sehr gern!",
+    "Soll ich etwas mitbringen, zum Beispiel einen Salat?",
+    "Leider kann ich nicht kommen, weil ich an diesem Tag arbeiten muss.",
+    "Es tut mir wirklich leid, dass ich nicht dabei sein kann.",
+    "Vielleicht können wir uns stattdessen nächste Woche treffen?"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: sich entschuldigen",
+   "tun": "Entschuldigung, Grund, Wiedergutmachung.",
+   "redemittel": [
+    "Es tut mir sehr leid, dass …",
+    "Ich möchte mich für … entschuldigen.",
+    "Leider konnte ich nicht kommen, weil …",
+    "Ich hoffe, du bist mir nicht böse.",
+    "Kann ich etwas tun, um das wieder gutzumachen?",
+    "Das wird nicht wieder passieren."
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: um Information oder Hilfe bitten",
+   "tun": "Indirekte Fragen (ob, wann, wie; Verb am Ende) sind höflich und zeigen Nebensätze.",
+   "redemittel": [
+    "Könnten Sie mir bitte mitteilen, ob …?",
+    "Ich möchte gern wissen, wann der Kurs beginnt.",
+    "Mich würde interessieren, ob …",
+    "Wäre es möglich, dass …?",
+    "Ich wäre Ihnen sehr dankbar, wenn …",
+    "Kannst du mir bitte helfen? Ich brauche …"
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: sich beschweren",
+   "tun": "Sachlich und mit Sie: was ist passiert, was ist das Problem, was erwartest du.",
+   "redemittel": [
+    "Ich schreibe Ihnen, weil ich mit … nicht zufrieden bin.",
+    "Leider muss ich Ihnen mitteilen, dass …",
+    "Das Problem ist, dass …",
+    "Ich bitte Sie, das Problem bis Ende der Woche zu lösen.",
+    "Ich erwarte, dass Sie mir einen Teil des Geldes zurückzahlen."
+   ]
+  },
+  {
+   "titel": "Leitpunkt-Typ: sich bedanken, sich freuen",
+   "tun": "Wofür du dankst, und warum es dir geholfen hat.",
+   "redemittel": [
+    "Vielen Dank für deine Hilfe beim Umzug!",
+    "Ich habe mich sehr über dein Geschenk gefreut.",
+    "Das war wirklich nett von dir.",
+    "Ohne dich hätte ich das nicht geschafft.",
+    "Ich freue mich sehr für dich, dass …",
+    "Herzlichen Glückwunsch zu …!"
+   ]
+  },
+  {
+   "titel": "Überleitungen und Konnektoren",
+   "tun": "Die Punkte verbinden: Das zählt bei Kriterium II (Verknüpfung der Sätze). Nach deshalb, trotzdem, außerdem steht das Verb direkt danach.",
+   "redemittel": [
+    "Zuerst …, danach …, und zum Schluss …",
+    "Außerdem möchte ich dir sagen, dass …",
+    "Deshalb habe ich keine Zeit.",
+    "Trotzdem freue ich mich sehr.",
+    "Zum Glück …",
+    "Einerseits …, andererseits …",
+    "Übrigens …"
+   ]
+  },
+  {
    "titel": "Schluss",
    "tun": "1 Satz Ausblick: um Antwort bitten, sich freuen, Grüße ausrichten.",
    "redemittel": [
     "Ich freue mich schon auf deine Antwort.",
     "Schreib mir bald!",
     "Ich hoffe auf eine baldige Antwort.",
-    "Vielen Dank im Voraus für Ihre Hilfe."
+    "Vielen Dank im Voraus für Ihre Hilfe.",
+    "Melde dich, wenn du Zeit hast.",
+    "Grüß bitte deine Familie von mir!",
+    "Bis bald!",
+    "Ich freue mich auf Ihre Rückmeldung.",
+    "Für weitere Fragen stehe ich gerne zur Verfügung."
    ]
   },
   {
@@ -150,6 +277,14 @@
   {
    "text": "In jeden Leitpunkt mindestens einen Nebensatz (weil, dass, ob) einbauen: Das zeigt Strukturen und bringt Punkte bei der Vielfalt.",
    "quelle": "Video: Schreiben (Brief) & Sprechen (Meinung) (Judi Aegi)"
+  },
+  {
+   "text": "Richtwert ca. 120–150 Wörter (mindestens etwa 100). Wird die Zeit knapp: zuerst alle vier Punkte, dann Grammatik polieren.",
+   "quelle": "deutsch-pruefung.de: telc B1 Writing Guide"
+  },
+  {
+   "text": "Jeden Leitpunkt mit einer Überleitung beginnen, die ihn nennt („Du hast gefragt, …“, „Nun zu …“): So sieht der Prüfer sofort, dass der Punkt bearbeitet ist.",
+   "quelle": "Recherche: Prüfungsvorbereitung"
   }
  ],
  "quellen": [

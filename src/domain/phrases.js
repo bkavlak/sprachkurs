@@ -12,7 +12,11 @@ export const UNSORTED = "Unsortiert";
 export const statusOf = p => p.status || STATUS.ACTIVE;
 export const withStatus = (phrases, status) => phrases.filter(p => statusOf(p) === status);
 
-export const searchText = p => [p.de, p.en, p.kontext].filter(Boolean).join(" ").toLowerCase();
+/** Phrases for TELC Schreiben: practised by typing them, since the exam part is written. */
+export const WRITING_THEMA = "TELC Schreiben";
+export const isWriting = p => (p.thema || "").startsWith(WRITING_THEMA);
+
+export const searchText =p => [p.de, p.en, p.kontext].filter(Boolean).join(" ").toLowerCase();
 
 /** Distinct non-empty values, sorted the German way (ä next to a). */
 export const uniqSorted = values => [...new Set(values.filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));

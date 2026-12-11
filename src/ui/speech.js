@@ -34,7 +34,7 @@ export function createSpeech({ tts, dictation, onError = () => {} }) {
 
     /**
      * Listens once; call it straight from a click. `onText(text)` shows what is heard so far; `onDone(text)` comes
-     * once, after the learner pauses for `pause` ms or the returned `stop()` is called (`null`: nothing heard, or
+     * once, after the learner pauses for `pause` ms or the returned `stop()` (a promise) is called (`null`: nothing heard, or
      * listening failed).
      */
     listen({ onText, onDone, pause = 1800 }) {
@@ -45,7 +45,7 @@ export function createSpeech({ tts, dictation, onError = () => {} }) {
         ended = true; clearTimeout(timer); offs.forEach(off => off());
         onDone(said.trim() || null);
       };
-      const stop = () => { clearTimeout(timer); if (!ended) dictation.stop().catch(() => {}).finally(finish); };
+      const stop = () => { clearTimeout(timer); return ended ? Promise.resolve() : dictation.stop().catch(() => {}).finally(finish); };
       const offs = [
         dictation.onPartial(({ text }) => { clearTimeout(timer); onText((said + " " + text).trim()); }),
         dictation.onFinal(({ text }) => { said += " " + text; onText(said.trim()); clearTimeout(timer); timer = setTimeout(stop, pause); }),

@@ -108,6 +108,14 @@ export const spokenCheckPrompt = (p, said) =>
   `2) Aussprache: Welche Wörter wurden wahrscheinlich falsch verstanden, weil sie ähnlich klingen (Hinweis auf die Aussprache), und wie spricht man sie richtig? Wenn alles erkannt wurde, sag das.\n` +
   `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "aussprache_en": "1 short English sentence on pronunciation, naming the German words"}`;
 
+/** Same check for a typed card (TELC Schreiben): spelling, capitals and punctuation count here. */
+export const writtenCheckPrompt = (p, typed) =>
+  `Karteikarte für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch): Er sieht die englische Bedeutung und schreibt den deutschen Satz für die schriftliche telc-Prüfung (E-Mail/Brief).\n${describe(p)}\n` +
+  `Geschrieben: "${typed}"\n\n` +
+  `1) Übersetzung: Ist das Geschriebene eine korrekte, natürliche deutsche Wiedergabe der Bedeutung, auch wenn anders formuliert als der Satz? "…" im Satz ist eine Lücke, die der Lernende frei füllen darf.\n` +
+  `2) Schreibung: Rechtschreibung, Groß-/Kleinschreibung, Umlaute, Kommas. Nenne die Fehler, oder bestätige, dass alles stimmt.\n` +
+  `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "schreibung_en": "1 short English sentence on spelling, capitals and commas, naming the German words"}`;
+
 /**
  * Asks for `{en, struktur, thema, kontext}` for a sentence the learner is adding, reusing the learner's
  * existing labels where one fits, so new phrases join their groups instead of creating near-duplicates.
