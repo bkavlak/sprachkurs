@@ -7,7 +7,7 @@
 import { $, $$, el, autoGrow } from "../ui/dom.js";
 import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken, isWriting } from "../domain/phrases.js";
 import { RATING, boxOf, nextProgress } from "../domain/srs.js";
-import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack } from "../domain/pack.js";
+import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack, resumable } from "../domain/pack.js";
 import { NO_FOCUS, focusFor, isEmptyFocus, inFocus, focusOptions, focusQueue } from "../domain/focus.js";
 import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt, writtenCheckPrompt } from "../domain/prompts.js";
 import { toDay, daysUntil, daysSince } from "../domain/dates.js";
@@ -31,6 +31,8 @@ export function mountPractice({ store, speech, sample, notice }) {
   let spoken = null;         // flashcard spoken answer: {listening, text, stop} while listening, then {said, check, verdict?}
   let shadow = null;         // shadowing: {reps, hidden, said, check?: {words, score}}
   let gap = null;            // cloze: {answer, checked, verdict?: {loading} | {error} | {ok, text}}; kept so a redraw can't wipe it
+  let restored = false;      // the pack left open last time (store session) was looked at once
+  const save = () => store.saveSession(pack, graded);
 
   $$("[data-mode]").forEach(b => b.onclick = () => {
     mode = b.dataset.mode;
@@ -60,10 +62,19 @@ export function mountPractice({ store, speech, sample, notice }) {
       : { no: null, ...newPack(focusIds().slice(0, PACK_SIZE)) };
     graded = new Set();
     current = null;
+    save();
     draw();
   }
 
-  const backToPacks = () => { pack = null; current = null; draw(); };
+  const backToPacks = () => { pack = null; current = null; save(); draw(); };
+
+  // Once the saved session has loaded: reopen the pack that was open when the app was closed today.
+  function restore() {
+    if (restored || store.state.session === undefined) return;
+    restored = true;
+    const s = resumable(store.state.session, toDay());
+    if (s && !pack) { pack = { no: s.no, size: s.size, todo: s.todo }; graded = new Set(s.graded || []); }
+  }
 
   // The next card of the pack, or null when it is done.
   function next() {
@@ -96,8 +107,10 @@ export function mountPractice({ store, speech, sample, notice }) {
   function rate(p, rating) {
     pack = afterRating(pack, p.id, rating === RATING.HARD);
     current = null; // set before grading: grading notifies, and the redraw should already show the next phrase
-    if (graded.has(p.id)) return draw(); // a repeat in the pack: HARD already set it for tomorrow
+    const repeat = graded.has(p.id); // a repeat in the pack: HARD already set it for tomorrow
     graded.add(p.id);
+    save();
+    if (repeat) return draw();
     store.grade(p, rating);
   }
 
@@ -107,6 +120,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     drawFocus(phrases, f);
     $("#mode-help").textContent = MODE_HELP[mode];
     if (!store.state.available) return root.replaceChildren(el("p", { class: "muted" }, "Zum Üben die Seite in Claude öffnen."));
+    restore();
     if (!phrases.length) return root.replaceChildren(el("p", { class: "muted" }, "Noch keine Sätze. Füge sie unter „Hinzufügen“ ein oder schick sie Claude im Chat."));
     if (current && !phrases.some(p => p.id === current.id)) current = null;
     if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; gap = null; spoken?.stop?.(); spoken = null; }

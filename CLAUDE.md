@@ -67,6 +67,8 @@ Written by the app and by Claude with the ArtifactData tool:
   app (`assignPacks` in `src/domain/pack.js`): new active phrases fill the last pack, archived ones leave theirs, and
   numbers never shift. Don't rewrite it by hand; adding phrases is enough. Üben groups the packs by priority (`packGroups`): focus, weak (cards got wrong), long untouched, due, new, done. A struktur "Kategorie: Unterkategorie" is two levels:
   picking the category picks every label under it, so name new structures that way (e.g. "Konjunktiv I: indirekte Rede").
+- `session/main`: `{day, no, size, todo[], graded[]}`, the pack open in Üben (written by the app on start/rate/leave);
+  reopening the app the same day resumes it (`resumable` in `src/domain/pack.js`). `{}` = none open.
 - `fotos/<id>`: `{asset, teil, quelle, datum}`: a photographed book page. `asset` is the artifact asset id (shown at
   `/_blob/<asset>`); `teil` is a key from `SECTIONS` in `src/domain/material.js`. Phrases taken from it carry `foto: <id>`.
 - `videos/<id>`: `{youtube, titel, teil, datum}`: `youtube` is the 11-character video id (never a full URL).

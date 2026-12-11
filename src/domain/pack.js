@@ -18,6 +18,10 @@ export function afterRating(pack, id, hard) {
   return { ...pack, todo };
 }
 
+/** A pack saved mid-practice (`{day, no, size, todo, graded[]}`), worth resuming only on the day it was saved
+ * and while cards are left; otherwise null. */
+export const resumable = (saved, day) => saved?.day === day && saved.todo?.length ? saved : null;
+
 /** Keeps only the cards that still exist (a phrase may be archived mid-pack). */
 export const keepIn = (pack, ids) => ({ ...pack, todo: pack.todo.filter(id => ids.has(id)) });
 

@@ -14,6 +14,7 @@
  *   aufgaben/<id>  {teil, titel, situation, mail?, leitpunkte[], register?, quelle}: exam tasks from books, used by the trainers
  *   leitfaden/<teil> exam know-how for one exam part (see domain/leitfaden.js); the id is the section key
  *   packs/main     {list: [{ids[]}]}: the fixed practice packs, Paket n = list[n-1] (see domain/pack.js assignPacks)
+ *   session/main  {day, no, size, todo[], graded[]}: the pack open in Üben, so a reload resumes it ({} = none)
  *
  * Photos are stored as artifact assets (`assets` capability, editors only); without it photo uploads are off.
  *
@@ -26,7 +27,7 @@ import { assignPacks } from "./domain/pack.js";
 import { toDay } from "./domain/dates.js";
 
 export function createStore(db, { onError, assets }) {
-  let state = { available: !!db, loaded: false, phrases: [], progress: {}, grammar: [], topics: [], settings: {}, photos: [], videos: [], leitfaden: {}, tasks: [], packs: null };
+  let state = { available: !!db, loaded: false, phrases: [], progress: {}, grammar: [], topics: [], settings: {}, photos: [], videos: [], leitfaden: {}, tasks: [], packs: null, session: undefined };
   const listeners = new Set();
   const update = patch => {
     state = { ...state, ...patch };
@@ -45,6 +46,8 @@ export function createStore(db, { onError, assets }) {
     db.collection("videos").onSnapshot(s => update({ videos: docs(s) }), lost);
     db.collection("aufgaben").onSnapshot(s => update({ tasks: docs(s) }), lost);
     db.collection("leitfaden").onSnapshot(s => update({ leitfaden: Object.fromEntries(s.docs.map(d => [d.id, d.data()])) }), lost);
+    // undefined until loaded, so Üben knows when it can decide whether to resume
+    db.doc("session/main").onSnapshot(s => update({ session: s.data() || null }), lost);
     // Stored as objects: nested arrays aren't safe in every document store.
     db.doc("packs/main").onSnapshot(s => { update({ packs: (s.data()?.list || []).map(p => p.ids) }); keepPacksAssigned(); }, lost);
   }
@@ -166,6 +169,11 @@ export function createStore(db, { onError, assets }) {
       const settings = { ...state.settings, focus: { day: toDay(), struktur, thema } };
       update({ settings });
       return write("settings/main", settings);
+    },
+
+    /** Remembers the pack open in Üben (`{no, size, todo}` and the ids already rated), or that none is open (`pack` null). */
+    saveSession(pack, graded) {
+      return write("session/main", pack ? { day: toDay(), no: pack.no, size: pack.size, todo: pack.todo, graded: [...graded] } : {});
     },
 
     setExamDate(day) {

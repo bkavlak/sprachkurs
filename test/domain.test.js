@@ -336,3 +336,14 @@ test("verwalten: a selection never includes rows hidden by a filter", () => {
   assert.deepEqual([...visibleSelection(selected, view({ q: "n1" }).rows)], ["n1"]);
   assert.equal(visibleSelection(selected, view({ status: "archiv" }).rows).size, 0);
 });
+
+import { resumable } from "../src/domain/pack.js";
+
+test("resumable: a pack left open today comes back; finished or older ones don't", () => {
+  const saved = { day: "2026-12-11", no: 3, size: 7, todo: ["a", "b"], graded: ["c"] };
+  assert.equal(resumable(saved, "2026-12-11"), saved);
+  assert.equal(resumable(saved, "2026-12-12"), null);
+  assert.equal(resumable({ ...saved, todo: [] }, "2026-12-11"), null);
+  assert.equal(resumable({}, "2026-12-11"), null);
+  assert.equal(resumable(undefined, "2026-12-11"), null);
+});
