@@ -60,6 +60,11 @@ button, input, textarea, select { font: inherit; color: inherit }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 45%, transparent); outline-offset: 2px }
 .muted { color: var(--ink-soft) }
+.loading { display: flex; align-items: center; gap: .6em }
+.loading::before { content: ""; flex: none; width: 1em; height: 1em; border-radius: 50%;
+  border: 2px solid color-mix(in srgb, currentColor 25%, transparent); border-top-color: var(--pen);
+  animation: spin .8s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
 .label { font: 600 0.7rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft) }
 code { font-family: var(--mono); font-size: .85em; background: var(--card-2); padding: 1px 6px; border-radius: 6px }
 

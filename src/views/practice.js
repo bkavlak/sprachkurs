@@ -323,7 +323,7 @@ export function mountPractice({ store, speech, sample, notice }) {
       el("p", {}, el("b", {}, `${pct} % der Wörter ${typed ? "getroffen" : "erkannt"}`),
         typed ? (exact ? " – genau richtig geschrieben ✓" : pct === 100 ? ": aber Groß-/Kleinschreibung oder Satzzeichen weichen ab." : ": rot = fehlt oder anders geschrieben.")
           : pct === 100 ? " – Übersetzung und Aussprache passen ✓" : ": rot = nicht gehört oder anders gesagt."),
-      v?.loading && el("p", { class: "muted" }, typed ? "Claude prüft Übersetzung und Schreibung …" : "Claude prüft Übersetzung und Aussprache …"),
+      v?.loading && el("p", { class: "muted loading", role: "status" }, typed ? "Claude prüft Übersetzung und Schreibung …" : "Claude prüft Übersetzung und Aussprache …"),
       v?.error && el("p", { class: "muted" }, `Claudes Prüfung ging nicht (${v.error}).`),
       v?.urteil && el("p", {}, el("b", {}, VERDICT[v.urteil] || v.urteil), " ", v.uebersetzung_en || ""),
       v?.aussprache_en && el("p", {}, el("span", { class: "label" }, "Aussprache: "), v.aussprache_en),
@@ -376,7 +376,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     input.value = g.answer;
     input.oninput = () => { g.answer = input.value; };
     const v = g.verdict;
-    const verdict = v && el("div", {}, v.loading ? el("p", { class: "muted" }, "Claude prüft deine Antwort …")
+    const verdict = v && el("div", {}, v.loading ? el("p", { class: "muted loading", role: "status" }, "Claude prüft deine Antwort …")
       : v.error ? el("p", { class: "muted" }, v.error)
       : el("div", { class: "feedback stack" + (v.ok ? " good" : "") },
         el("p", {}, el("b", {}, v.ok ? `„${g.answer.trim()}“ passt auch ✓` : `„${g.answer.trim()}“ passt hier nicht`)),
@@ -408,7 +408,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     const items = patterns?.items || [];
     const sentence = el("p", { class: cls }, ...markPatterns(p.de, items).map(s => s.n === null ? s.text : el("span", { class: "pat pat-" + s.n }, s.text)));
     if (!sample) return [sentence];
-    if (patterns.loading) return [sentence, el("p", { class: "muted" }, "Claude sucht die Satzmuster …")];
+    if (patterns.loading) return [sentence, el("p", { class: "muted loading", role: "status" }, "Claude sucht die Satzmuster …")];
     if (patterns.error) return [sentence, el("p", { class: "muted" }, `Satzmuster nicht verfügbar (${patterns.error}).`)];
     if (!items.length) return [sentence];
     return [sentence, el("ul", { class: "patterns" }, ...items.map((m, n) => el("li", {},
@@ -446,7 +446,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     const out = [el("p", { class: "muted" }, "Zielsatz: ", el("b", {}, p.de))];
     if (!sample) return [...out, el("p", { class: "muted" }, "Diese Übung braucht Claude (nur in Claude verfügbar).")];
     if (!context) return [...out, el("div", {}, el("button", { class: "btn primary", onclick: () => askSituation(p) }, "Neue Situation erzeugen"))];
-    if (context.loading) return [...out, el("p", { class: "muted" }, context.loading)];
+    if (context.loading) return [...out, el("p", { class: "muted loading", role: "status" }, context.loading)];
     if (context.error) return [...out, el("p", { class: "diff-wrong" }, context.error)];
 
     out.push(el("div", { class: "reveal stack" },

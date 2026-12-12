@@ -33,7 +33,7 @@ export function mountWriting({ store, sample, speech, notice }) {
 
   newTask.onclick = async () => {
     if (text.value.trim() && !confirm("Neue Aufgabe? Dein Text zu dieser Aufgabe geht verloren.")) return;
-    busy = true; result = null; draw();
+    busy = "Claude erfindet eine Aufgabe …"; result = null; draw();
     try {
       const book = bookTasks().find(t => t.titel === source.value);
       const t = book || await sample.json(writingTaskPrompt(), { cache: false });
@@ -47,7 +47,7 @@ export function mountWriting({ store, sample, speech, notice }) {
   };
 
   grade.onclick = async () => {
-    busy = true; draw();
+    busy = "Claude bewertet deinen Text nach den telc-Kriterien …"; draw();
     try {
       const r = await sample.json(writingGradePrompt(task, text.value), { cache: false });
       result = { ...r, score: scoreWriting(r) };
@@ -68,7 +68,7 @@ export function mountWriting({ store, sample, speech, notice }) {
       el("p", { class: "label" }, `Antworte (${task.register === "Sie" ? "Sie" : "du"}) und schreib etwas zu diesen vier Punkten:`),
       el("ol", {}, ...task.leitpunkte.map(l => el("li", {}, l))),
     ] : [el("p", { class: "muted" }, "Wähl eine Aufgabe aus deinem Buch oder lass Claude eine erfinden, dann „Aufgabe starten“: die 30 Minuten laufen ab dann.")]));
-    $("#w-result").replaceChildren(...(busy ? [el("p", { class: "muted" }, task && !result ? "Claude arbeitet …" : "…")] : result ? resultView(result) : []));
+    $("#w-result").replaceChildren(...(busy ? [el("p", { class: "muted loading", role: "status" }, busy)] : result ? resultView(result) : []));
     syncButtons();
   }
 

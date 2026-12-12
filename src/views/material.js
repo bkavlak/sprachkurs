@@ -105,7 +105,7 @@ export function mountMaterial({ store, sample, speech }) {
           readsImages && el("button", { class: "btn small", onclick: () => learnFromPhoto(p) }, "Prüfungswissen erkennen"),
           store.canUpload && el("button", { class: "btn pen small", onclick: () => removePhoto(p) }, "Foto löschen"))),
       !readsImages && el("p", { class: "muted" }, "Wörter erkennen braucht Claude mit Bildern (nur in Claude verfügbar)."),
-      r?.loading && el("p", { class: "muted" }, "Claude liest die markierten Wörter …"),
+      r?.loading && el("p", { class: "muted loading", role: "status" }, "Claude liest die markierten Wörter …"),
       r?.error && el("p", { class: "diff-wrong" }, r.error),
       r?.note && el("p", { class: "muted" }, r.note),
       r?.items && results(p, r),
@@ -213,7 +213,7 @@ export function mountMaterial({ store, sample, speech }) {
   function knowledgePanel(source) {
     const k = learning?.source === source ? learning : null;
     if (!k) return null;
-    if (k.loading) return el("p", { class: "muted" }, "Claude sucht Prüfungswissen …");
+    if (k.loading) return el("p", { class: "muted loading", role: "status" }, "Claude sucht Prüfungswissen …");
     if (k.error) return el("p", { class: "diff-wrong" }, k.error);
     const take = el("button", { class: "btn ok small", onclick: () => adopt(k) }, `Ausgewählte in den Leitfaden (${k.picked.size})`);
     take.disabled = !k.picked.size;
