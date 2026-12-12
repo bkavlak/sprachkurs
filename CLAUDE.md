@@ -58,6 +58,7 @@ Written by the app and by Claude with the ArtifactData tool:
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).
   - `status`: `neu` (waits in Sichten), `aktiv` (practised), `archiv` (discarded). Missing = `aktiv`. New teacher phrases always go in as `neu`.
+  - `muster`: `{de, items[]}`, Claude's grammar patterns for the revealed card, saved on first reveal; reused while `de` is unchanged.
   - `vorschlag`: optional note shown in Sichten when Claude thinks a phrase is weak ("verwerfen? …").
 - `grammar/<slug>`: `{struktur, regel, beispiele[]}`, shown above the phrase group with the same `struktur`.
 - `themen/<id>`: `{titel, impuls}`: teacher's discussion topics, selectable in TELC Sprechen Teil 2.

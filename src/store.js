@@ -103,6 +103,11 @@ export function createStore(db, { onError, assets, leitfadenSeed = {} }) {
       return write(`phrases/${id}`, { ...doc, ...edits, status });
     },
 
+    /** Keeps Claude's grammar patterns for the phrase's current sentence, so a later reveal needn't ask again. */
+    savePatterns(phrase, items) {
+      const { id, ...doc } = phrase;
+      return write(`phrases/${id}`, { ...doc, muster: { de: phrase.de, items } });
+    },
     /** Records a practice rating (srs RATING). Shown immediately; the write follows. */
     grade(phrase, rating) {
       const next = nextProgress(state.progress[phrase.id], rating, toDay(), state.settings.examDate);

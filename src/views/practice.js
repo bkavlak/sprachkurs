@@ -404,10 +404,11 @@ export function mountPractice({ store, speech, sample, notice }) {
 
   // The revealed sentence with the words of each pattern coloured, and below it what each pattern is, with DWDS/Duden links.
   function patternView(p, cls) {
+    if (!patterns && p.muster?.de === p.de) patterns = { items: p.muster.items }; // saved by an earlier reveal of this sentence
     if (sample && !patterns) loadPatterns(p);
     const items = patterns?.items || [];
     const sentence = el("p", { class: cls }, ...markPatterns(p.de, items).map(s => s.n === null ? s.text : el("span", { class: "pat pat-" + s.n }, s.text)));
-    if (!sample) return [sentence];
+    if (!patterns) return [sentence];
     if (patterns.loading) return [sentence, el("p", { class: "muted loading", role: "status" }, "Claude sucht die Satzmuster …")];
     if (patterns.error) return [sentence, el("p", { class: "muted" }, `Satzmuster nicht verfügbar (${patterns.error}).`)];
     if (!items.length) return [sentence];
@@ -423,6 +424,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     try {
       s.items = cleanPatterns(await sample.json(patternPrompt(p), { modelTier: "quick" }), p.de); // cached: the same sentence asks once
       delete s.loading;
+      store.savePatterns(p, s.items);
     } catch (e) {
       s.error = e.code === "not_granted" ? "Claude-Zugriff wurde abgelehnt" : e.code;
       delete s.loading;
