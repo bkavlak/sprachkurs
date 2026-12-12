@@ -347,3 +347,22 @@ test("resumable: a pack left open today comes back; finished or older ones don't
   assert.equal(resumable({}, "2026-12-11"), null);
   assert.equal(resumable(undefined, "2026-12-11"), null);
 });
+
+import { cleanPatterns, markPatterns, lookupLinks } from "../src/domain/phrases.js";
+
+test("patterns: words are marked once, in place, and unknown words are dropped", () => {
+  const de = "Ich freue mich auf das Wochenende, weil ich dich sehe.";
+  const items = cleanPatterns({ muster: [
+    { woerter: ["freue", "mich", "auf"], muster: "sich freuen auf + Akk." },
+    { woerter: ["weil", "sehe", "nirgends"], muster: "weil: Verb am Ende" },
+    { woerter: ["fehlt"], muster: "leer" },
+  ] }, de);
+  assert.equal(items.length, 2);
+  assert.deepEqual(items[1].woerter, ["weil", "sehe"]);
+  const segs = markPatterns(de, items);
+  assert.equal(segs.map(s => s.text).join(""), de);
+  assert.deepEqual(segs.filter(s => s.n !== null).map(s => [s.text, s.n]), [["freue", 0], ["mich", 0], ["auf", 0], ["weil", 1], ["sehe", 1]]);
+  assert.deepEqual(markPatterns("Hallo.", []), [{ text: "Hallo.", n: null }]);
+  assert.equal(lookupLinks("freuen")[0].url, "https://www.dwds.de/wb/freuen");
+  assert.deepEqual(lookupLinks(""), []);
+});

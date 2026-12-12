@@ -86,3 +86,38 @@ export function compareSpoken(target, said) {
   const counted = t.filter(Boolean).length;
   return { words: shown.map((word, i) => ({ word, ok: ok[i] })), score: counted ? ok.filter(Boolean).length / counted : 0 };
 }
+
+/** Claude's `{muster: [...]}` → at most 4 patterns `{woerter[], muster, art, erklaerung_en, lemma}`, each naming words of `sentence`. */
+export function cleanPatterns(answer, sentence) {
+  const inSentence = new Set((sentence.match(/[\p{L}\p{N}]+/gu) || []).map(w => w.toLowerCase()));
+  return (answer?.muster || [])
+    .map(m => ({ ...m, woerter: (m.woerter || []).filter(w => inSentence.has(String(w).toLowerCase())) }))
+    .filter(m => m.muster && m.woerter.length)
+    .slice(0, 4);
+}
+
+/** `sentence` as `[{text, n}]`: `n` is the index of the pattern a word belongs to, null for the rest. */
+export function markPatterns(sentence, patterns) {
+  const marks = new Map(); // start index of a word → pattern index
+  const words = [...sentence.matchAll(/[\p{L}\p{N}]+/gu)];
+  patterns.forEach((m, n) => m.woerter.forEach(w => {
+    const hit = words.find(x => !marks.has(x.index) && x[0].toLowerCase() === String(w).toLowerCase());
+    if (hit) marks.set(hit.index, n);
+  }));
+  const out = [];
+  let at = 0;
+  for (const x of words) {
+    if (!marks.has(x.index)) continue;
+    if (x.index > at) out.push({ text: sentence.slice(at, x.index), n: null });
+    out.push({ text: x[0], n: marks.get(x.index) });
+    at = x.index + x[0].length;
+  }
+  if (at < sentence.length) out.push({ text: sentence.slice(at), n: null });
+  return out;
+}
+
+/** Where to look a pattern's lemma up: DWDS (Wörterbuch) and Duden (search, as its entry URLs need Duden's own slug). */
+export const lookupLinks = lemma => lemma ? [
+  { quelle: "DWDS", url: "https://www.dwds.de/wb/" + encodeURIComponent(lemma) },
+  { quelle: "Duden", url: "https://www.duden.de/suchen/dudenonline/" + encodeURIComponent(lemma) },
+] : [];

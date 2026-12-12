@@ -274,3 +274,11 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 /* Hinzufügen: one sentence with its own classification */
 .field { gap: 4px }
 .addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
+/* Satzmuster: one colour per pattern, the same in the sentence and in the list below it */
+.pat { border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--c); background: var(--bg) }
+.pat-0 { --c: var(--gold); --bg: var(--gold-soft) }
+.pat-1 { --c: var(--pen); --bg: var(--pen-soft) }
+.pat-2 { --c: var(--ok); --bg: var(--ok-soft) }
+.pat-3 { --c: var(--ink-soft); --bg: var(--blue-soft) }
+.patterns { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .9rem }
+.patterns .pat { font-weight: 700 }

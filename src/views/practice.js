@@ -5,11 +5,11 @@
  * the structures and topics the learner picked (domain/focus.js).
  */
 import { $, $$, el, autoGrow } from "../ui/dom.js";
-import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken, isWriting } from "../domain/phrases.js";
+import { STATUS, withStatus, clozeTarget, splitAtWord, UNSORTED, compareSpoken, isWriting, cleanPatterns, markPatterns, lookupLinks } from "../domain/phrases.js";
 import { RATING, boxOf, nextProgress } from "../domain/srs.js";
 import { PACK_SIZE, newPack, afterRating, keepIn, packToPractise, packGroups, nextPack, resumable } from "../domain/pack.js";
 import { NO_FOCUS, focusFor, isEmptyFocus, inFocus, focusOptions, focusQueue } from "../domain/focus.js";
-import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt, writtenCheckPrompt } from "../domain/prompts.js";
+import { newContextPrompt, correctionPrompt, clozeCheckPrompt, spokenCheckPrompt, writtenCheckPrompt, patternPrompt } from "../domain/prompts.js";
 import { toDay, daysUntil, daysSince } from "../domain/dates.js";
 
 const MODE_HELP = {
@@ -31,6 +31,7 @@ export function mountPractice({ store, speech, sample, notice }) {
   let spoken = null;         // flashcard spoken answer: {listening, text, stop} while listening, then {said, check, verdict?}
   let shadow = null;         // shadowing: {reps, hidden, said, check?: {words, score}}
   let gap = null;            // cloze: {answer, checked, verdict?: {loading} | {error} | {ok, text}}; kept so a redraw can't wipe it
+  let patterns = null;      // the revealed sentence's grammar patterns: {loading} | {error} | {items}
   let restored = false;      // the pack left open last time (store session) was looked at once
   const save = () => store.saveSession(pack, graded);
 
@@ -123,7 +124,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     restore();
     if (!phrases.length) return root.replaceChildren(el("p", { class: "muted" }, "Noch keine Sätze. Füge sie unter „Hinzufügen“ ein oder schick sie Claude im Chat."));
     if (current && !phrases.some(p => p.id === current.id)) current = null;
-    if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; gap = null; spoken?.stop?.(); spoken = null; }
+    if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; gap = null; patterns = null; spoken?.stop?.(); spoken = null; }
     root.classList.toggle("focused", !!current && inFocus(current, f));
     if (!pack) return root.replaceChildren(...overview());
     if (!current) return root.replaceChildren(...packDone());
@@ -240,7 +241,7 @@ export function mountPractice({ store, speech, sample, notice }) {
           paused && el("button", { class: "btn", onclick: () => sayCard(p, spoken.text) }, "▶ Weiter"),
           busy && el("button", { class: "btn", onclick: () => restartCard(p) }, "↺ Von vorn"))];
     }
-    return [...prompt, el("div", { class: "reveal stack" }, el("p", { class: "card-de" }, p.de), speech.speakButton(p.de),
+    return [...prompt, el("div", { class: "reveal stack" }, ...patternView(p, "card-de"), speech.speakButton(p.de),
       spoken?.said && spokenResult(), ratingButtons(p))];
   }
 
@@ -397,8 +398,36 @@ export function mountPractice({ store, speech, sample, notice }) {
       g.checked && el("div", { class: "stack" },
         el("p", {}, right ? el("span", { class: "diff-right" }, "Richtig: " + word)
           : [el("span", { class: "diff-wrong" }, g.answer.trim() || "—"), " → ", el("span", { class: "diff-right" }, word)]),
-        verdict, el("p", {}, p.de), speech.speakButton(p.de), ratingButtons(p)),
+        verdict, ...patternView(p, ""), speech.speakButton(p.de), ratingButtons(p)),
     ];
+  }
+
+  // The revealed sentence with the words of each pattern coloured, and below it what each pattern is, with DWDS/Duden links.
+  function patternView(p, cls) {
+    if (sample && !patterns) loadPatterns(p);
+    const items = patterns?.items || [];
+    const sentence = el("p", { class: cls }, ...markPatterns(p.de, items).map(s => s.n === null ? s.text : el("span", { class: "pat pat-" + s.n }, s.text)));
+    if (!sample) return [sentence];
+    if (patterns.loading) return [sentence, el("p", { class: "muted" }, "Claude sucht die Satzmuster …")];
+    if (patterns.error) return [sentence, el("p", { class: "muted" }, `Satzmuster nicht verfügbar (${patterns.error}).`)];
+    if (!items.length) return [sentence];
+    return [sentence, el("ul", { class: "patterns" }, ...items.map((m, n) => el("li", {},
+      el("span", { class: "pat pat-" + n }, m.muster), m.art && el("span", { class: "muted" }, " · " + m.art),
+      m.erklaerung_en && el("div", {}, m.erklaerung_en),
+      el("div", { class: "label" }, ...lookupLinks(m.lemma).flatMap((l, i) => [i ? " · " : "Nachschlagen: ", el("a", { href: l.url, target: "_blank", rel: "noopener" }, l.quelle)]))))),
+      el("p", { class: "label" }, "Analyse von Claude, nach den Angaben in DWDS und Duden: im Zweifel dort nachprüfen.")];
+  }
+
+  async function loadPatterns(p) {
+    const s = patterns = { loading: true };
+    try {
+      s.items = cleanPatterns(await sample.json(patternPrompt(p), { modelTier: "quick" }), p.de); // cached: the same sentence asks once
+      delete s.loading;
+    } catch (e) {
+      s.error = e.code === "not_granted" ? "Claude-Zugriff wurde abgelehnt" : e.code;
+      delete s.loading;
+    }
+    if (patterns === s) draw();
   }
 
   /** Says why a wrong cloze answer is wrong, or that it works too (synonym, other correct form). */

@@ -130,3 +130,12 @@ export const classifyPrompt = (de, en, strukturen, themen) =>
   `kontext: auf Deutsch, höchstens ein Satz: wann man diesen Satz benutzt, z. B. „wenn man höflich um Hilfe bittet“.\n` +
   `en: eine natürliche englische Übersetzung.\n` +
   `Antworte nur mit JSON: {"en": "...", "struktur": "...", "thema": "...", "kontext": "..."}`;
+
+/** Asks for `{muster: [{woerter, muster, art, erklaerung_en, lemma}]}`: the grammar patterns at work in the sentence
+ * (Rektion, reflexive verbs, prepositions with a case, word order …), each with the exact words that carry it. */
+export const patternPrompt = p =>
+  `Analysiere für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch) die sprachlichen Muster in diesem Satz:\n${describe(p)}\n\n` +
+  `Nenne die 1-4 wichtigsten Muster, die man an diesem Satz lernen kann, so wie DWDS und Duden sie angeben: Valenz/Rektion von Verben, Nomen und Adjektiven (z. B. „helfen + Dat.“, „sich freuen auf + Akk.“, „Angst haben vor + Dat.“), reflexive Verben, trennbare Verben, Präpositionen mit Kasus, Wortstellung (Nebensatz: Verb am Ende), Konjunktiv, Passiv, feste Wendungen.\n` +
+  `Für jedes Muster:\n- "woerter": die Wörter GENAU so, wie sie im Satz stehen (einzelne Wörter, keine Wortgruppen), die das Muster tragen, z. B. ["freue", "mich", "auf"]\n- "muster": die Formel im Wörterbuchstil, z. B. "sich freuen auf + Akk."\n- "art": die Art auf Deutsch, z. B. "reflexives Verb mit Präposition"\n- "erklaerung_en": 1 short English sentence: how it works in this sentence\n- "lemma": die Grundform zum Nachschlagen im Wörterbuch (z. B. "freuen", "Angst", "weil"), ohne „sich“\n` +
+  `Nur sichere Angaben; was im Wörterbuch anders steht, lieber weglassen.\n` +
+  `Antworte nur mit JSON: {"muster": [{"woerter": ["..."], "muster": "...", "art": "...", "erklaerung_en": "...", "lemma": "..."}]}`;
