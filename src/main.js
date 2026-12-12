@@ -19,9 +19,9 @@ const LOAD_TIMEOUT_MS = 10_000;
 
 startRouter(["ueben", "sichten", "sammlung", "telc", "material", "verwalten", "neu"]);
 
-const { db, sample, tts, dictation, downloads, assets, local } = await connect();
+const [{ db, sample, tts, dictation, downloads, assets, local }, leitfadenSeed] = await Promise.all([connect(), loadLeitfadenSeed()]);
 const notice = createNotice($("#status"));
-const store = createStore(db, { onError: notice.show, assets });
+const store = createStore(db, { onError: notice.show, assets, leitfadenSeed });
 const context = { store, notice, sample, downloads, speech: createSpeech({ tts, dictation, onError: notice.show }) };
 
 const views = [mountHeader, mountPractice, mountReview, mountLibrary, mountTelc, mountWriting, mountMaterial, mountManage, mountAdd].map(mount => mount(context));
@@ -39,6 +39,13 @@ if (!db) {
     notice.hide();
     queueMicrotask(() => stop()); // subscribe calls back synchronously; unsubscribe once that call has returned
   });
+}
+
+/** The Leitfaden shipped with the app (seed/leitfaden/<teil>.json), shown for every part the database has none of. A missing file only leaves that part empty. */
+async function loadLeitfadenSeed() {
+  const parts = ["lesen", "sprachbausteine", "hoeren", "schreiben", "sprechen", "sprechen1", "sprechen2", "sprechen3"];
+  const docs = await Promise.all(parts.map(teil => fetch(new URL(`../seed/leitfaden/${teil}.json`, import.meta.url)).then(r => (r.ok ? r.json() : null)).catch(() => null)));
+  return Object.fromEntries(parts.map((teil, i) => [teil, docs[i]]).filter(([, doc]) => doc));
 }
 
 /** Outside Claude the app works, but without voice, microphone and Claude's feedback: say so once, until dismissed. */

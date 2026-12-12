@@ -12,7 +12,8 @@
  *   fotos/<id>     {asset, teil, quelle, datum}: a photographed book page; `asset` is the image's asset id
  *   videos/<id>    {youtube, titel, teil, datum}: a YouTube video id, filed under an exam part
  *   aufgaben/<id>  {teil, titel, situation, mail?, leitpunkte[], register?, quelle}: exam tasks from books, used by the trainers
- *   leitfaden/<teil> exam know-how for one exam part (see domain/leitfaden.js); the id is the section key
+ *   leitfaden/<teil> exam know-how for one exam part (see domain/leitfaden.js); the id is the section key.
+ *                  A part with no document shows the shipped one (`leitfadenSeed`, from seed/leitfaden/); nothing is written until it is edited.
  *   packs/main     {list: [{ids[]}]}: the fixed practice packs, Paket n = list[n-1] (see domain/pack.js assignPacks)
  *   session/main  {day, no, size, todo[], graded[]}: the pack open in Üben, so a reload resumes it ({} = none)
  *
@@ -26,8 +27,8 @@ import { STATUS, UNSORTED, withStatus } from "./domain/phrases.js";
 import { assignPacks } from "./domain/pack.js";
 import { toDay } from "./domain/dates.js";
 
-export function createStore(db, { onError, assets }) {
-  let state = { available: !!db, loaded: false, phrases: [], progress: {}, grammar: [], topics: [], settings: {}, photos: [], videos: [], leitfaden: {}, tasks: [], packs: null, session: undefined };
+export function createStore(db, { onError, assets, leitfadenSeed = {} }) {
+  let state = { available: !!db, loaded: false, phrases: [], progress: {}, grammar: [], topics: [], settings: {}, photos: [], videos: [], leitfaden: leitfadenSeed, tasks: [], packs: null, session: undefined };
   const listeners = new Set();
   const update = patch => {
     state = { ...state, ...patch };
@@ -45,7 +46,7 @@ export function createStore(db, { onError, assets }) {
     db.collection("fotos").onSnapshot(s => update({ photos: docs(s) }), lost);
     db.collection("videos").onSnapshot(s => update({ videos: docs(s) }), lost);
     db.collection("aufgaben").onSnapshot(s => update({ tasks: docs(s) }), lost);
-    db.collection("leitfaden").onSnapshot(s => update({ leitfaden: Object.fromEntries(s.docs.map(d => [d.id, d.data()])) }), lost);
+    db.collection("leitfaden").onSnapshot(s => update({ leitfaden: { ...leitfadenSeed, ...Object.fromEntries(s.docs.map(d => [d.id, d.data()])) } }), lost);
     // undefined until loaded, so Üben knows when it can decide whether to resume
     db.doc("session/main").onSnapshot(s => update({ session: s.data() || null }), lost);
     // Stored as objects: nested arrays aren't safe in every document store.

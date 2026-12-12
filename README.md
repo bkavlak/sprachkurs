@@ -160,6 +160,7 @@ src/domain/   pure logic: SRS, packs, focus, prompts …   ← unit-tested with 
 src/store.js  the only module that knows the data layout
 src/localdb.js  the database outside Claude (localStorage)
 src/views/    one module per tab
+seed/leitfaden/  the exam know-how every new copy starts with
 ```
 
 `CLAUDE.md` has the full map. It is also the instructions for Claude Code, so you can ask Claude to extend the app.

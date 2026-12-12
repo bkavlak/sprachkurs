@@ -20,8 +20,9 @@ src/
     dates.js srs.js pack.js focus.js phrases.js filter.js csv.js prompts.js material.js leitfaden.js
   ui/               dom.js (el, $, fillSelect), speech.js (listen/speak buttons), notice.js (banner), leitfaden.js (renderer)
   views/            one module per tab; `mountX(context)` wires controls once and returns `draw()`
-test/               node:test unit tests for src/domain
-import/             one-off data import scripts (not published; only import/leitfaden/ is in git, the rest is personal/copyrighted)
+test/               node:test unit tests for src/domain (and the seed files)
+seed/leitfaden/     the shipped Leitfaden, one JSON per exam part (published; shown where the db has none)
+import/             one-off data import scripts (not published, not in git: personal/copyrighted)
 ```
 
 Rules that keep it that way:
@@ -43,7 +44,7 @@ Rules that keep it that way:
 
 ## Publishing
 
-Artifact tool, `file_path: index.html`, `url` above, `files`: `styles.css` and every file under `src/`
+Artifact tool, `file_path: index.html`, `url` above, `files`: `styles.css`, every file under `src/` and every `seed/leitfaden/*.json`
 (list them all: a new module that is not listed is not served; `src/localdb.js` included). Capabilities: db, sample (with `images: true`), tts,
 dictation, downloads, assets. `thumb.png` is the gallery thumbnail.
 
@@ -79,8 +80,9 @@ Written by the app and by Claude with the ArtifactData tool:
   sprechen1–3, allgemein.
 - `leitfaden/<teil>`: exam know-how for one part, id = section key (`schreiben`, `sprechen1`…):
   `{teil, aufgabe, ablauf, schritte: [{titel, tun, redemittel[]}], kriterien: [{name, was, skala}], tipps: [{text, quelle}], quellen: [{titel, url?}]}`.
-  Shown in the TELC tab (speaking trainer per Teil, Schreiben trainer) and in Material when a part is filtered. Seeded from
-  `import/leitfaden/*.json`. The app adds to it from photos/transcripts via
+  Shown in the TELC tab (speaking trainer per Teil, Schreiben trainer) and in Material when a part is filtered. A part with no
+  document shows `seed/leitfaden/<teil>.json` (loaded in `src/main.js`, passed to the store as `leitfadenSeed`); the first
+  edit writes seed + change to the db. A fresh artifact needs no seeding. Change the seed files to change what new users get. The app adds to it from photos/transcripts via
   `mergeKnowledge` (only ticked proposals). Every tip names its `quelle`; official facts come from the telc Übungstest
   (Bewertungskriterien) and are marked "telc Übungstest (offiziell)". Keep official and third-party knowledge apart.
   Video know-how: transcripts of the Judi Aegi playlist are in `import/transkripte/<videoId>.txt`;

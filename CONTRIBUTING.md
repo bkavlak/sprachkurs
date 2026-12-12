@@ -39,7 +39,7 @@ Product rules:
   `platform.js`.
 - **Learner language.** The prompts in `src/domain/prompts.js` assume a Turkish speaker who reads English. Make this
   a setting.
-- **Starter content.** Seed `import/leitfaden/*.json` into an empty local database.
+- **Starter content.** The Leitfaden ships in `seed/leitfaden/`; a few example phrases could ship the same way.
 - **Tests.** Cover any domain module that has none yet.
 
 ## Sending a change
