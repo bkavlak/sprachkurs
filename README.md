@@ -3,7 +3,8 @@
 # 🇩🇪 Sprachkurs
 
 **A German study app for the telc Deutsch B1 exam.**
-Practise in small packs, get explanations for your mistakes, and rehearse the speaking exam with a partner.
+Practise in small packs, get explanations for your mistakes, rehearse the speaking exam with a partner,
+and write exam e-mails that are scored the way telc scores them.
 
 [![Open the app](https://img.shields.io/badge/▶_Open_the_app-bkavlak.github.io%2Fsprachkurs-FFCE00?style=for-the-badge&labelColor=000000)](https://bkavlak.github.io/sprachkurs/)
 
@@ -103,14 +104,36 @@ correction, the rule behind it and a model answer.
 <tr>
 <td width="50%" valign="top">
 
-### 🗣️ telc speaking partner and Schreiben trainer
+### 🗣️ telc speaking partner
 Rehearse Sprechen Teil 1–3 with Claude as your exam partner. Then get feedback on the official telc criteria.
-The Schreiben trainer gives you a 30-minute e-mail task and grades it the way telc does. Each part comes with a
-**Leitfaden**: the steps, useful phrases (Redemittel) and tips, each with its source.
+Each exam part comes with a **Leitfaden**: the steps, useful phrases (Redemittel) and tips, each with its source.
+Every new copy of the app starts with the full Leitfaden for all parts.
 
 </td>
 <td width="50%">
 <img src="docs/media/telc.png" alt="TELC Sprechen Teil 2 with a Claude exam partner">
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+### 📝 Write the exam e-mail, get your telc score
+Pick a task from your book or let Claude invent one: a mail you received and the **four Leitpunkte** you must answer.
+Once you start, a **30-minute clock** runs, like in the exam, and you see your word count as you type.
+When you're done, Claude grades your text on the official telc criteria:
+
+| Criterion | What is judged | Points |
+|---|---|---|
+| I Leitpunkte | how many of the four points you covered | A 5 · B 3 · C 1 · D 0 |
+| II Kommunikative Gestaltung | order, linking, register, greeting and sign-off | A 5 · B 3 · C 1 · D 0 |
+| III Formale Richtigkeit | word order, endings, spelling | A 5 · B 3 · C 1 · D 0 |
+| IV Extra points | variety and length (+1 each, only if every grade is A or B and not all three are A) | +1 · +1 |
+
+The app works out the points itself, following the official rule (sum × 3, out of **45**; a D for I or III makes the
+whole text 0), and tells you whether you reached 60 %. You also get a ✓/✗ per Leitpunkt, your errors with the
+correction and the rule, and an improved version of your text. The Schreiben Redemittel are also flashcards that you
+**type** instead of saying, so spelling and capitals count. *Grading needs Claude.*
+
 </td>
 </tr>
 </table>
