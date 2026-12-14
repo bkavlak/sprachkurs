@@ -11,7 +11,7 @@ export function mountLibrary({ store, speech }) {
     const phrases = withStatus(all, STATUS.ACTIVE);
     fillSelect(themaFilter, uniqSorted(phrases.map(p => p.thema)), "Alle Themen");
     if (!phrases.length) {
-      return root.replaceChildren(el("p", { class: "notice" }, available ? "Noch leer. Schick Claude die Sätze deiner Lehrerin, oder füge sie unter „Hinzufügen“ ein." : "Lade …"));
+      return root.replaceChildren(el("p", { class: "notice" }, available ? "Noch leer. Schick Claude die Sätze deiner Lehrerin: dein Agent legt sie an." : "Lade …"));
     }
     const q = search.value.trim().toLowerCase(), thema = themaFilter.value;
     const shown = phrases.filter(p => (!thema || p.thema === thema) && (!q || searchText(p).includes(q)));

@@ -2,9 +2,9 @@
 
 # 🇩🇪 Sprachkurs
 
-**A German study app for the telc Deutsch B1 exam.**
-Practise in small packs, get explanations for your mistakes, rehearse the speaking exam with a partner,
-and write exam e-mails that are scored the way telc scores them.
+**Pass telc Deutsch B1: small daily packs, Claude as your tutor, and the exam scored the way telc scores it.**
+
+> *Not a replacement for your teacher. A companion for the days between lessons.*
 
 [![Open the app](https://img.shields.io/badge/▶_Open_the_app-bkavlak.github.io%2Fsprachkurs-FFCE00?style=for-the-badge&labelColor=000000)](https://bkavlak.github.io/sprachkurs/)
 
@@ -21,187 +21,156 @@ and write exam e-mails that are scored the way telc scores them.
 
 </div>
 
----
-
-## ✨ What it does
+## ✨ Features
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="42%" valign="top">
 
-### 📦 Practise 7 cards at a time
-You learn in packs of 7, so you never face the whole pile at once. A card rated *Schwer* comes back two cards later in
-the same pack. Spaced repetition then schedules it for tomorrow, in 3 days, and so on, so the same pack is due again
-on the following days.
+### 📦 Seven cards a day
+Every phrase lives in a fixed pack of 7. Reveal, rate, watch the dots fill up. *Schwer* brings a card back in the
+same pack; spaced repetition schedules the rest. Close the app mid-pack and it resumes there the same day.
 
 </td>
-<td width="50%">
-<img src="docs/media/pack.gif" alt="Working through a pack: reveal, rate, the dots fill up">
-</td>
+<td><img src="docs/media/pack.gif" alt="Pack overview, then revealing and rating cards while the dots fill up"></td>
 </tr>
 <tr>
-<td width="50%">
-<img src="docs/media/packs.png" alt="Pack overview: every pack with its cards' progress, what is due and when it was last practised">
-</td>
-<td width="50%" valign="top">
+<td valign="top">
 
-### 🗂️ Your packs, day after day
-Every phrase belongs to a fixed pack of 7. When you open Üben you see all your packs: a dot per card (grey for new,
-gold while you're learning it, green once you know it), how many cards are due and when you last practised the pack.
-Continue with the next due pack, or tap any pack to start it, even one with nothing due as an extra round.
+### 🧩 See the grammar inside the sentence
+A revealed card colours the words that carry each pattern (*sich freuen auf + Akk.*, *weil … Verb am Ende*), says
+what it is, and links to DWDS and Duden.
 
 </td>
+<td><img src="docs/media/muster.gif" alt="Cloze answer checked, then the sentence's grammar patterns appear in colour"></td>
 </tr>
 <tr>
-<td width="50%" valign="top">
+<td valign="top">
 
-### 🎙️ Say it, get scored
-You see the English and press 🎙. Say the German out loud. When you pause, the card turns over by itself. It shows
-which words were recognised, whether your translation is right (or a different wording that also works), and a
-pronunciation hint from Claude. *In Claude on a computer.*
+### ✍️ Cloze that explains itself
+Typed a different word? Claude says whether it **also works** or **why it doesn't**.
 
 </td>
-<td width="50%">
-<img src="docs/media/speak.png" alt="Spoken answer: words heard, 90 % recognised, Claude says the different wording also works">
-</td>
+<td><img src="docs/media/luecke.gif" alt="Typing daher instead of deshalb; Claude says it also works"></td>
 </tr>
 <tr>
-<td width="50%">
-<img src="docs/media/luecke.gif" alt="Cloze drill: typing daher instead of deshalb, Claude says it also works">
-</td>
-<td width="50%" valign="top">
+<td valign="top">
 
-### ✍️ Cloze with explanations
-If you type something other than the expected word, Claude tells you whether your word **also works** (a synonym,
-another correct form) or **why it doesn't** (wrong case, wrong word order…).
+### 📝 The exam e-mail, scored by telc rules
+A task with four Leitpunkte, a 30-minute clock and a word count. Claude grades criteria I–III and the extra points;
+the app does the official maths (out of **45**, 60 % to pass), then shows a ✓/✗ per Leitpunkt, your errors and an
+improved version.
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🎯 Fokus für heute
-Before your exam you might want to work only on Konjunktiv II and the *da-words* (deshalb, damit, daher…). Pick the
-structures and topics you want, and today you get a **Fokus-Paket** with exactly those. Tomorrow the focus is empty again.
-
-</td>
-<td width="50%">
-<img src="docs/media/focus.png" alt="Focus picker with structures and topics">
-</td>
-</tr>
-<tr>
-<td width="50%">
-<img src="docs/media/kontext.png" alt="Neuer Kontext: a new situation, your answer, the correction">
-</td>
-<td width="50%" valign="top">
-
-### 💬 Use a sentence in a new situation
-Claude invents an everyday situation that needs the structure you're learning. You answer freely, then get a
-correction, the rule behind it and a model answer.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-### 🗣️ telc speaking partner
-Rehearse Sprechen Teil 1–3 with Claude as your exam partner. Then get feedback on the official telc criteria.
-Each exam part comes with a **Leitfaden**: the steps, useful phrases (Redemittel) and tips, each with its source.
-Every new copy of the app starts with the full Leitfaden for all parts.
-
-</td>
-<td width="50%">
-<img src="docs/media/telc.png" alt="TELC Sprechen Teil 2 with a Claude exam partner">
-</td>
-</tr>
-<tr>
-<td colspan="2" valign="top">
-
-### 📝 Write the exam e-mail, get your telc score
-Pick a task from your book or let Claude invent one: a mail you received and the **four Leitpunkte** you must answer.
-Once you start, a **30-minute clock** runs, like in the exam, and you see your word count as you type.
-When you're done, Claude grades your text on the official telc criteria:
-
-| Criterion | What is judged | Points |
-|---|---|---|
-| I Leitpunkte | how many of the four points you covered | A 5 · B 3 · C 1 · D 0 |
-| II Kommunikative Gestaltung | order, linking, register, greeting and sign-off | A 5 · B 3 · C 1 · D 0 |
-| III Formale Richtigkeit | word order, endings, spelling | A 5 · B 3 · C 1 · D 0 |
-| IV Extra points | variety and length (+1 each, only if every grade is A or B and not all three are A) | +1 · +1 |
-
-The app works out the points itself, following the official rule (sum × 3, out of **45**; a D for I or III makes the
-whole text 0), and tells you whether you reached 60 %. You also get a ✓/✗ per Leitpunkt, your errors with the
-correction and the rule, and an improved version of your text. The Schreiben Redemittel are also flashcards that you
-**type** instead of saying, so spelling and capitals count. *Grading needs Claude.*
-
-</td>
+<td><img src="docs/media/schreiben.gif" alt="Starting a Schreiben task, writing the mail, getting 36 / 45 points"></td>
 </tr>
 </table>
 
-You can also collect your teacher's WhatsApp phrases, sort them in **Sichten**, and file book pages and YouTube videos
-by exam part in **Material**. **Shadowing** lets you listen and speak along (🔊🎙 in Claude on a computer).
+<table>
+<tr>
+<td width="50%"><img src="docs/media/speak.png" alt="Spoken answer scored"><br><b>🎙 Say it, get scored</b>: speak the German, see what was heard and whether it's right.</td>
+<td width="50%"><img src="docs/media/telc.png" alt="telc Sprechen with Claude as partner"><br><b>🗣️ Speaking partner</b>: rehearse Sprechen Teil 1–3, get feedback on the telc criteria.</td>
+</tr>
+<tr>
+<td><img src="docs/media/focus.png" alt="Focus picker"><br><b>🎯 Fokus für heute</b>: pick structures and topics, get a focus pack just for today.</td>
+<td><img src="docs/media/kontext.png" alt="New context exercise"><br><b>💬 Neuer Kontext</b>: use the structure in a new situation, get it corrected.</td>
+</tr>
+</table>
 
-<div align="center">
-<img src="docs/media/mobile.png" alt="Sprachkurs on a phone" width="260">
-<br><sub>Works on your phone too.</sub>
-</div>
+**Also inside:** a **Leitfaden** per exam part (steps, Redemittel, sourced tips), **Sichten** for your teacher's
+WhatsApp phrases, **Material** for book pages and YouTube videos, **Shadowing**, CSV export, and it works on your phone.
+
+### 🧭 A tab bar that stays out of the way
+Only three tabs sit in the bar: **Üben**, **Sichten** and **TELC B1**. The rest wait under **Mehr ▾**. Drag a tab from
+that menu into the bar (or tap its ☆) to keep it there, drag it onto **Mehr** to put it back, and press **⇥** to show
+every tab at once. The choice is remembered on your device.
+
+### 🇩🇪 B1 for citizenship: you have options
+The app trains for **telc Deutsch B1**, but naturalisation (*Einbürgerung*) asks for the **B1 level**, not one
+provider. The **B1 & Einbürgerung** tab compares the exams and links the official sources:
+
+| Exam | Where | Notes |
+|---|---|---|
+| **telc Deutsch B1** (Zertifikat Deutsch) | telc centres, many Volkshochschulen | What this app trains: reading, Sprachbausteine, listening, writing, speaking in pairs |
+| **Goethe-Zertifikat B1** | Goethe-Institut and partners | Four modules, each can be retaken on its own |
+| **DTZ** (Deutsch-Test für Zuwanderer) | End of the *Integrationskurs*, e.g. at a Volkshochschule | Result A2 or B1; B1 plus the *Leben in Deutschland* test gives the Zertifikat Integrationskurs |
+| **ÖSD Zertifikat B1** | ÖSD centres | Four modules, alone or together |
+
+For citizenship you also pass the **Einbürgerungstest** (33 questions, 17 correct to pass) and need five years of
+residence. Your *Einbürgerungsbehörde* decides which certificate it accepts: ask before you book. Sources:
+[BAMF Einbürgerung](https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html) ·
+[BAMF practice questions](https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/OnlineTestcenter/online-testcenter-node.html) ·
+[DTZ / Integrationskurs exam](https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/Abschlusspruefung/abschlusspruefung-node.html) ·
+[Volkshochschulen](https://www.volkshochschule.de/themen/integration/index.php) ·
+[telc B1](https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/) ·
+[Goethe B1](https://www.goethe.de/de/spr/prf/gzb1.html) ·
+[ÖSD B1](https://osd.at/portfolio-item/osd-zertifikat-b1-zb1/). Not legal advice; rules change.
+
+## 🤖 Adding content: your agent does it
+
+The app has no import screens. New phrases, book photos, videos, exam tasks and Leitfaden tips are added by an agent
+(Claude, in Claude Code or the Claude app) that writes straight into the artifact's database:
+
+1. Send Claude the material: a WhatsApp export from your teacher, a photo of a book page with highlighted words, a
+   YouTube transcript.
+2. Claude writes a small import script under `import/` (e.g. `teacher_<dates>.py`), which builds one JSON document
+   per phrase and **asserts** the data is valid (every cloze word appears in its sentence, every `teil` is a known
+   exam part, every video id is 11 characters).
+3. Claude writes the documents with the ArtifactData tool, at most 50 per batch.
+4. Everything new arrives with `status: "neu"`, so **you** decide in **Sichten** what to keep. Nothing reaches your
+   practice packs without your OK.
+
+The database layout the agent follows is documented in [`CLAUDE.md`](CLAUDE.md#data-artifact-db).
 
 ## 🚀 Use it
 
+| | How | 🔊 🎙 Claude features |
+|---|---|---|
+| 🌐 **Browser** | **[bkavlak.github.io/sprachkurs](https://bkavlak.github.io/sprachkurs/)** | — |
+| 💻 **Locally** | `git clone …` then `npm run serve` → http://localhost:4173 | — |
+| ✨ **Claude artifact** | Open the clone in [Claude Code](https://claude.com/claude-code): *"Publish this app as a new artifact"* | ✅ |
+
 > [!IMPORTANT]
-> **To listen and speak, open the app in Claude.** The 🔊 Anhören voice, the 🎙 microphone (Shadowing, speaking
-> partner) and all of Claude's feedback come from the Claude runtime. They work only when the app runs as a Claude
-> artifact on a computer: the Claude desktop app or claude.ai in Chrome or Edge.
-> In a plain browser (the hosted link or `npm run serve`) you can still practise reading, cloze and flashcards with
-> spaced repetition, but there is **no audio and no microphone**. The app shows a note about this when it starts.
-
-| | How | Your data | 🔊 Listen · 🎙 Speak · Claude feedback |
-|---|---|---|---|
-| 🌐 **Browser** | Open **[bkavlak.github.io/sprachkurs](https://bkavlak.github.io/sprachkurs/)** | In your browser only (`localStorage`) | — |
-| 💻 **Locally** | `git clone` then `npm run serve` → http://localhost:4173 | In your browser only | — |
-| ✨ **Your own Claude artifact** | Open the clone in [Claude Code](https://claude.com/claude-code) and say *"Publish this app as a new artifact"* | Claude's artifact database, synced across your devices | ✅ all |
-| 🍴 **Your own host** | Fork, then **Settings → Pages → `main` / root** | Each visitor's own browser | — |
-
-```bash
-git clone https://github.com/bkavlak/sprachkurs.git
-cd sprachkurs
-npm run serve      # ES modules don't load from file://, so any static server works
-```
-
-> [!NOTE]
-> Outside Claude, nothing leaves your device. Clearing your browser's site data deletes it, so back up with
-> **Verwalten → CSV export**. Switched off outside Claude: Anhören, microphone input, Neuer Kontext, the speaking
-> partner, Schreiben grading, Lücke explanations and reading words from photos. The Claude mobile apps don't offer
-> the voice or the microphone either, so use a computer for Shadowing.
+> Listening, the microphone and every Claude answer come from the Claude runtime: open the app as a Claude artifact
+> on a computer. In a plain browser you still get packs, cloze and spaced repetition; your data stays in
+> `localStorage`, so back it up with **Verwalten → CSV export**.
 
 ## 🧱 How it's built
 
-Plain HTML, CSS and JavaScript modules, with no framework, no bundler and no dependencies.
+Plain HTML, CSS and ES modules: no framework, no bundler, no dependencies. `src/domain/` is pure logic, unit-tested
+with `npm test`. [`CLAUDE.md`](CLAUDE.md) has the full map and doubles as the instructions for Claude Code.
 
-```
-src/domain/   pure logic: SRS, packs, focus, prompts …   ← unit-tested with node:test
-src/store.js  the only module that knows the data layout
-src/localdb.js  the database outside Claude (localStorage)
-src/views/    one module per tab
-seed/leitfaden/  the exam know-how every new copy starts with
-```
+### 🔒 Keeping your data consistent
 
-`CLAUDE.md` has the full map. It is also the instructions for Claude Code, so you can ask Claude to extend the app.
+You tap fast, the agent writes in the background, and the app may be open on two devices. These rules keep the data
+whole:
+
+- **One door to the database.** Only [`src/store.js`](src/store.js) reads and writes; views call its methods. Every
+  write goes through one function that reports a failure the same way, so nothing fails silently.
+- **Live sync, one direction.** The store listens to every collection and redraws all views from the new state. A write
+  by the agent, or by another device, shows up without a reload.
+- **One document per fact.** A phrase, its progress and the open pack are separate documents (`phrases/<id>`,
+  `progress/<id>`, `session/main`), so rating a card never overwrites the sentence, and the agent editing a sentence
+  never resets your progress.
+- **Ratings show at once, then save.** A rating updates the screen immediately and the write follows; if it fails you
+  see a banner instead of a lost answer.
+- **Pack numbers never shift.** `assignPacks` only appends new phrases to the last pack and removes archived ones;
+  existing packs keep their number. It runs whenever phrases or packs change, so two quick edits still end in one
+  consistent pack list.
+- **Explicit actions only.** Bulk actions in Verwalten act on the rows you ticked and nothing else, ask for
+  confirmation, and can be undone. A button stays disabled while nothing is selected; there is no silent "all".
+- **Stored text is never HTML.** Everything from the database reaches the page as text nodes, so a phrase can't inject
+  markup.
+- **Imports check themselves.** Agent import scripts assert their data before writing, and rerunning one changes
+  nothing.
 
 ## 🤝 Contribute
 
-Ideas, fixes, tests and storage improvements are all welcome. Some starting points:
-
-- 💾 an IndexedDB backend, backup and restore, or sync;
-- 🔑 a "bring your own API key" mode, so the Claude features work outside Claude;
-- 🌍 a setting for the learner's native language (the prompts currently assume Turkish);
-- 🌱 starter content for new users.
-
-Read **[CONTRIBUTING.md](CONTRIBUTING.md)**, then open an issue or a pull request.
+Ideas welcome: an IndexedDB backend or sync, a bring-your-own-API-key mode, a native-language setting, starter
+content. See **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
 ---
 
 <div align="center">
-<sub>MIT licensed · The screenshots use demo data · telc is a trademark of telc gGmbH, and this project is not affiliated with it.<br>
-The Leitfaden texts name their sources. Official exam facts come from the public telc Übungstest.</sub>
+<sub>MIT · Screens show demo data · telc is a trademark of telc gGmbH; this project is not affiliated with it.</sub>
 </div>

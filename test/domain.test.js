@@ -131,8 +131,7 @@ test("prompts: teacher topic goes into Teil 2; examiner sees only labelled turns
   assert.match(exam, /PARTNER: Hallo\nPRÜFLING: Wir könnten feiern\./);
 });
 
-import { youtubeId, sectionOf, cleanHighlights } from "../src/domain/material.js";
-import { highlightPrompt } from "../src/domain/prompts.js";
+import { youtubeId, sectionOf } from "../src/domain/material.js";
 
 test("material: youtube ids from every link shape, null for anything else", () => {
   const id = "dQw4w9WgXcQ";
@@ -144,25 +143,9 @@ test("material: youtube ids from every link shape, null for anything else", () =
 test("material: unknown section keys file under Allgemein; speaking parts map to trainer topics", () => {
   assert.equal(sectionOf("nope").key, "allgemein");
   assert.equal(sectionOf("sprechen2").thema, "TELC Sprechen Teil 2");
-  assert.match(highlightPrompt(sectionOf("lesen"), ["Verben mit Präposition"]), /„Verben mit Präposition“/);
 });
 
-test("material: highlights are cleaned before they can be stored", () => {
-  const out = cleanHighlights({ items: [
-    { de: " die Bewerbung ", en: "application", kontext: "Ich schicke die Bewerbung.", struktur: "Nomen", lueke: "Bewerbung" },
-    { de: "Die Bewerbung", en: "dup" },
-    { de: "", en: "empty" },
-    { de: "sich bewerben um", en: "to apply for", struktur: "Verben mit Präposition", lueke: "für" },
-    { de: 42 }, null,
-  ] }, ["Verben mit Präposition"]);
-  assert.deepEqual(out, [
-    { de: "die Bewerbung", en: "application", kontext: "Ich schicke die Bewerbung.", struktur: UNSORTED, lueke: "Bewerbung" },
-    { de: "sich bewerben um", en: "to apply for", kontext: "", struktur: "Verben mit Präposition" },
-  ]);
-  assert.deepEqual(cleanHighlights("garbage", []), []);
-});
-
-import { cleanKnowledge, mergeKnowledge, scoreWriting, emptyLeitfaden } from "../src/domain/leitfaden.js";
+import { mergeKnowledge, scoreWriting, emptyLeitfaden } from "../src/domain/leitfaden.js";
 
 test("leitfaden: Schreiben scoring follows the official telc rules", () => {
   assert.equal(scoreWriting({ I: "A", II: "A", III: "A", IV1: true, IV2: true }).punkte, 45); // A A A: no extras, already max
@@ -174,15 +157,13 @@ test("leitfaden: Schreiben scoring follows the official telc rules", () => {
   assert.equal(scoreWriting({ I: "x", II: "A", III: "A" }).punkte, 0); // unknown grade counts as D
 });
 
-test("leitfaden: proposals are cleaned, merged without duplicates, sources recorded", () => {
-  const picked = cleanKnowledge({ items: [
-    { art: "tipp", text: " Zuerst alle vier Punkte nummerieren " },
-    { art: "schritt", titel: "Einleitung", tun: "Bezug auf die Mail", redemittel: ["Danke für deine Mail!", 3] },
+test("leitfaden: knowledge is merged without duplicates, sources recorded", () => {
+  const picked = [
+    { art: "tipp", text: "Zuerst alle vier Punkte nummerieren" },
+    { art: "schritt", titel: "Einleitung", tun: "Bezug auf die Mail", redemittel: ["Danke für deine Mail!"] },
     { art: "redemittel", schritt: "einleitung", text: "Ich habe mich sehr über deine Nachricht gefreut." },
     { art: "redemittel", schritt: "", text: "Liebe Grüße" },
-    { art: "quatsch", text: "x" }, { art: "tipp", text: "" },
-  ] });
-  assert.equal(picked.length, 4);
+  ];
   const doc = mergeKnowledge({ ...emptyLeitfaden("schreiben"), tipps: [{ text: "zuerst alle vier punkte nummerieren", quelle: "alt" }] }, "schreiben", picked, "Video: Schreiben B1");
   assert.equal(doc.tipps.length, 1); // same tip, different case
   assert.deepEqual(doc.schritte.map(s => s.titel), ["Einleitung", "Weitere Redemittel"]);
@@ -293,15 +274,6 @@ test("pack groups: focus, weak, long untouched, due, new and done, in that order
   assert.equal(nextPack({ ...g, focus: [] }).no, 1);
 });
 
-import { classifyPrompt } from "../src/domain/prompts.js";
-test("classifyPrompt: offers the existing labels and asks for JSON", () => {
-  const p = classifyPrompt("Ich gehe zum Arzt.", "", ["Verben mit Präposition"], ["Alltag"]);
-  assert.match(p, /- Verben mit Präposition/);
-  assert.match(p, /- Alltag/);
-  assert.match(p, /"struktur"/);
-  assert.match(classifyPrompt("x", "", [], []), /noch keine/);
-});
-
 // Verwalten: the regression where "select all, filter to today, Behalten" changed every phrase.
 const day = "2026-12-05";
 const book = [
@@ -365,4 +337,18 @@ test("patterns: words are marked once, in place, and unknown words are dropped",
   assert.deepEqual(markPatterns("Hallo.", []), [{ text: "Hallo.", n: null }]);
   assert.equal(lookupLinks("freuen")[0].url, "https://www.dwds.de/wb/freuen");
   assert.deepEqual(lookupLinks(""), []);
+});
+
+import { cleanPinned, pin, unpin, barOrder } from "../src/domain/tabs.js";
+
+test("tabs: pin, reorder and unpin; the bar is never empty", () => {
+  const tabs = ["ueben", "sichten", "sammlung", "telc", "material"];
+  assert.deepEqual(cleanPinned(["telc", "nope", "telc"], tabs), ["telc"]);
+  assert.deepEqual(cleanPinned(null, tabs), ["ueben", "sichten", "telc"]);
+  assert.deepEqual(pin(["ueben", "telc"], "material", "telc"), ["ueben", "material", "telc"]);
+  assert.deepEqual(pin(["ueben", "telc"], "ueben", null), ["telc", "ueben"]);
+  assert.deepEqual(unpin(["ueben", "telc"], "telc"), ["ueben"]);
+  assert.deepEqual(unpin(["ueben"], "ueben"), ["ueben"]);
+  assert.deepEqual(barOrder(tabs, ["telc"], true), ["telc", "ueben", "sichten", "sammlung", "material"]);
+  assert.deepEqual(barOrder(tabs, ["telc"], false), ["telc"]);
 });

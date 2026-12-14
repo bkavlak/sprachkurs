@@ -2,7 +2,12 @@
 
 German study app: the teacher's WhatsApp phrases, spaced repetition, TELC B1 speaking practice, and study material
 (photos of book pages with highlighted words, YouTube videos) filed by exam part, a Leitfaden (exam know-how) per part,
-and a Schreiben trainer graded by the official telc criteria. The exam is telc Deutsch B1 (Zertifikat Deutsch), not the DTZ.
+and a Schreiben trainer graded by the official telc criteria. The exam is telc Deutsch B1 (Zertifikat Deutsch), not the DTZ;
+the "B1 & Einbürgerung" tab (static, in `index.html`) compares telc, Goethe, DTZ and ÖSD for citizenship, with official links.
+Motto (header): the app supports the teacher, it does not replace them.
+
+The app has no ingestion UI: phrases, photos, videos, tasks and Leitfaden knowledge are added by agents (Claude with
+the ArtifactData tool, via scripts in `import/`). The app only shows, practises, reviews (Sichten) and manages them.
 Published as a multi-file Claude artifact: https://claude.ai/artifact/ESaUsDWgGkgwqr3xDawHDX
 
 ## Layout
@@ -17,9 +22,11 @@ src/
   store.js          the only module that knows the database layout; all reads and writes go through it
   router.js         tabs via #hash
   domain/           pure logic, no DOM, no db — unit-tested
-    dates.js srs.js pack.js focus.js phrases.js filter.js csv.js prompts.js material.js leitfaden.js
+    dates.js srs.js pack.js focus.js phrases.js filter.js csv.js prompts.js material.js leitfaden.js tabs.js
   ui/               dom.js (el, $, fillSelect), speech.js (listen/speak buttons), notice.js (banner), leitfaden.js (renderer)
   views/            one module per tab; `mountX(context)` wires controls once and returns `draw()`
+                    tabs.js: the tab bar (3 pinned by default, the rest under "Mehr", drag/☆ to pin, ⇥ to show all);
+                    a per-device preference in localStorage `sprachkurs:tabs`, never in the db
 test/               node:test unit tests for src/domain (and the seed files)
 seed/leitfaden/     the shipped Leitfaden, one JSON per exam part (published; shown where the db has none)
 import/             one-off data import scripts (not published, not in git: personal/copyrighted)
@@ -45,15 +52,15 @@ Rules that keep it that way:
 ## Publishing
 
 Artifact tool, `file_path: index.html`, `url` above, `files`: `styles.css`, every file under `src/` and every `seed/leitfaden/*.json`
-(list them all: a new module that is not listed is not served; `src/localdb.js` included). Capabilities: db, sample (with `images: true`), tts,
-dictation, downloads, assets. `thumb.png` is the gallery thumbnail.
+(list them all: a new module that is not listed is not served; `src/localdb.js` included). Capabilities: db, sample, tts,
+dictation, downloads, assets (photo delete). `thumb.png` is the gallery thumbnail.
 
 ## Data (artifact db)
 
 Written by the app and by Claude with the ArtifactData tool:
 
 - `phrases/<id>`: `{de, en, struktur, thema, kontext, quelle, datum, lueke?, status?, vorschlag?}`
-  - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". In-app additions arrive as "Unsortiert" unless the learner picked a Struktur in Hinzufügen: classify the rest.
+  - `struktur`: grammar/usage group, e.g. "Nebensätze: weil, dass, wenn, ob, damit", "Verben mit Präposition", "Redemittel: …". Always classify (avoid "Unsortiert").
   - `thema`: topic. `"TELC Sprechen Teil 1|2|3"` makes a phrase show up as a hint in the speaking trainer (always name the exam part). `"TELC Schreiben"` (`isWriting` in `src/domain/phrases.js`) makes the Karte drill ask to type the sentence instead of speaking it (seeded by `import/schreiben_redemittel_2026-12-11.py`, struktur `Schreiben: <Schritt>`).
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).
@@ -73,7 +80,7 @@ Written by the app and by Claude with the ArtifactData tool:
   reopening the app the same day resumes it (`resumable` in `src/domain/pack.js`). `{}` = none open.
 - `fotos/<id>`: `{asset, teil, quelle, datum}`: a photographed book page. `asset` is the artifact asset id (shown at
   `/_blob/<asset>`); `teil` is a key from `SECTIONS` in `src/domain/material.js`. Phrases taken from it carry `foto: <id>`.
-- `videos/<id>`: `{youtube, titel, teil, datum}`: `youtube` is the 11-character video id (never a full URL).
+- `videos/<id>`: `{youtube, titel, teil, datum}`: `youtube` is the 11-character video id (never a full URL; `youtubeId` in `src/domain/material.js` extracts it).
 - `aufgaben/<id>`: exam tasks from books, `{teil, titel, situation, mail?, leitpunkte[], register?, quelle}`.
   `teil: "schreiben"` → offered in the Schreiben trainer; `teil: "sprechen3"` → planning tasks in Sprechen Teil 3.
   Sprechen Teil 2 topics stay in `themen` (impuls may name Text A = learner, Text B = partner).
@@ -83,8 +90,8 @@ Written by the app and by Claude with the ArtifactData tool:
   `{teil, aufgabe, ablauf, schritte: [{titel, tun, redemittel[]}], kriterien: [{name, was, skala}], tipps: [{text, quelle}], quellen: [{titel, url?}]}`.
   Shown in the TELC tab (speaking trainer per Teil, Schreiben trainer) and in Material when a part is filtered. A part with no
   document shows `seed/leitfaden/<teil>.json` (loaded in `src/main.js`, passed to the store as `leitfadenSeed`); the first
-  edit writes seed + change to the db. A fresh artifact needs no seeding. Change the seed files to change what new users get. The app adds to it from photos/transcripts via
-  `mergeKnowledge` (only ticked proposals). Every tip names its `quelle`; official facts come from the telc Übungstest
+  edit writes seed + change to the db. A fresh artifact needs no seeding. Change the seed files to change what new users get. Agents add to it
+  with `mergeKnowledge` (no duplicates, source recorded). Every tip names its `quelle`; official facts come from the telc Übungstest
   (Bewertungskriterien) and are marked "telc Übungstest (offiziell)". Keep official and third-party knowledge apart.
   Video know-how: transcripts of the Judi Aegi playlist are in `import/transkripte/<videoId>.txt`;
   `import/leitfaden_aus_videos_2026-12-01.mjs` merges what was distilled from them (rerunning it changes nothing).

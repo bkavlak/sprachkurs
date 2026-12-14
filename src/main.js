@@ -11,20 +11,22 @@ import { mountReview } from "./views/review.js";
 import { mountLibrary } from "./views/library.js";
 import { mountTelc } from "./views/telc.js";
 import { mountManage } from "./views/manage.js";
-import { mountAdd } from "./views/add.js";
+import { mountTabs } from "./views/tabs.js";
 import { mountMaterial } from "./views/material.js";
 import { mountWriting } from "./views/writing.js";
 
 const LOAD_TIMEOUT_MS = 10_000;
 
-startRouter(["ueben", "sichten", "sammlung", "telc", "material", "verwalten", "neu"]);
+const TABS = ["ueben", "sichten", "sammlung", "telc", "material", "verwalten", "pruefungen"];
+mountTabs(TABS);
+startRouter(TABS);
 
 const [{ db, sample, tts, dictation, downloads, assets, local }, leitfadenSeed] = await Promise.all([connect(), loadLeitfadenSeed()]);
 const notice = createNotice($("#status"));
 const store = createStore(db, { onError: notice.show, assets, leitfadenSeed });
 const context = { store, notice, sample, downloads, speech: createSpeech({ tts, dictation, onError: notice.show }) };
 
-const views = [mountHeader, mountPractice, mountReview, mountLibrary, mountTelc, mountWriting, mountMaterial, mountManage, mountAdd].map(mount => mount(context));
+const views = [mountHeader, mountPractice, mountReview, mountLibrary, mountTelc, mountWriting, mountMaterial, mountManage].map(mount => mount(context));
 store.subscribe(() => views.forEach(draw => draw()));
 
 if (local) showLocalModeNote();

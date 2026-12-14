@@ -13,17 +13,18 @@
  *   videos/<id>    {youtube, titel, teil, datum}: a YouTube video id, filed under an exam part
  *   aufgaben/<id>  {teil, titel, situation, mail?, leitpunkte[], register?, quelle}: exam tasks from books, used by the trainers
  *   leitfaden/<teil> exam know-how for one exam part (see domain/leitfaden.js); the id is the section key.
- *                  A part with no document shows the shipped one (`leitfadenSeed`, from seed/leitfaden/); nothing is written until it is edited.
+ *                  A part with no document shows the shipped one (`leitfadenSeed`, from seed/leitfaden/); an agent writing leitfaden/<teil> replaces it.
  *   packs/main     {list: [{ids[]}]}: the fixed practice packs, Paket n = list[n-1] (see domain/pack.js assignPacks)
  *   session/main  {day, no, size, todo[], graded[]}: the pack open in Üben, so a reload resumes it ({} = none)
  *
- * Photos are stored as artifact assets (`assets` capability, editors only); without it photo uploads are off.
+ * New content (phrases, photos, videos, Leitfaden) is written by agents with the ArtifactData tool, not by the app.
+ * Photos are artifact assets; deleting one also deletes its asset (`assets` capability, editors only).
  *
  * Without a database (page opened outside Claude) the store serves an empty state with
  * `available: false`, and every write resolves false after reporting why.
  */
 import { nextProgress } from "./domain/srs.js";
-import { STATUS, UNSORTED, withStatus } from "./domain/phrases.js";
+import { STATUS, withStatus } from "./domain/phrases.js";
 import { assignPacks } from "./domain/pack.js";
 import { toDay } from "./domain/dates.js";
 
@@ -85,8 +86,6 @@ export function createStore(db, { onError, assets, leitfadenSeed = {} }) {
     }
   }
 
-  const newId = collection => (db ? db.collection(collection).doc().id : "");
-
   return {
     get state() { return state; },
 
@@ -115,55 +114,14 @@ export function createStore(db, { onError, assets, leitfadenSeed = {} }) {
       return write(`progress/${phrase.id}`, next);
     },
 
-    /**
-     * Adds `items` (`{de, en?, kontext?, struktur?, lueke?}`) as new phrases waiting in Sichten; `source`
-     * (`{quelle, thema?, kontext?, foto?}`) fills what an item leaves out. Resolves how many were saved.
-     */
-    async addPhrases(items, source) {
-      let saved = 0;
-      for (const item of items) {
-        const doc = { struktur: UNSORTED, thema: "", kontext: "", ...source, ...item, en: item.en || "", datum: toDay(), status: STATUS.NEW };
-        if (!item.kontext && source.kontext) doc.kontext = source.kontext;
-        if (!await write(`phrases/${newId("phrases")}`, doc)) break;
-        saved++;
-      }
-      return saved;
-    },
-
-    /** Whether photos can be uploaded here (assets are for editors of the artifact only). */
-    get canUpload() { return !!(db && assets); },
-
     /** Display URL of a stored photo, valid in every view of the artifact. */
     photoUrl: photo => "/_blob/" + photo.asset,
-
-    /** Uploads an image file and files it under `teil`; resolves the new photo's id, or null. */
-    async addPhoto(file, { teil, quelle }) {
-      if (!db || !assets) { onError("Fotos hochladen geht nur in Claude, als Besitzer der Seite."); return null; }
-      let asset;
-      try {
-        asset = await assets.upload(file);
-      } catch (e) {
-        onError(`Foto nicht hochgeladen (${e.code})` + (e.code === "unsupported_type" ? ": nur JPEG, PNG, WebP oder GIF." : "."));
-        return null;
-      }
-      const id = newId("fotos");
-      return await write(`fotos/${id}`, { asset: asset.id, teil, quelle, datum: toDay() }) ? id : null;
-    },
 
     /** Deletes a photo for good: its database entry, then the image itself. Phrases taken from it stay. */
     async removePhoto(photo) {
       if (!await remove(`fotos/${photo.id}`)) return false;
       await assets?.delete(photo.asset).catch(() => {}); // an orphaned image is harmless; the entry is what the app lists
       return true;
-    },
-
-    addVideo({ youtube, titel, teil }) {
-      return write(`videos/${newId("videos")}`, { youtube, titel, teil, datum: toDay() });
-    },
-
-    /** Replaces the Leitfaden of exam part `teil` (a section key). */
-    saveLeitfaden(teil, doc) {
-      return write(`leitfaden/${teil}`, doc);
     },
 
     removeVideo(video) {

@@ -122,7 +122,7 @@ export function mountPractice({ store, speech, sample, notice }) {
     $("#mode-help").textContent = MODE_HELP[mode];
     if (!store.state.available) return root.replaceChildren(el("p", { class: "muted" }, "Zum Üben die Seite in Claude öffnen."));
     restore();
-    if (!phrases.length) return root.replaceChildren(el("p", { class: "muted" }, "Noch keine Sätze. Füge sie unter „Hinzufügen“ ein oder schick sie Claude im Chat."));
+    if (!phrases.length) return root.replaceChildren(el("p", { class: "muted" }, "Noch keine Sätze. Schick sie Claude im Chat: dein Agent legt sie an."));
     if (current && !phrases.some(p => p.id === current.id)) current = null;
     if (pack && !current) { current = next(); revealed = false; context = null; shadow = null; gap = null; patterns = null; spoken?.stop?.(); spoken = null; }
     root.classList.toggle("focused", !!current && inFocus(current, f));

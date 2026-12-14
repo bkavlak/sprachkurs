@@ -14,20 +14,6 @@ const list = v => (Array.isArray(v) ? v : []);
 export const emptyLeitfaden = teil => ({ teil, aufgabe: "", ablauf: "", schritte: [], kriterien: [], tipps: [], quellen: [] });
 
 /**
- * Claude's answer to a knowledge prompt, made safe to show and store: proposals of the form
- * `{art: "tipp", text}`, `{art: "schritt", titel, tun, redemittel}` or `{art: "redemittel", schritt, text}`.
- */
-export function cleanKnowledge(answer) {
-  return list(answer?.items).flatMap(item => {
-    const art = text(item?.art);
-    if (art === "tipp" && text(item.text)) return [{ art, text: text(item.text) }];
-    if (art === "redemittel" && text(item.text)) return [{ art, schritt: text(item.schritt), text: text(item.text) }];
-    if (art === "schritt" && text(item.titel)) return [{ art, titel: text(item.titel), tun: text(item.tun), redemittel: list(item.redemittel).map(text).filter(Boolean) }];
-    return [];
-  });
-}
-
-/**
  * Adds the picked proposals to `doc` (or an empty Leitfaden) and returns the new document. Nothing is
  * duplicated: a step with a known title only gains Redemittel, and known tips and Redemittel are skipped.
  * A Redemittel for an unknown step opens that step. `quelle` names where the knowledge came from.

@@ -57,14 +57,6 @@ export const examinerPrompt = (part, turns) => {
     `Antworte knapp auf Englisch: Note und Punkte für I–III mit je einem Satz Begründung, die 3 wichtigsten Fehler mit Korrektur (Deutsch) und Regel, welcher Schritt der Aufgabe gefehlt hat, und 3 Redemittel, die die Antwort besser gemacht hätten (Deutsch).`;
 };
 
-/** Asks for `{items: [{de, en, kontext, struktur, lueke}]}`: the words a learner highlighted on a photographed
- * book page. `strukturen` are the existing grammar groups, so new items land in one of them. */
-export const highlightPrompt = (section, strukturen) =>
-  `Das Bild ist ein Foto aus einem Übungsbuch für die telc-Prüfung Deutsch B1 (Teil: ${section.label}). Der Lernende hat einzelne Wörter oder Ausdrücke markiert: mit Textmarker, unterstrichen oder eingekreist.\n` +
-  `Schreibe NUR die markierten Stellen ab, nichts anderes, und lass unsichere Stellen weg statt zu raten. Gibt es keine Markierungen, gib eine leere Liste zurück.\n` +
-  `Für jede Markierung:\n- "de": der markierte Ausdruck, Nomen mit Artikel (z. B. „die Bewerbung“), Verben im Infinitiv, feste Wendungen vollständig\n- "en": kurze englische Bedeutung\n- "kontext": der Satz von der Seite, in dem er steht (wörtlich abgeschrieben), sonst ""\n- "struktur": die passendste dieser Gruppen, sonst "Unsortiert": ${strukturen.map(s => `„${s}“`).join(", ") || "(keine)"}\n- "lueke": ein Wort aus "de", das man in einer Lückenübung abfragen sollte, sonst ""\n\n` +
-  `Antworte nur mit JSON: {"items": [{"de": "...", "en": "...", "kontext": "...", "struktur": "...", "lueke": "..."}]}`;
-
 /** Asks for an exam-style Schreiben task: `{situation, mail, leitpunkte: [4], register: "du"|"Sie"}`. */
 export const writingTaskPrompt = () =>
   `Erstelle eine Schreibaufgabe wie in telc Deutsch B1, Schriftlicher Ausdruck (30 Minuten): eine kurze E-Mail oder ein Brief, den der Lernende bekommen hat (halbformell oder persönlich, 60-100 Wörter, Alltag, Arbeit, Wohnen, Kurs, Freizeit), und genau VIER Leitpunkte, auf die er antworten soll (z. B. sich bedanken, etwas berichten, einen Vorschlag machen, um etwas bitten, einladen, eine Frage stellen). Variiere die Situation.\n` +
@@ -80,16 +72,6 @@ export const writingGradePrompt = (task, answer) =>
   `III Formale Richtigkeit (Syntax, Morphologie, Orthografie): A keine oder vereinzelte Fehler, B Fehler beeinträchtigen das Verständnis nicht, C Fehler an zentralen Stellen beeinträchtigen das Verständnis erheblich, D kaum noch verständlich.\n` +
   `IV1: überdurchschnittliche sprachliche Vielfalt (Wortschatz, Strukturen)? IV2: überdurchschnittlicher Umfang (inhaltliche Gestaltung)?\n\n` +
   `Antworte nur mit JSON: {"I": "A-D", "II": "A-D", "III": "A-D", "IV1": true/false, "IV2": true/false, "begruendung": {"I": "1 Satz Englisch", "II": "1 Satz Englisch", "III": "1 Satz Englisch"}, "leitpunkte": [{"punkt": "...", "erfuellt": true/false, "kommentar": "kurz, Englisch"}], "fehler": [{"falsch": "...", "richtig": "...", "regel": "kurz, Englisch"}], "verbessert": "die Mail korrigiert und leicht verbessert, gleiche Länge, B1"}`;
-
-/** Asks what a source (a video transcript or a photographed page) teaches about passing one exam part:
- * tips, steps and Redemittel, as `{items: [{art, ...}]}` (see domain/leitfaden.js). */
-export const knowledgePrompt = (section, schritte, what) =>
-  `Hier ist ${what} zur Vorbereitung auf telc Deutsch B1, Prüfungsteil: ${section.label}. Sammle daraus NUR das, was hilft, diesen Teil zu bestehen:\n` +
-  `- "tipp": eine konkrete Prüfungsstrategie oder Regel (z. B. Zeiteinteilung, was Prüfer erwarten, typische Fehler), ein Satz auf Deutsch\n` +
-  `- "schritt": ein Schritt im Ablauf/der Struktur der Aufgabe, mit "titel", "tun" (was man in diesem Schritt macht) und "redemittel" (Liste typischer Sätze)\n` +
-  `- "redemittel": ein nützlicher Satz oder eine Wendung für einen Schritt; "schritt" ist der passende Titel aus dieser Liste, sonst ein neuer kurzer Titel: ${schritte.map(s => `„${s}“`).join(", ") || "(noch keine Schritte)"}\n` +
-  `Nichts erfinden, nichts Allgemeines ohne Prüfungsbezug, Redemittel wörtlich und korrekt (Fehler in der Quelle korrigieren). Keine Duplikate.\n` +
-  `Antworte nur mit JSON: {"items": [{"art": "tipp", "text": "..."}, {"art": "schritt", "titel": "...", "tun": "...", "redemittel": ["..."]}, {"art": "redemittel", "schritt": "...", "text": "..."}]}`;
 
 /** Asks for `{urteil, erklaerung_en}` on a wrong cloze answer: `urteil` is "passt" when the learner's word also
  * works in this sentence (synonym, other correct form, fits the situation), "falsch" otherwise. */
@@ -115,21 +97,6 @@ export const writtenCheckPrompt = (p, typed) =>
   `1) Übersetzung: Ist das Geschriebene eine korrekte, natürliche deutsche Wiedergabe der Bedeutung, auch wenn anders formuliert als der Satz? "…" im Satz ist eine Lücke, die der Lernende frei füllen darf.\n` +
   `2) Schreibung: Rechtschreibung, Groß-/Kleinschreibung, Umlaute, Kommas. Nenne die Fehler, oder bestätige, dass alles stimmt.\n` +
   `Antworte nur mit JSON: {"urteil": "richtig" (wie der Satz) oder "passt" (andere, aber korrekte Formulierung) oder "falsch", "uebersetzung_en": "1-2 short English sentences: what differs and the rule, or confirm it is correct", "schreibung_en": "1 short English sentence on spelling, capitals and commas, naming the German words"}`;
-
-/**
- * Asks for `{en, struktur, thema, kontext}` for a sentence the learner is adding, reusing the learner's
- * existing labels where one fits, so new phrases join their groups instead of creating near-duplicates.
- */
-export const classifyPrompt = (de, en, strukturen, themen) =>
-  `Du ordnest einen deutschen Satz für einen Deutschlernenden (B1, Muttersprache Türkisch, spricht Englisch) ein.\n` +
-  `Satz: "${de}"${en ? `\nBedeutung laut Lernendem: ${en}` : ""}\n\n` +
-  `Vorhandene Strukturen (bevorzugen, wörtlich übernehmen):\n${strukturen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n` +
-  `Vorhandene Themen (bevorzugen, wörtlich übernehmen):\n${themen.map(s => "- " + s).join("\n") || "- (noch keine)"}\n\n` +
-  `struktur: die Grammatik- oder Redemittel-Gruppe, die man an diesem Satz lernt. Passt keine vorhandene, erfinde eine im Format "Kategorie: Unterkategorie" (z. B. "Konjunktiv II: höfliche Bitte", "Redemittel: Meinung äußern").\n` +
-  `thema: das Alltagsthema (ein Wort oder kurz). Ist es typisch für die mündliche telc-Prüfung, nimm "TELC Sprechen Teil 1|2|3" (1 = sich vorstellen, 2 = über ein Thema sprechen, 3 = gemeinsam etwas planen).\n` +
-  `kontext: auf Deutsch, höchstens ein Satz: wann man diesen Satz benutzt, z. B. „wenn man höflich um Hilfe bittet“.\n` +
-  `en: eine natürliche englische Übersetzung.\n` +
-  `Antworte nur mit JSON: {"en": "...", "struktur": "...", "thema": "...", "kontext": "..."}`;
 
 /** Asks for `{muster: [{woerter, muster, art, erklaerung_en, lemma}]}`: the grammar patterns at work in the sentence
  * (Rektion, reflexive verbs, prepositions with a case, word order …), each with the exact words that carry it. */

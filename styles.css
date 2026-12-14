@@ -78,10 +78,27 @@ header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: 
 
 /* tabs: a floating pill bar */
 nav.tabs { display: flex; gap: 4px; padding: 5px; margin-bottom: 22px; background: var(--card); border-radius: 999px; box-shadow: var(--shadow);
-  overflow-x: auto; scrollbar-width: none; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5 }
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; align-items: center }
+.tabs-bar { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px }
+.tabs-bar.drop, .tabs-more.drop summary { outline: 2px dashed var(--gold); outline-offset: -2px }
+.tabs-more { position: relative; flex: none }
+.tabs-more summary { list-style: none; cursor: pointer; padding: 9px 14px; border-radius: 999px; font-weight: 600; color: var(--ink-soft); white-space: nowrap }
+.tabs-more summary::-webkit-details-marker { display: none }
+.tabs-more > summary::before, .tabs-more[open] > summary::before { content: none }
+@media (max-width: 640px) { nav.tabs a, .tabs-more summary { padding: 8px 10px } .tabs-size { padding: 8px } }
+.tabs-more summary:hover, .tabs-more[open] summary { color: var(--ink); background: var(--card-2) }
+.tabs-more summary.on { background: var(--ink); color: var(--paper); box-shadow: inset 0 -3px 0 var(--gold) }
+.tabs-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 240px; padding: 12px; gap: 6px; background: var(--card); border-radius: var(--r-sm); box-shadow: var(--shadow-lift) }
+.tabs-menu .menu-row { justify-content: space-between; flex-wrap: nowrap }
+nav.tabs .tabs-menu a { flex: 1; text-align: left }
+.tabs-size { flex: none; width: auto; min-width: 0; border: 0; background: none; color: var(--ink-soft); font: 600 1rem/1 var(--body); padding: 9px 12px; border-radius: 999px; cursor: pointer }
+.tabs-size:hover { color: var(--ink); background: var(--card-2) }
+.motto { margin: 12px 0 0; font-weight: 600; color: var(--ink-soft); max-width: 34rem }
+.facts { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px }
 nav.tabs a { flex: 1 0 auto; text-align: center; padding: 9px 16px; text-decoration: none; color: var(--ink-soft); font-weight: 600; border-radius: 999px; white-space: nowrap;
   transition: background .2s, color .2s }
 nav.tabs a:hover { color: var(--ink); background: var(--card-2) }
+nav.tabs a[hidden] { display: none }
 nav.tabs a[aria-current="page"] { background: var(--ink); color: var(--paper); box-shadow: inset 0 -3px 0 var(--gold) }
 nav.tabs .chip { margin-left: 4px }
 
@@ -191,8 +208,7 @@ input[type=file] { max-width: 100% }
 
 /* Phones: every tab and segment stays on screen (no hidden sideways scrolling). */
 @media (max-width: 640px) {
-  nav.tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 22px; overflow: visible }
-  nav.tabs a { padding: 9px 2px; font-size: .82rem }
+  nav.tabs a, .tabs-more summary { font-size: .82rem }
   .seg { display: flex; width: 100%; box-sizing: border-box }
   .seg button { flex: 1 1 auto; padding-inline: 8px }
 }
@@ -278,7 +294,6 @@ textarea.grow { resize: none; overflow: hidden; min-height: 3.4em; field-sizing:
 
 /* Hinzufügen: one sentence with its own classification */
 .field { gap: 4px }
-.addgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px }
 /* Satzmuster: one colour per pattern, the same in the sentence and in the list below it */
 .pat { border-radius: 4px; padding: 0 2px; box-shadow: inset 0 -2px 0 var(--c); background: var(--bg) }
 .pat-0 { --c: var(--gold); --bg: var(--gold-soft) }

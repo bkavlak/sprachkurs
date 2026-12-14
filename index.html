@@ -13,6 +13,7 @@
     <div>
       <span class="label">Deutsch · Sprechkurs + TELC B1</span>
       <h1>Sprachkurs</h1>
+      <p class="motto">Ersetzt nicht deine Lehrerin oder deinen Lehrer, sondern unterstützt dich zwischen den Stunden.</p>
     </div>
     <div class="stats" aria-live="polite">
       <div class="stat due"><b id="st-due">–</b><span class="label">heute fällig</span></div>
@@ -22,13 +23,17 @@
   </header>
 
   <nav class="tabs" aria-label="Bereiche">
-    <a href="#ueben">Üben</a>
-    <a href="#sichten">Sichten <span id="inbox-count" class="chip pen" hidden></span></a>
-    <a href="#sammlung">Sammlung</a>
-    <a href="#telc">TELC B1</a>
-    <a href="#material">Material</a>
-    <a href="#verwalten">Verwalten</a>
-    <a href="#neu">Hinzufügen</a>
+    <div id="tabs-bar" class="tabs-bar">
+      <a href="#ueben">Üben</a>
+      <a href="#sichten">Sichten <span id="inbox-count" class="chip pen" hidden></span></a>
+      <a href="#sammlung">Sammlung</a>
+      <a href="#telc">TELC B1</a>
+      <a href="#material">Material</a>
+      <a href="#verwalten">Verwalten</a>
+      <a href="#pruefungen">B1 &amp; Einbürgerung</a>
+    </div>
+    <details id="tabs-more" class="tabs-more"><summary>Mehr ▾</summary><div id="tabs-menu" class="tabs-menu stack"></div></details>
+    <button id="tabs-size" class="tabs-size" aria-pressed="false">⇥</button>
   </nav>
 
   <div id="status" class="notice" hidden></div>
@@ -142,30 +147,13 @@
 
     <div class="panel stack">
       <h2>Fotos aus dem Buch</h2>
-      <p class="muted">Markiere Wörter im Buch, fotografiere die Seite und lade sie hier hoch. Claude liest die markierten Wörter; du wählst aus, welche ins Lernen kommen.</p>
-      <div id="photo-form" class="stack">
-        <div class="filters">
-          <label class="span2"><span class="label">Fotos</span><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple></label>
-          <label><span class="label">Prüfungsteil</span><select id="photo-teil"></select></label>
-          <label><span class="label">Buch</span><input id="photo-quelle" type="text" placeholder="z. B. Mit Erfolg zu telc B1"></label>
-        </div>
-        <div class="row"><button class="btn primary" id="photo-upload" disabled>Hochladen</button><span id="photo-msg" class="muted" aria-live="polite"></span></div>
-      </div>
-      <p id="photo-off" class="muted" hidden></p>
+      <p class="muted">Seiten aus deinen Büchern, nach Prüfungsteil sortiert. Neue Fotos und Videos legt dein Agent (Claude) an, siehe Anleitung im README.</p>
       <div id="photo-grid" class="gallery"></div>
       <div id="photo-detail" class="stack" hidden></div>
     </div>
 
     <div class="panel stack">
       <h2>Videos</h2>
-      <div id="video-form" class="stack">
-        <div class="filters">
-          <label class="span2"><span class="label">YouTube-Link</span><input id="video-url" type="text" inputmode="url" placeholder="https://www.youtube.com/watch?v=…"></label>
-          <label><span class="label">Titel</span><input id="video-titel" type="text" placeholder="Worum geht es?"></label>
-          <label><span class="label">Prüfungsteil</span><select id="video-teil"></select></label>
-        </div>
-        <div class="row"><button class="btn primary" id="video-add" disabled>Video speichern</button><span id="video-msg" class="muted" aria-live="polite"></span></div>
-      </div>
       <div id="video-list" class="stack"></div>
     </div>
   </section>
@@ -230,36 +218,42 @@
     </div>
   </section>
 
-  <!-- NEU -->
-  <section id="v-neu" class="stack" hidden>
+  <!-- PRÜFUNGEN -->
+  <section id="v-pruefungen" class="stack" hidden>
     <div class="panel stack">
-      <h2>Satz hinzufügen</h2>
-      <p class="muted">Nur Deutsch ist Pflicht. Struktur, Thema und Kontext wählst du selbst, oder „✨ Mit Claude ausfüllen“ schlägt sie vor (nur in Claude). Was leer bleibt, ergänzt du später in „Sichten“.</p>
-      <label class="stack field"><span class="label">Deutsch *</span>
-        <textarea id="add-de" rows="2" class="grow" placeholder="Ich hätte gern einen Termin."></textarea></label>
-      <label class="stack field"><span class="label">Englisch</span>
-        <textarea id="add-en" rows="1" class="grow" placeholder="I'd like an appointment."></textarea></label>
-      <div class="addgrid">
-        <label class="stack field"><span class="label">Struktur</span>
-          <select id="add-struktur"></select>
-          <input id="add-struktur-new" type="text" placeholder="Neue Struktur: „Kategorie: Unterkategorie“" aria-label="Neue Struktur" hidden></label>
-        <label class="stack field"><span class="label">Thema</span>
-          <select id="add-thema"></select>
-          <input id="add-thema-new" type="text" placeholder="Neues Thema, z. B. Arzt" aria-label="Neues Thema" hidden></label>
-      </div>
-      <label class="stack field"><span class="label">Kontext / Regel</span>
-        <input id="add-kontext1" type="text" placeholder="Wofür? z. B. „wenn ich höflich um etwas bitte“"></label>
-      <div class="row"><button class="btn primary" id="add-one" disabled>Satz speichern</button><button class="btn" id="add-suggest" disabled hidden>✨ Mit Claude ausfüllen</button><span id="add-one-msg" class="muted" aria-live="polite"></span></div>
+      <h2>Welche B1-Prüfung passt zu dir?</h2>
+      <p>Diese App trainiert für <b>telc Deutsch B1</b>. Für die Einbürgerung zählt aber das <b>Niveau B1</b>, nicht ein bestimmter Anbieter: Es gibt mehrere Prüfungen, die du ablegen kannst.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Prüfung</th><th>Wo</th><th>Gut zu wissen</th></tr></thead>
+        <tbody>
+          <tr><td><b>telc Deutsch B1</b> (Zertifikat Deutsch)</td><td>telc-Prüfungszentren, viele Volkshochschulen</td><td>Lesen, Sprachbausteine, Hören, Schreiben, Sprechen zu zweit. Das trainiert diese App.</td></tr>
+          <tr><td><b>Goethe-Zertifikat B1</b></td><td>Goethe-Institute und Partner</td><td>Vier Module (Lesen, Hören, Schreiben, Sprechen), einzeln wiederholbar.</td></tr>
+          <tr><td><b>DTZ</b> (Deutsch-Test für Zuwanderer)</td><td>Am Ende des Integrationskurses, z. B. an der Volkshochschule</td><td>Ergebnis A2 oder B1. Mit B1 im DTZ und dem Test „Leben in Deutschland“ bekommst du das Zertifikat Integrationskurs.</td></tr>
+          <tr><td><b>ÖSD Zertifikat B1</b></td><td>ÖSD-Prüfungszentren</td><td>Vier Module, einzeln oder zusammen ablegbar.</td></tr>
+        </tbody>
+      </table></div>
     </div>
-
-    <details class="panel stack">
-      <summary><strong>Viele Sätze auf einmal</strong> <span class="muted">(z. B. aus WhatsApp)</span></summary>
-      <p class="muted">Ein Satz pro Zeile. Übersetzung optional mit <code>=</code>: <code>Ich hätte gern einen Termin. = I'd like an appointment.</code> Sie landen unter „Sichten“ als „Unsortiert“.</p>
-      <textarea id="add-text" rows="7" aria-label="Neue Sätze"></textarea>
-      <div class="row">
-        <input id="add-kontext" type="text" placeholder="Wofür? z. B. „wenn ich höflich widerspreche“ (optional)" aria-label="Kontext">
-      </div>
-      <div class="row"><button class="btn primary" id="add-save" disabled>Alle speichern</button><span id="add-msg" class="muted" aria-live="polite"></span></div>
-    </details>
+    <div class="panel stack">
+      <h2>Einbürgerung in Deutschland: das Wichtigste</h2>
+      <ul class="facts">
+        <li><b>Deutsch auf Niveau B1</b> nachweisen, z. B. mit einem der Zertifikate oben.</li>
+        <li><b>Einbürgerungstest</b> bestehen: 33 Fragen in 60 Minuten, bestanden ab 17 richtigen. Anmeldung bei einer Prüfstelle des BAMF, oft an Volkshochschulen.</li>
+        <li><b>Fünf Jahre</b> gewöhnlicher und rechtmäßiger Aufenthalt (seit der Reform 2024).</li>
+        <li>Welches Zertifikat deine Behörde annimmt, entscheidet die <b>Einbürgerungsbehörde</b>: frag dort nach, bevor du dich anmeldest.</li>
+      </ul>
+      <p class="muted">Kein Rechtsrat. Stand Dezember 2026; Regeln können sich ändern, maßgeblich sind die offiziellen Seiten.</p>
+    </div>
+    <div class="panel stack">
+      <h2>Offizielle Quellen</h2>
+      <ul class="facts">
+        <li><a href="https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Einbuergerung/einbuergerung-node.html" target="_blank" rel="noopener">BAMF: Einbürgerung und Einbürgerungstest</a></li>
+        <li><a href="https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/OnlineTestcenter/online-testcenter-node.html" target="_blank" rel="noopener">BAMF: Online-Testcenter (alle Fragen zum Üben)</a></li>
+        <li><a href="https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/Integrationskurse/Abschlusspruefung/abschlusspruefung-node.html" target="_blank" rel="noopener">BAMF: Abschlussprüfung im Integrationskurs (DTZ, Leben in Deutschland)</a></li>
+        <li><a href="https://www.volkshochschule.de/themen/integration/index.php" target="_blank" rel="noopener">Volkshochschulen: Integration und Integrationskurse</a></li>
+        <li><a href="https://www.telc.net/sprachpruefungen/deutsch/zertifikat-deutsch-telc-deutsch-b1/" target="_blank" rel="noopener">telc: Zertifikat Deutsch / telc Deutsch B1</a></li>
+        <li><a href="https://www.goethe.de/de/spr/prf/gzb1.html" target="_blank" rel="noopener">Goethe-Institut: Goethe-Zertifikat B1</a></li>
+        <li><a href="https://osd.at/portfolio-item/osd-zertifikat-b1-zb1/" target="_blank" rel="noopener">ÖSD: Zertifikat B1</a></li>
+      </ul>
+    </div>
   </section>
 </div>

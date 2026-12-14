@@ -1,8 +1,7 @@
 /**
  * Study material outside the phrase list: photos of book pages and YouTube videos, each filed
- * under one part of the telc B1 exam.
+ * under one part of the telc B1 exam. Agents file them (see CLAUDE.md); the app shows them.
  */
-import { splitAtWord, UNSORTED } from "./phrases.js";
 
 /** The exam parts material is filed under. `thema` is what a phrase taken from that part gets:
  * the speaking parts use the "TELC Sprechen Teil N" topics the speaking trainer shows as hints. */
@@ -24,7 +23,7 @@ export const sectionOf = key => BY_KEY[key] || BY_KEY.allgemein;
 
 const ID = /^[A-Za-z0-9_-]{11}$/;
 
-/** The 11-character video id of a YouTube link (watch, youtu.be, shorts, embed, live), or null. */
+/** The 11-character video id (agents use it to file `videos/<id>`) of a YouTube link (watch, youtu.be, shorts, embed, live), or null. */
 export function youtubeId(text) {
   let url;
   try { url = new URL(String(text).trim()); } catch { return null; }
@@ -40,20 +39,3 @@ export function youtubeId(text) {
 
 /** The canonical https link to a video id (never a stored, user-typed URL). */
 export const youtubeUrl = id => `https://www.youtube.com/watch?v=${id}`;
-
-/** Claude's answer to the highlight prompt, made safe to store: text fields only, empty entries and
- * duplicates dropped, unknown structures → Unsortiert, and a cloze word kept only if it is in `de`. */
-export function cleanHighlights(answer, strukturen) {
-  const text = v => (typeof v === "string" ? v.trim() : "");
-  const seen = new Set();
-  return (Array.isArray(answer?.items) ? answer.items : []).flatMap(item => {
-    const de = text(item?.de);
-    if (!de || seen.has(de.toLowerCase())) return [];
-    seen.add(de.toLowerCase());
-    const struktur = strukturen.includes(text(item.struktur)) ? text(item.struktur) : UNSORTED;
-    const lueke = text(item.lueke);
-    const out = { de, en: text(item.en), kontext: text(item.kontext), struktur };
-    const inDe = lueke && splitAtWord(de, lueke)[0].length < de.length; // splitAtWord returns [de, ""] when absent
-    return [inDe ? { ...out, lueke } : out];
-  });
-}
