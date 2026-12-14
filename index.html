@@ -13,7 +13,7 @@
     <div>
       <span class="label">Deutsch · Sprechkurs + TELC B1</span>
       <h1>Sprachkurs</h1>
-      <p class="motto">Ersetzt nicht deine Lehrerin oder deinen Lehrer, sondern unterstützt dich zwischen den Stunden.</p>
+      <p class="motto">Kein Ersatz für Unterricht: Sprechen lernst du mit einer Lehrerin oder einem Lehrer und mit echten Menschen. Hier wiederholst du, was du dort gelernt hast.</p>
     </div>
     <div class="stats" aria-live="polite">
       <div class="stat due"><b id="st-due">–</b><span class="label">heute fällig</span></div>
@@ -99,13 +99,14 @@
 
     <div class="panel stack">
       <div class="row" style="justify-content: space-between">
-        <h2>Sprechen mit Prüfungspartner</h2>
+        <h2>Sprechen: Ablauf üben</h2>
         <div class="seg" role="group" aria-label="Prüfungsteil">
           <button data-teil="1" aria-pressed="true">Teil 1</button>
           <button data-teil="2" aria-pressed="false">Teil 2</button>
           <button data-teil="3" aria-pressed="false">Teil 3</button>
         </div>
       </div>
+      <p class="muted">Claude spielt den Prüfungspartner, damit du Ablauf und Redemittel kennenlernst. Echtes Sprechen übst du mit Menschen: im Kurs, mit einem Tandem, mit deiner Lehrerin.</p>
       <p class="muted" id="teil-desc"></p>
       <details id="teil-guide"><summary class="label">So gehst du vor (Leitfaden)</summary><div id="teil-guide-body" style="margin-top:8px"></div></details>
       <label class="row" id="topic-row" hidden><span class="label">Thema</span><select id="topic" style="width:auto; max-width:100%"></select></label>
@@ -126,7 +127,7 @@
         <h2>Schreiben: E-Mail in 30 Minuten</h2>
         <span id="w-timer" class="chip" aria-live="off" hidden></span>
       </div>
-      <p class="muted">Wie in der Prüfung: eine E-Mail beantworten, alle vier Leitpunkte, passende Anrede, Einleitung, Schluss und Gruß. Claude bewertet nach den offiziellen telc-Kriterien (max. 45 Punkte).</p>
+      <p class="muted">Wie in der Prüfung: eine E-Mail beantworten, alle vier Leitpunkte, passende Anrede, Einleitung, Schluss und Gruß. Claude schätzt deinen Text nach den telc-Kriterien ein (max. 45 Punkte). Das ist eine Einschätzung zum Lernen, keine Prüfungsnote: lass deine Texte auch von deiner Lehrerin korrigieren.</p>
       <details id="w-guide"><summary class="label">So gehst du vor (Leitfaden)</summary><div id="w-guide-body" style="margin-top:8px"></div></details>
       <div id="w-task" class="stack"></div>
       <textarea id="w-text" rows="10" aria-label="Deine E-Mail" placeholder="Deine E-Mail …" hidden></textarea>

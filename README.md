@@ -2,9 +2,12 @@
 
 # 🇩🇪 Sprachkurs
 
-**Pass telc Deutsch B1: small daily packs, Claude as your tutor, and the exam scored the way telc scores it.**
+**Practice German: small packs, Claude as your partner, not teacher.**
 
-> *Not a replacement for your teacher. A companion for the days between lessons.*
+> [!NOTE]
+> **This app does not replace a teacher.** You learn to speak German by speaking it: take lessons with a teacher and
+> talk with real people. Use this app between lessons to repeat what you learned there. Claude's feedback can be
+> wrong, its scores are estimates and not exam results, and it cannot judge your pronunciation.
 
 [![Open the app](https://img.shields.io/badge/▶_Open_the_app-bkavlak.github.io%2Fsprachkurs-FFCE00?style=for-the-badge&labelColor=000000)](https://bkavlak.github.io/sprachkurs/)
 
@@ -21,15 +24,15 @@
 
 </div>
 
-## ✨ Features
+## What it does
 
 <table>
 <tr>
 <td width="42%" valign="top">
 
-### 📦 Seven cards a day
-Every phrase lives in a fixed pack of 7. Reveal, rate, watch the dots fill up. *Schwer* brings a card back in the
-same pack; spaced repetition schedules the rest. Close the app mid-pack and it resumes there the same day.
+### 📦 Packs of seven
+Every phrase lives in a fixed pack of 7. Reveal a card and rate it; *Schwer* brings it back in the same pack, and
+spaced repetition schedules the rest. If you close the app mid-pack, it resumes there the same day.
 
 </td>
 <td><img src="docs/media/pack.gif" alt="Pack overview, then revealing and rating cards while the dots fill up"></td>
@@ -38,17 +41,27 @@ same pack; spaced repetition schedules the rest. Close the app mid-pack and it r
 <td valign="top">
 
 ### 🧩 See the grammar inside the sentence
-A revealed card colours the words that carry each pattern (*sich freuen auf + Akk.*, *weil … Verb am Ende*), says
-what it is, and links to DWDS and Duden.
+When you reveal a card (or check a cloze answer), each grammar pattern in the sentence gets its own colour on the
+words that carry it, for example *freue · mich · auf* for *sich freuen auf + Akk.*, or *weil … kommt* for a
+subordinate clause with the verb at the end. Below the sentence, up to four patterns, each with:
+
+- the formula in dictionary style (*helfen + Dat.*, *Angst haben vor + Dat.*)
+- what kind of pattern it is (reflexive verb, preposition with case, word order, Konjunktiv …)
+- one English sentence on how it works here
+- links to look the word up in **DWDS** and **Duden**
+
+Claude finds the patterns the first time you reveal a sentence; they are saved with the phrase, so later reveals
+don't ask again. Edit the sentence and they are found again. Claude can get a pattern wrong: check DWDS or Duden, or
+ask your teacher, when something looks odd.
 
 </td>
-<td><img src="docs/media/muster.gif" alt="Cloze answer checked, then the sentence's grammar patterns appear in colour"></td>
+<td><img src="docs/media/muster.gif" alt="Revealing two cards: Claude finds the sentence patterns, the words that carry each one light up in colour, with an explanation and DWDS/Duden links"></td>
 </tr>
 <tr>
 <td valign="top">
 
-### ✍️ Cloze that explains itself
-Typed a different word? Claude says whether it **also works** or **why it doesn't**.
+### ✍️ Cloze with explanations
+If you type a different word than the expected one, Claude says whether it also works or why it doesn't.
 
 </td>
 <td><img src="docs/media/luecke.gif" alt="Typing daher instead of deshalb; Claude says it also works"></td>
@@ -56,10 +69,11 @@ Typed a different word? Claude says whether it **also works** or **why it doesn'
 <tr>
 <td valign="top">
 
-### 📝 The exam e-mail, scored by telc rules
-A task with four Leitpunkte, a 30-minute clock and a word count. Claude grades criteria I–III and the extra points;
-the app does the official maths (out of **45**, 60 % to pass), then shows a ✓/✗ per Leitpunkt, your errors and an
-improved version.
+### 📝 Practise the exam e-mail
+A task with four Leitpunkte, a 30-minute clock and a word count. Claude estimates grades for the published telc
+criteria I–III, the app turns them into points out of 45 the way the criteria describe, and you see a ✓/✗ per
+Leitpunkt, your errors and an improved version. It is an estimate to learn from, not a prediction of your exam
+result: have your teacher correct your texts too.
 
 </td>
 <td><img src="docs/media/schreiben.gif" alt="Starting a Schreiben task, writing the mail, getting 36 / 45 points"></td>
@@ -68,30 +82,30 @@ improved version.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/media/speak.png" alt="Spoken answer scored"><br><b>🎙 Say it, get scored</b>: speak the German, see what was heard and whether it's right.</td>
-<td width="50%"><img src="docs/media/telc.png" alt="telc Sprechen with Claude as partner"><br><b>🗣️ Speaking partner</b>: rehearse Sprechen Teil 1–3, get feedback on the telc criteria.</td>
+<td width="50%"><img src="docs/media/speak.png" alt="Spoken answer checked"><br><b>🎙 Say it aloud</b>: speech recognition shows what it heard and whether the words match. It does not judge pronunciation.</td>
+<td width="50%"><img src="docs/media/telc.png" alt="Rehearsing the steps of telc Sprechen"><br><b>🗣️ Rehearse the speaking parts</b>: walk through Sprechen Teil 1–3, typing or dictating, with Claude playing the partner, to learn the steps and Redemittel. Real speaking practice needs real people.</td>
 </tr>
 <tr>
-<td><img src="docs/media/focus.png" alt="Focus picker"><br><b>🎯 Fokus für heute</b>: pick structures and topics, get a focus pack just for today.</td>
-<td><img src="docs/media/kontext.png" alt="New context exercise"><br><b>💬 Neuer Kontext</b>: use the structure in a new situation, get it corrected.</td>
+<td><img src="docs/media/focus.png" alt="Focus picker"><br><b>🎯 Fokus für heute</b>: pick structures and topics for an extra pack today.</td>
+<td><img src="docs/media/kontext.png" alt="New context exercise"><br><b>💬 Neuer Kontext</b>: use a structure in a new situation and get a correction.</td>
 </tr>
 </table>
 
 **Also inside:** a **Leitfaden** per exam part (steps, Redemittel, sourced tips), **Sichten** for your teacher's
-WhatsApp phrases, **Material** for book pages and YouTube videos, **Shadowing**, CSV export, and it works on your phone.
+WhatsApp phrases, **Material** for book pages and YouTube videos, **Shadowing** and CSV export. It also works on a phone.
 
-### 🧭 A tab bar that stays out of the way
-Only three tabs sit in the bar: **Üben**, **Sichten** and **TELC B1**. The rest wait under **Mehr ▾**. Drag a tab from
+### 🧭 Tab bar
+Three tabs sit in the bar: **Üben**, **Sichten** and **TELC B1**. The rest wait under **Mehr ▾**. Drag a tab from
 that menu into the bar (or tap its ☆) to keep it there, drag it onto **Mehr** to put it back, and press **⇥** to show
 every tab at once. The choice is remembered on your device.
 
-### 🇩🇪 B1 for citizenship: you have options
-The app trains for **telc Deutsch B1**, but naturalisation (*Einbürgerung*) asks for the **B1 level**, not one
+### 🇩🇪 B1 for citizenship: there is more than one exam
+The app follows the format of **telc Deutsch B1**, but naturalisation (*Einbürgerung*) asks for the **B1 level**, not one
 provider. The **B1 & Einbürgerung** tab compares the exams and links the official sources:
 
 | Exam | Where | Notes |
 |---|---|---|
-| **telc Deutsch B1** (Zertifikat Deutsch) | telc centres, many Volkshochschulen | What this app trains: reading, Sprachbausteine, listening, writing, speaking in pairs |
+| **telc Deutsch B1** (Zertifikat Deutsch) | telc centres, many Volkshochschulen | Reading, Sprachbausteine, listening, writing, speaking in pairs; the format this app follows |
 | **Goethe-Zertifikat B1** | Goethe-Institut and partners | Four modules, each can be retaken on its own |
 | **DTZ** (Deutsch-Test für Zuwanderer) | End of the *Integrationskurs*, e.g. at a Volkshochschule | Result A2 or B1; B1 plus the *Leben in Deutschland* test gives the Zertifikat Integrationskurs |
 | **ÖSD Zertifikat B1** | ÖSD centres | Four modules, alone or together |
@@ -106,7 +120,7 @@ residence. Your *Einbürgerungsbehörde* decides which certificate it accepts: a
 [Goethe B1](https://www.goethe.de/de/spr/prf/gzb1.html) ·
 [ÖSD B1](https://osd.at/portfolio-item/osd-zertifikat-b1-zb1/). Not legal advice; rules change.
 
-## 🤖 Adding content: your agent does it
+## 🤖 Adding content: through an agent
 
 The app has no import screens. New phrases, book photos, videos, exam tasks and Leitfaden tips are added by an agent
 (Claude, in Claude Code or the Claude app) that writes straight into the artifact's database:
@@ -160,6 +174,9 @@ whole:
   consistent pack list.
 - **Explicit actions only.** Bulk actions in Verwalten act on the rows you ticked and nothing else, ask for
   confirmation, and can be undone. A button stays disabled while nothing is selected; there is no silent "all".
+- **Saved answers stay tied to their sentence.** Claude's sentence patterns are stored with the exact `de` they were
+  made for; once the sentence is corrected they are ignored and found again, so the colours never point at words
+  that are no longer there.
 - **Stored text is never HTML.** Everything from the database reaches the page as text nodes, so a phrase can't inject
   markup.
 - **Imports are checked before they are written.** `npm run check-import` refuses app-owned paths and broken

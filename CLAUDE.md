@@ -5,6 +5,10 @@ German study app: the teacher's WhatsApp phrases, spaced repetition, TELC B1 spe
 and a Schreiben trainer graded by the official telc criteria. The exam is telc Deutsch B1 (Zertifikat Deutsch), not the DTZ;
 the "B1 & Einbürgerung" tab (static, in `index.html`) compares telc, Goethe, DTZ and ÖSD for citizenship, with official links.
 Motto (header): the app supports the teacher, it does not replace them.
+Satzmuster: a revealed card (Karte, and Lücke once the answer is checked) colours the words of each grammar pattern in the
+sentence and lists up to 4 (formula, kind, English note, DWDS/Duden links). `patternPrompt` asks Claude once;
+`cleanPatterns` keeps only patterns whose words are in the sentence; `markPatterns` colours them (all in
+`src/domain/phrases.js`); the result is saved as `phrases/<id>.muster`.
 
 The app has no ingestion UI: phrases, photos, videos, tasks and Leitfaden knowledge are added by agents (Claude with
 the ArtifactData tool, via scripts in `import/`). The app only shows, practises, reviews (Sichten) and manages them.
@@ -67,7 +71,8 @@ Written by the app and by Claude with the ArtifactData tool:
   - `quelle`: "Lehrerin" (teacher), "TELC Redemittel", or a book name.
   - `lueke`: the word to blank in the cloze drill (must appear in `de` as a whole word).
   - `status`: `neu` (waits in Sichten), `aktiv` (practised), `archiv` (discarded). Missing = `aktiv`. New teacher phrases always go in as `neu`.
-  - `muster`: `{de, items[]}`, Claude's grammar patterns for the revealed card, saved on first reveal; reused while `de` is unchanged.
+  - `muster`: `{de, items: [{woerter[], muster, art, erklaerung_en, lemma}]}`, Claude's grammar patterns for the revealed card, saved on
+    first reveal; reused while `de` is unchanged. Agents may prefill it (same shape, `woerter` exactly as written in `de`) or leave it out.
   - `vorschlag`: optional note shown in Sichten when Claude thinks a phrase is weak ("verwerfen? …").
 - `grammar/<slug>`: `{struktur, regel, beispiele[]}`, shown above the phrase group with the same `struktur`.
 - `themen/<id>`: `{titel, impuls}`: teacher's discussion topics, selectable in TELC Sprechen Teil 2.
