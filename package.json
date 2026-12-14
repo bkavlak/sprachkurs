@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "serve": "python3 -m http.server 4173"
+    "serve": "python3 -m http.server 4173",
+    "check-import": "node scripts/check-import.mjs"
   },
   "engines": { "node": ">=20" }
 }

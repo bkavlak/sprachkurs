@@ -352,3 +352,20 @@ test("tabs: pin, reorder and unpin; the bar is never empty", () => {
   assert.deepEqual(barOrder(tabs, ["telc"], true), ["telc", "ueben", "sichten", "sammlung", "material"]);
   assert.deepEqual(barOrder(tabs, ["telc"], false), ["telc"]);
 });
+
+import { checkDoc } from "../src/domain/ingest.js";
+
+test("ingest: app-owned paths, bad cloze words, URLs instead of video ids and wrong Schreiben tasks are refused", () => {
+  const ok = { de: "Ich freue mich auf das Wochenende.", en: "", struktur: "Verben mit Präposition", thema: "", kontext: "", quelle: "Lehrerin", datum: "2026-12-14", status: "neu", lueke: "auf" };
+  assert.deepEqual(checkDoc("phrases/a", ok), []);
+  assert.match(checkDoc("packs/main", { list: [] })[0], /written by the app/);
+  assert.match(checkDoc("progress/a", {})[0], /written by the app/);
+  assert.match(checkDoc("phrases/a", { ...ok, lueke: "au" }).join(), /whole word/);
+  assert.match(checkDoc("phrases/a", { ...ok, status: "active" }).join(), /status/);
+  assert.match(checkDoc("phrases/a", { ...ok, struktur: "" }).join(), /struktur/);
+  assert.match(checkDoc("videos/v", { youtube: "https://youtu.be/dQw4w9WgXcQ", titel: "x", teil: "lesen", datum: "2026-12-14" }).join(), /11-character/);
+  assert.match(checkDoc("aufgaben/t", { teil: "schreiben", titel: "x", situation: "y", leitpunkte: ["a", "b", "c"], quelle: "Buch" }).join(), /exactly 4/);
+  assert.match(checkDoc("leitfaden/nope", { teil: "nope", schritte: [], kriterien: [], tipps: [], quellen: [] }).join(), /section key/);
+  assert.match(checkDoc("kram/x", {})[0], /unknown collection/);
+  assert.match(checkDoc("phrases", ok)[0], /collection\/id/);
+});

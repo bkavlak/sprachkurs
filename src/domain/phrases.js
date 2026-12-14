@@ -36,7 +36,7 @@ export function groupByStruktur(phrases) {
 /** Review queue: same structure together, oldest first; phrases put off with "Später" go last. */
 export function inboxOrder(phrases, later) {
   return withStatus(phrases, STATUS.NEW).sort((a, b) =>
-    later.has(a.id) - later.has(b.id) || (a.struktur || "").localeCompare(b.struktur || "", "de") || (a.datum || "").localeCompare(b.datum || ""));
+    later.has(a.id) - later.has(b.id) || (a.struktur || "").localeCompare(b.struktur || "", "de") || (a.datum || "").localeCompare(b.datum || "") || a.id.localeCompare(b.id)); // id last: the db's order is not stable
 }
 
 const strip = w => w.replace(/[.,!?;:„“"…]/g, "");

@@ -113,14 +113,15 @@ The app has no import screens. New phrases, book photos, videos, exam tasks and 
 
 1. Send Claude the material: a WhatsApp export from your teacher, a photo of a book page with highlighted words, a
    YouTube transcript.
-2. Claude writes a small import script under `import/` (e.g. `teacher_<dates>.py`), which builds one JSON document
-   per phrase and **asserts** the data is valid (every cloze word appears in its sentence, every `teil` is a known
-   exam part, every video id is 11 characters).
-3. Claude writes the documents with the ArtifactData tool, at most 50 per batch.
-4. Everything new arrives with `status: "neu"`, so **you** decide in **Sichten** what to keep. Nothing reaches your
+2. Claude reads what is already there, then writes a small import script under `import/` that builds one JSON file per
+   document with a stable id, so rerunning it never duplicates anything.
+3. `npm run check-import -- <dir>` checks every file before anything is written: content collections only (never
+   your packs, progress or settings), every cloze word in its sentence, every exam part known, video ids not URLs.
+4. Claude writes the documents with the ArtifactData tool, at most 50 per batch.
+5. Everything new arrives with `status: "neu"`, so **you** decide in **Sichten** what to keep. Nothing reaches your
    practice packs without your OK.
 
-The database layout the agent follows is documented in [`CLAUDE.md`](CLAUDE.md#data-artifact-db).
+The step-by-step guide for agents is in [`CLAUDE.md`](CLAUDE.md#ingesting-data-agents).
 
 ## 🚀 Use it
 
@@ -161,8 +162,13 @@ whole:
   confirmation, and can be undone. A button stays disabled while nothing is selected; there is no silent "all".
 - **Stored text is never HTML.** Everything from the database reaches the page as text nodes, so a phrase can't inject
   markup.
-- **Imports check themselves.** Agent import scripts assert their data before writing, and rerunning one changes
-  nothing.
+- **Imports are checked before they are written.** `npm run check-import` refuses app-owned paths and broken
+  documents; stable ids make a rerun change nothing.
+- **Every copy behaves the same.** [`test/simulation.test.js`](test/simulation.test.js) builds several learners' copies
+  of the artifact and ingests the same material in different ways: before the app is opened, while it is open, in
+  shuffled order, in batches with reloads. They must all end with the same Sichten queue and the same packs. Two
+  devices of one learner must converge, and a viewer without write rights must see the owner's data and change
+  nothing. This test found that Sichten's order depended on the database's order; it now has a stable tie-break.
 
 ## 🤝 Contribute
 
